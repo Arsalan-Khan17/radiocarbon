@@ -57,6 +57,9 @@ export const UnknownGetterError = define('UnknownGetterError', 'UNKNOWN_GETTER',
 export const UnknownMethodError = define('UnknownMethodError', 'UNKNOWN_METHOD', 'UnknownMethodException', BadMethodCallError);
 export const UnknownSetterError = define('UnknownSetterError', 'UNKNOWN_SETTER', 'UnknownSetterException', InvalidArgumentError);
 export const UnknownUnitError = define('UnknownUnitError', 'UNKNOWN_UNIT', 'UnknownUnitException', InvalidArgumentError);
+// PHP's native ValueError (BackedEnum::from() with an unknown value); an InvalidArgumentError here
+export const ValueError = define('ValueError', 'VALUE', 'ValueError', InvalidArgumentError);
+export type ValueError = InstanceType<typeof ValueError>;
 export const UnreachableError = define('UnreachableError', 'UNREACHABLE', 'UnreachableException', RuntimeError);
 export const UnsupportedUnitError = define('UnsupportedUnitError', 'UNSUPPORTED_UNIT', 'UnsupportedUnitException', UnitError);
 

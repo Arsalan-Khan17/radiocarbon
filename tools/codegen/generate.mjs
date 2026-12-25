@@ -71,7 +71,7 @@ for (const m of magic) {
     tables.until.push([n, mm[1]]);
     sigs.push(`${n}(endDate?: DateInput, factor?: number): CarbonPeriod;`);
   } else if ((mm = /^(short|long)(Absolute|Relative|RelativeToNow|RelativeToOther)DiffForHumans$/.exec(n))) {
-    tables.human.push([n, mm[1], mm[2]]); // pending: needs localization (Milestone 4) — not typed/installed yet
+    tables.human.push([n, mm[1], mm[2]]); // installed by src/carbon/methods/localization.ts
   } else {
     unmapped.push(n);
   }
@@ -98,7 +98,7 @@ export const DIFF_UTC: ReadonlyArray<readonly [string, string]> = ${json(tables.
 export const OF_IN: ReadonlyArray<readonly [string, string, 'Of' | 'In', string]> = ${json(tables.ofIn)};
 /** [name, unit] — installed by src/carbon/methods/periods.ts */
 export const UNTIL: ReadonlyArray<readonly [string, string]> = ${json(tables.until)};
-/** [name, size, syntax] — PENDING (Milestone 4): not installed, not typed. */
+/** [name, size, syntax] — installed by src/carbon/methods/localization.ts */
 export const HUMAN: ReadonlyArray<readonly [string, string, string]> = ${json(tables.human)};
 /** Magic methods no family recognised (must stay empty). */
 export const UNMAPPED: ReadonlyArray<string> = ${json(unmapped)};

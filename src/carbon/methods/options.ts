@@ -40,7 +40,12 @@ P.settings = function (settings) {
     translator: settings.translator ?? this._local.translator ?? null,
     precision: settings.precision ?? null,
   });
-  const result = this._commit(this._z, this._tz, local);
+  let result = this._commit(this._z, this._tz, local);
+  // Carbon Options::settings(): "locale" goes through locale() (normalised, fallbacks), else "translator"
+  if (settings.locale != null) {
+    const locales = (Array.isArray(settings.locale) ? settings.locale : [settings.locale]) as string[];
+    result = (result as unknown as { locale(l: string, ...f: string[]): CarbonBase }).locale(locales[0] as string, ...locales.slice(1)) as typeof result;
+  }
   if (settings.innerTimezone != null) return result.setTimezone(settings.innerTimezone as TimeZoneInput);
   if (settings.timezone != null) return result.shiftTimezone(settings.timezone as TimeZoneInput);
   return result;

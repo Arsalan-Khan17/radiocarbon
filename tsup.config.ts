@@ -8,4 +8,5 @@ export default defineConfig({
   clean: true,
   treeshake: true,
   target: 'es2022',
+  shims: true, // import.meta.url in the CJS build (locale data loader)
 });

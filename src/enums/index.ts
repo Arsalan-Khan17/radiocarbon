@@ -7,7 +7,7 @@
  * `interval`, `toPeriod`, `fromName`) are attached by the modules that own those features, so
  * this module has no dependency on them.
  */
-import { InvalidArgumentError } from '../errors/index.js';
+import { ValueError } from '../errors/index.js';
 
 abstract class BackedEnum<V extends string | number> {
   protected constructor(
@@ -30,7 +30,7 @@ function makeFrom<E extends BackedEnum<V>, V extends string | number>(label: str
     from(value: V): E {
       const found = byValue.get(value);
       if (found === undefined) {
-        throw new InvalidArgumentError(`${JSON.stringify(value)} is not a valid backing value for enum ${label}`);
+        throw new ValueError(`${JSON.stringify(value)} is not a valid backing value for enum ${label}`);
       }
       return found;
     },

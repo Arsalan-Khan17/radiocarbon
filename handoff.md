@@ -13,10 +13,83 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 |---|---|---|---|
 | M1 Research and specification | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m1--research-and-specification-2026-12-25) |
 | M2 Core date engine | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m2--core-date-engine-2026-12-25) |
-| M3 Advanced date functionality | **Complete — awaiting review** | 2026-12-25 | [below](#m3--advanced-date-functionality-2026-12-25) |
-| M4 Localization | Not started | — | — |
+| M3 Advanced date functionality | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m3--advanced-date-functionality-2026-12-25) |
+| M4 Localization | **Complete — awaiting review** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
 | M5 Advanced Carbon features | Not started | — | — |
 | M6 Compatibility and release | Not started | — | — |
+
+---
+
+## M4 — Localization (2026-12-25)
+
+Branch: `m2-core-engine` (M2–M4; `main` holds M1).
+
+### Goal
+
+Spec §25 Milestone 4: translator, Carbon's locale files, `isoFormat`, `translatedFormat`, `calendar`, `diffForHumans`/`forHumans`, localized names and locale-aware parsing.
+
+### What was built
+
+| Area | Files | Notes |
+|---|---|---|
+| Locale conversion | `tools/locales/convert.php` → `src/locales/data/*.json` (824), `src/locales/index.json`, `tools/locales/closures.json` | flat ArrayLoader keys; closures as `$fn` references; `INF` tagged; fails on encoding errors |
+| Closure ports | `src/locales/functions/*.ts` (73 modules, 142 closures), `tools/locales/build-fn-index.mjs` | ported by four parallel agents and one by hand; **all 142 re-verified by me** with the unfiltered parity test |
+| Translator | `src/i18n/Translator.ts`, `registry.ts`, `pcre.ts`, `Language.ts`, `sharedStatics.ts` | Symfony selection + plural table, Carbon setLocale semantics, fallbacks, catalogues, global params; Node JSON loader, `globalThis` registry, `setLocaleLoader` |
+| Date localization | `src/carbon/methods/localization.ts`, `src/carbon/localeStatics.ts`, `src/carbon/statics.ts` | isoFormat, translatedFormat, calendar, names, eras, diffForHumans family, translateTimeString, locale-aware creators |
+| Interval / period | `src/interval/humans.ts`, `src/period/humans.ts` | forHumans, localized toString, locale members and statics |
+| Enums, factory | `src/enums/helpers.ts`, `src/factory/Factory.ts`, `src/errors/index.ts` | locale-aware `fromName`/`locale`/`singular`/`plural`; Factory localization and pass-through statics; `ValueError` |
+| Packaging | `tools/locales/build-locale-modules.mjs`, `package.json` (`./locales/*` export), `tsup.config.ts` (`shims`) | `dist/locales/<id>.{js,cjs}` + `data/<id>.json` |
+| Matrix | `tools/locales/build-matrix.mjs` → `docs/locales.md` | measured data only |
+
+### Verification (measured on this machine)
+
+- **Fixtures:** 37,450 PHP-generated cases; **37,446 identical**. The 4 differences are the documented M3 divergences. New areas: `locale` 29,840/29,840 (every locale: L-macros, name/ordinal/meridiem/era tokens, translatedFormat, diffForHumans, calendar, forHumans, localeHas*, and translateTimeString/parseFromLocale/fromName where names are plain strings; 30 core locales in depth) and `locale-members` 122/122.
+- **Closure parity:** 142/142 closures, 47,504 inputs identical (`tests/unit/locale-closures.test.ts`, run unfiltered).
+- **Unit tests:** 82 pass (new `tests/unit/i18n.test.ts`: selection, plural table, strtr, normalisation, global params, catalogues, registry/loader, Language, locale() mutability, PCRE conversion).
+- Same results with `RADIOCARBON_ENGINE=js-temporal` (slower: heavy tests now carry 300 s timeouts).
+- `npm run check` passes: tsc clean, codegen fresh (`*DiffForHumans` installed). `npm run build` works. Dist smoke tests pass for ESM, CJS, a locale module loaded before the library, and a runtime without `node:fs`.
+- Inventory check (non-omitted members present at runtime): Translator 16/16, Language 20/20, enums complete, CarbonInterval 241/242, CarbonPeriod 246/247, Factory 91/97, Carbon 947/958, CarbonImmutable 947/960.
+- **Bugs found by the fixtures and fixed:**
+  - empty `th.json` (INF in eras);
+  - `preg_quote` port escaped `-` (invalid in JS `u` mode), hidden by a silent `catch`, which was removed;
+  - PCRE literal braces in `br`/`el`;
+  - `createFromFormat` skipped Carbon's first unmocked parse attempt (wrong behaviour with `z` before `Y` under test-now);
+  - `Translator.get()` skipped `setLocale` normalisation, so `locale('FR-ca')` was untranslated;
+  - the diff interval did not inherit the date's translator;
+  - the `meridiem` getter returned uppercase.
+- **Sizes (measured):**
+  - main chunk 496,094 B (119,773 B gzip), with `temporal-polyfill` external;
+  - `src/locales/data` 3.7 MB;
+  - `dist/locales` 12 MB (each locale as JSON, ESM and CJS).
+
+### Deviations decided during M4
+
+- D-24 #7: `locale()` returns a copy on the immutable classes. PHP mutates the receiver (measured).
+- PHP's native `ValueError` (enum `from`) becomes `ValueError extends InvalidArgumentError`.
+- `dayName`, `monthName` and the other names are methods (D-04). The fixtures read them through `get()` on both sides.
+
+### Not done / limitations
+
+- Locale loading is synchronous only. There is no async `import()` loader, because Carbon's `locale()` is synchronous.
+- In CommonJS, `index.cjs` and `native.cjs` are separate bundles. Locale data is shared through `globalThis`, but other module state is not.
+- Fallback computation strips the last subtag instead of calling ICU `locale_parse`. This matches for underscore tags. `@`-variant tags were not exercised beyond the shipped files.
+- Main-bundle size has not been optimised. All 142 closure functions and `en` are always included.
+- Still missing from the inventory, outside M4: macros/`mixin` (WP15), `getClock`, `carbonize`, `cast`, `getPaddedUnit`, `getTimeFormatByPrecision`, `getWeekStartsAt`/`getWeekEndsAt`, `startOfTime`/`endOfTime`, `setTestNowAndTimezone`, `handleTestNowClosure`, and CarbonTimeZone abbreviation/location methods (WP18). These were not flagged in the M2 entry; the inventory check added in M4 found them.
+
+### How to verify
+
+```
+npm run check                                   # tsc + codegen + all tests
+RADIOCARBON_ENGINE=js-temporal npx vitest run   # second engine
+npm run fixtures:cases && npm run fixtures      # regenerate inputs / PHP expectations (needs PHP + composer deps)
+php tools/locales/convert.php && php tools/locales/eval-closures.php   # regenerate locale data / closure expectations
+npx vitest run tests/compatibility/runner.test.ts && node tools/locales/build-matrix.mjs
+npm run build
+```
+
+### Next (after review)
+
+M5: macros and mixins (WP15), remaining statics listed above, `getClock`, serialization (D-14), and the timezone abbreviation dataset (WP18) if scheduled there.
 
 ---
 

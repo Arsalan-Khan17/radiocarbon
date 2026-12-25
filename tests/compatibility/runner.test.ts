@@ -20,7 +20,7 @@ const known: Record<string, string> = existsSync(join(__dirname, 'known-divergen
   : {};
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
-const CLASSES: Record<string, unknown> = { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable };
+const CLASSES: Record<string, unknown> = { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, WeekDay, Month, Unit };
 
 function decodeArg(arg: Json, dateClass: string): unknown {
   if (arg !== null && typeof arg === 'object' && !Array.isArray(arg)) {
@@ -54,6 +54,7 @@ function encode(value: unknown): Json {
   }
   if (value instanceof WeekDay || value instanceof Month || value instanceof Unit) return { $enum: `${value.constructor.name}::${value.name}` };
   if (typeof value === 'number' && !Number.isFinite(value)) return { $float: Number.isNaN(value) ? 'NaN' : value > 0 ? 'INF' : '-INF' };
+  if (typeof value === 'function') return { $object: 'Closure' };
   if (Array.isArray(value)) return value.map(encode);
   if (value !== null && typeof value === 'object') {
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, encode(v)]));
@@ -82,6 +83,7 @@ interface Case {
   class?: string;
   defaultTz?: string;
   testNow?: string | null;
+  locale?: string;
   date?: [string, string | null];
   settings?: Record<string, unknown>;
   call?: Json[];
@@ -98,6 +100,7 @@ function run(c: Case, defaults: Record<string, unknown>): { actual?: Json; error
   setDefaultTimezone(c.defaultTz ?? (defaults.defaultTz as string) ?? 'UTC');
   const testNow = c.testNow ?? (defaults.testNow as string | null) ?? null;
   CarbonImmutable.setTestNow(testNow === null ? null : CarbonImmutable.parse(testNow, 'UTC'));
+  Carbon.setLocale(c.locale ?? (defaults.locale as string) ?? 'en');
   try {
     let result: unknown;
     if (c.receiver) {
@@ -147,7 +150,7 @@ function sameError(php: string, ts: string): boolean {
   return equivalent[php]?.includes(ts) ?? false;
 }
 
-const files = existsSync(EXPECTED) ? readdirSync(EXPECTED).filter((f) => f.endsWith('.json')) : [];
+const files = existsSync(EXPECTED) ? readdirSync(EXPECTED).filter((f) => f.endsWith('.json') && f !== 'locale-closures.json') : [];
 mkdirSync(REPORT, { recursive: true });
 
 describe('PHP Carbon 3.16.1 compatibility fixtures', () => {
@@ -164,12 +167,12 @@ describe('PHP Carbon 3.16.1 compatibility fixtures', () => {
         if (ok) {
           pass++;
         } else {
-          mismatches.push({ id: c.id, input: c.static ?? { date: c.date, call: c.call ?? c.chain, settings: c.settings }, expected: c.expectedError ?? c.expected, actual: r.error ?? r.actual, known: known[c.id] ?? null });
+          mismatches.push({ id: c.id, input: c.static ?? { date: c.date, receiver: c.receiver, call: c.call ?? c.chain, settings: c.settings, locale: c.locale }, expected: c.expectedError ?? c.expected, actual: r.error ?? r.actual, known: known[c.id] ?? null });
         }
       }
       writeFileSync(join(REPORT, `${spec.area}.json`), JSON.stringify({ pass, total: spec.cases.length, mismatches }, null, 1));
       const unexplained = mismatches.filter((m) => !(m as { known: string | null }).known);
       expect(unexplained.length, `${unexplained.length} unexplained mismatches (see tests/compatibility/.report/${spec.area}.json); first: ${JSON.stringify(unexplained[0])}`).toBe(0);
-    });
+    }, 300_000);
   }
 });

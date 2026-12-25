@@ -281,6 +281,49 @@ export class Factory {
   createFromTimestampUTC(...args: unknown[]): DateLike { return this._create('createFromTimestampUTC', args); }
   createFromTimestampMsUTC(...args: unknown[]): DateLike { return this._create('createFromTimestampMsUTC', args); }
   canBeCreatedFromFormat(...args: unknown[]): boolean { return this._create('canBeCreatedFromFormat', args) as boolean; }
+  createFromIsoFormat(...args: unknown[]): DateLike { return this._create('createFromIsoFormat', args); }
+  createFromLocaleFormat(...args: unknown[]): DateLike { return this._create('createFromLocaleFormat', args); }
+  createFromLocaleIsoFormat(...args: unknown[]): DateLike { return this._create('createFromLocaleIsoFormat', args); }
+  parseFromLocale(...args: unknown[]): DateLike { return this._create('parseFromLocale', args); }
+
+  /** Carbon Factory::__call for non-creating statics: run the class static with this factory active. */
+  protected _call<T = unknown>(name: string, args: unknown[]): T {
+    const cls = this.getClassName();
+    return FactoryImmutable._withCurrentClock(this, () => cls[name](...args)) as T;
+  }
+
+  // localization statics (Traits/Localization.php) — read this factory's translator
+  getLocale(): string { return this._call('getLocale', []); }
+  setLocale(locale: string): void { this._call('setLocale', [locale]); }
+  getFallbackLocale(): string | null { return this._call('getFallbackLocale', []); }
+  setFallbackLocale(locale: string): void { this._call('setFallbackLocale', [locale]); }
+  executeWithLocale<T>(locale: string, fn: (newLocale: string | false, translator: unknown) => T): T { return this._call('executeWithLocale', [locale, fn]); }
+  getAvailableLocales(): string[] { return this._call('getAvailableLocales', []); }
+  getAvailableLocalesInfo(): Record<string, unknown> { return this._call('getAvailableLocalesInfo', []); }
+  localeHasShortUnits(locale: string): boolean { return this._call('localeHasShortUnits', [locale]); }
+  localeHasDiffSyntax(locale: string): boolean { return this._call('localeHasDiffSyntax', [locale]); }
+  localeHasDiffOneDayWords(locale: string): boolean { return this._call('localeHasDiffOneDayWords', [locale]); }
+  localeHasDiffTwoDayWords(locale: string): boolean { return this._call('localeHasDiffTwoDayWords', [locale]); }
+  localeHasPeriodSyntax(locale: string): boolean { return this._call('localeHasPeriodSyntax', [locale]); }
+  translateWith(...args: unknown[]): string { return this._call('translateWith', args); }
+  getTranslationMessageWith(...args: unknown[]): unknown { return this._call('getTranslationMessageWith', args); }
+  translateTimeString(...args: unknown[]): string { return this._call('translateTimeString', args); }
+  getIsoUnits(): Record<string, unknown> { return this._call('getIsoUnits', []); }
+  getFormatsToIsoReplacements(): Record<string, unknown> { return this._call('getFormatsToIsoReplacements', []); }
+
+  // other class statics reachable through Carbon's Factory::__call
+  getDays(): string[] { return this._call('getDays', []); }
+  getLastErrors(): unknown { return this._call('getLastErrors', []); }
+  getMidDayAt(): number { return this._call('getMidDayAt', []); }
+  hasFormat(date: string, format: string): boolean { return this._call('hasFormat', [date, format]); }
+  hasFormatWithModifiers(date: string | null, format: string): boolean { return this._call('hasFormatWithModifiers', [date, format]); }
+  hasRelativeKeywords(time: string | null): boolean { return this._call('hasRelativeKeywords', [time]); }
+  isImmutable(): boolean { return this._call('isImmutable', []); }
+  isMutable(): boolean { return this._call('isMutable', []); }
+  isModifiableUnit(unit: string): boolean { return this._call('isModifiableUnit', [unit]); }
+  pluralUnit(unit: string): string { return this._call('pluralUnit', [unit]); }
+  singularUnit(unit: string): string { return this._call('singularUnit', [unit]); }
+  sleep(seconds: number): void { this._call('sleep', [seconds]); }
 }
 
 export class FactoryImmutable extends Factory {

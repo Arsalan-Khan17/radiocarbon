@@ -16,6 +16,9 @@ import { constructFrom, nowFor, hasMockedNow, isDateObject, toZdt, tzOf, zdtFrom
 import { fromEpochNs, wallOf, type Zdt } from '../core/wall.js';
 import { scanHasRelative } from '../parsing/timelib/apply.js';
 import { hasFormat, hasFormatWithModifiers } from '../parsing/hasFormat.js';
+import * as L from './localeStatics.js';
+import { Translator } from '../i18n/Translator.js';
+import { Language } from '../i18n/Language.js';
 
 let lastErrors: LastErrors | false = false;
 
@@ -94,12 +97,15 @@ export abstract class CarbonStatics extends CarbonBase {
   /**
    * Carbon make(): instance for date objects, parse for non-empty strings, null otherwise.
    */
-  static make<R extends CarbonBase>(this: Static<R>, value: unknown): R | null {
+  static make<R extends CarbonBase>(this: Static<R>, value: unknown, timezone: TimeZoneInput | null = null): R | null {
     if (value !== null && typeof value === 'object' && isDateObject(value)) {
       return (this as unknown as typeof CarbonStatics).instance.call(this, value) as R;
     }
-    if (typeof value === 'string' && value.trim() !== '') {
-      return (this as unknown as typeof CarbonStatics).parse.call(this, value) as R;
+    if (typeof value === 'string') {
+      const v = value.trim();
+      if (!/^P[\dT]/.test(v) && !/^R\d/.test(v) && /[a-z\d]/i.test(v)) {
+        return (this as unknown as typeof CarbonStatics).parse.call(this, v, timezone) as R;
+      }
     }
     return null;
   }
@@ -256,6 +262,15 @@ export abstract class CarbonStatics extends CarbonBase {
       }
     }
     let tz = CarbonTimeZone.instance(timezone);
+    // Carbon first parses the unmodified format (error messages and lastErrors come from this attempt);
+    // only a successful parse is redone on top of the mocked "now".
+    const mocked = hasMockedNow();
+    const first = mocked ? parseFromFormat(fmt, txt, tz, defaultTimezoneObject(), nowFor, false) : null;
+    if (first && first.zdt === null) {
+      setLastErrors(first.lastErrors);
+      if (factory().isStrictModeEnabled()) throw new InvalidFormatError(Object.values(first.lastErrors.errors).join('\n'));
+      return null;
+    }
     // With a test clock and no timezone given (neither argument nor in the format), Carbon uses the mock's timezone.
     if (tz === null && hasMockedNow()) {
       const nonIgnored = fmt.replace(/^.*(?<!\\)(?:\\{2})*!/s, '');
@@ -264,8 +279,8 @@ export abstract class CarbonStatics extends CarbonBase {
         tz = tzOfMock() ?? new CarbonTimeZone(mock.timeZoneId);
       }
     }
-    const result = parseFromFormat(fmt, txt, tz, defaultTimezoneObject(), nowFor, hasMockedNow());
-    setLastErrors(result.lastErrors);
+    const result = parseFromFormat(fmt, txt, tz, defaultTimezoneObject(), nowFor, mocked);
+    setLastErrors(first ? first.lastErrors : result.lastErrors);
     if (result.zdt !== null && result.tz !== null) {
       return this._wrap(result.zdt, result.tz, EMPTY_LOCAL, FactoryImmutable.getCurrentClock());
     }
@@ -448,8 +463,89 @@ export abstract class CarbonStatics extends CarbonBase {
     await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
   }
 
+  // --- localization (Traits/Localization.php statics) ------------------------------------------
+
+  static getTranslator(): Translator { return L.activeTranslator(); }
+  /** Carbon StaticLocalization: sets the default factory's translator (getTranslator reads the current one). */
+  static setTranslator(translator: Translator): void { FactoryImmutable.getDefaultInstance().setTranslator(translator); }
+  static getLocale(): string { return L.getLocale(); }
+  static setLocale(locale: string): void { L.setLocale(locale); }
+  static setFallbackLocale(locale: string): void { L.setFallbackLocale(locale); }
+  static getFallbackLocale(): string | null { return L.getFallbackLocale(); }
+  static executeWithLocale<T>(locale: string, fn: (newLocale: string | false, translator: Translator) => T): T { return L.executeWithLocale(locale, fn); }
+  static localeHasShortUnits(locale: string): boolean { return L.localeHasShortUnits(locale); }
+  static localeHasDiffSyntax(locale: string): boolean { return L.localeHasDiffSyntax(locale); }
+  static localeHasDiffOneDayWords(locale: string): boolean { return L.localeHasDiffOneDayWords(locale); }
+  static localeHasDiffTwoDayWords(locale: string): boolean { return L.localeHasDiffTwoDayWords(locale); }
+  static localeHasPeriodSyntax(locale: string): boolean { return L.localeHasPeriodSyntax(locale); }
+  static getAvailableLocales(): string[] { return L.activeTranslator().getAvailableLocales(); }
+  static getAvailableLocalesInfo(): Record<string, Language> {
+    return Object.fromEntries(this.getAvailableLocales().map((id) => [id, new Language(id)]));
+  }
+  static translateWith(translator: Translator, key: string, parameters: Record<string, unknown> = {}, number: number | string | null = null): string {
+    return L.translateWith(translator, key, parameters, number);
+  }
+  static getTranslationMessageWith(translator: Translator, key: string, locale: string | null = null, defaultValue: unknown = null): unknown {
+    return L.translationMessageWith(translator, key, locale, defaultValue);
+  }
+  static translateTimeString(timeString: string, from: string | null = null, to: string | null = null, mode: number = CONSTANTS.TRANSLATE_ALL): string {
+    return L.translateTimeString(timeString, from, to, mode, () => (registryNow() as CarbonBase));
+  }
+  static getIsoUnits(): Record<string, unknown> { return { ...L.ISO_UNITS }; }
+  static getFormatsToIsoReplacements(): Record<string, unknown> { return { ...L.FORMATS_TO_ISO }; }
+
+  /** Create from a moment-style (ISO) format; locale formats (L, LT…) expanded with `locale`. */
+  static createFromIsoFormat<R extends CarbonBase>(this: Static<R>, format: string, time: string, timezone: TimeZoneInput | null = null, locale: string | null = CONSTANTS.DEFAULT_LOCALE): R | null {
+    const expanded = L.expandIsoLocaleFormats(format, locale);
+    const { format: php, dayOfYearUsed } = L.isoToPhpFormat(expanded);
+    let date = (this as unknown as typeof CarbonStatics).rawCreateFromFormat.call(this, php, time, timezone) as R | null;
+    if (dayOfYearUsed && date) date = (date as unknown as { subDay(): R }).subDay();
+    return date;
+  }
+
+  /** createFromFormat() with month/day names in the given locale. */
+  static createFromLocaleFormat<R extends CarbonBase>(this: Static<R>, format: string, locale: string, time: string, timezone: TimeZoneInput | null = null): R | null {
+    const fmt = format.replace(/(?:\\[a-zA-Z]|[bfkqCEJKQRV]){2,}/g, (m) => {
+      const word = m.split('\\').join('');
+      const translated = L.translateTimeString(word, locale, CONSTANTS.DEFAULT_LOCALE, CONSTANTS.TRANSLATE_ALL, () => registryNow() as CarbonBase);
+      return word === translated ? m : translated.replace(/[a-zA-Z]/g, '\\$&');
+    });
+    const mode = fmt.includes('\\') ? CONSTANTS.TRANSLATE_ALL : L.namesTranslationMode(fmt, /[MF]/, /[Dl]/);
+    const translatedTime = L.translateTimeString(time, locale, CONSTANTS.DEFAULT_LOCALE, mode, () => registryNow() as CarbonBase);
+    return (this as unknown as typeof CarbonStatics).rawCreateFromFormat.call(this, fmt, translatedTime, timezone) as R | null;
+  }
+
+  static createFromLocaleIsoFormat<R extends CarbonBase>(this: Static<R>, format: string, locale: string, time: string, timezone: TimeZoneInput | null = null): R | null {
+    let fmt = L.expandIsoLocaleFormats(format, locale);
+    const tokens = fmt.replace(/\\./gsu, '');
+    const mode = L.namesTranslationMode(tokens, /M{3}/, /d{2}/);
+    const now = () => registryNow() as CarbonBase;
+    const translatedTime = L.translateTimeString(time, locale, CONSTANTS.DEFAULT_LOCALE, mode, now);
+    fmt = fmt.replace(/(?:\\[a-zA-Z])+/g, (m) => L.translateTimeString(m.split('\\').join(''), locale, CONSTANTS.DEFAULT_LOCALE, mode, now).replace(/[a-zA-Z]/g, '\\$&'));
+    try {
+      return (this as unknown as typeof CarbonStatics).createFromIsoFormat.call(this, fmt, translatedTime, timezone, locale) as R | null;
+    } catch (e) {
+      if (e instanceof InvalidFormatError && translatedTime !== time && e.message.includes(`'${translatedTime}'`)) {
+        throw new InvalidFormatError(e.message.split(`'${translatedTime}'`).join(`'${time}'`), { cause: e });
+      }
+      throw e;
+    }
+  }
+
+  /** parse() with localized words (translated to English first, like Carbon). */
+  static parseFromLocale<R extends CarbonBase>(this: Static<R>, time: string, locale: string | null = null, timezone: TimeZoneInput | null = null): R {
+    let text = L.translateTimeString(time, locale, CONSTANTS.DEFAULT_LOCALE, CONSTANTS.TRANSLATE_ALL, () => registryNow() as CarbonBase);
+    const month = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
+    text = text.replace(new RegExp(`(?<=\\d) (?:of|de) (?=${month}\\b)|\\b(${month}) (?:of|de) (?=\\d{4}\\b)`, 'gi'), (_m, g1: string | undefined) => (g1 ? `${g1} ` : ' '));
+    return (this as unknown as typeof CarbonStatics).rawParse.call(this, text.split("'").join(''), timezone) as R;
+  }
+
   // --- constants ----------------------------------------------------------------------------
   static readonly CONSTANTS = CONSTANTS;
+}
+
+function registryNow(): unknown {
+  return (FactoryImmutable.getInstance().getClassName() as { now(): unknown }).now();
 }
 
 function tzOfMock(): CarbonTimeZone | null {

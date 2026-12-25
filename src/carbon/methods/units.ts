@@ -557,6 +557,8 @@ P.get = function (name) {
   const key = Unit.toName(name);
   const simple = SIMPLE_GET[key];
   if (simple) return simple(this);
+  // Carbon __get: "meridiem" is the lowercase mark, "upperMeridiem" the uppercase one
+  if (key === 'meridiem') return (this as unknown as { meridiem(l: boolean): string }).meridiem(true);
   const viaMethod = (this as unknown as Record<string, unknown>)[key];
   if (typeof viaMethod === 'function' && /^[a-z]/.test(key) && GETTABLE_METHODS.has(key)) {
     return (viaMethod as () => unknown).call(this);

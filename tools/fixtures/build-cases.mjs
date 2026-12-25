@@ -5,7 +5,7 @@
  *
  * Usage: node tools/fixtures/build-cases.mjs && npm run fixtures
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -384,6 +384,167 @@ function area(name, defaults = {}) {
       }
     }
   }
+}
+
+// ---------------------------------------------------------------- locale (M4)
+{
+  const lc = area('locale');
+  const ALL = JSON.parse(readFileSync(join(ROOT, 'src/locales/index.json'), 'utf8')).locales;
+  const base = '2026-06-15 14:05:09.123456';
+  const d = (date, tz = 'UTC') => ({ $date: date, tz });
+  // every shipped locale: a broad sweep
+  for (const locale of ALL) {
+    lc({ locale, date: [base, 'UTC'], call: ['isoFormat', 'LT|LTS|L|LL|LLL|LLLL|l|ll|lll|llll'] });
+    lc({ locale, date: [base, 'UTC'], call: ['isoFormat', 'dddd|ddd|dd|MMMM|MMM|Do|DDDo|Mo|Wo|Qo|a|A|N|NNNN|y|yo'] });
+    lc({ locale, date: ['2026-01-04 03:30:00', 'UTC'], call: ['isoFormat', 'dddd D MMMM|ddd D MMM|h:mm a|LLLL'] });
+    lc({ locale, date: [base, 'UTC'], call: ['translatedFormat', 'l, j F Y — D, M — A'] });
+    lc({ locale, date: [base, 'UTC'], call: ['diffForHumans', d('2026-06-18 14:05:09')] });
+    lc({ locale, date: [base, 'UTC'], call: ['diffForHumans', d('2026-04-10 09:00:00'), null, false, 2] });
+    lc({ locale, date: [base, 'UTC'], call: ['diffForHumans', d('2026-06-15 13:04:00'), null, true] });
+    lc({ locale, date: ['2026-06-15 10:20:00', 'UTC'], call: ['diffForHumans'] });
+    lc({ locale, date: ['2024-01-01 00:00:00', 'UTC'], call: ['diffForHumans'] });
+    lc({ locale, date: ['2026-06-15 14:20:00', 'UTC'], call: ['diffForHumans'] });
+    lc({ locale, date: [base, 'UTC'], call: ['calendar', d('2026-06-14 09:00:00')] });
+    lc({ locale, date: [base, 'UTC'], call: ['calendar', d('2026-06-20 09:00:00')] });
+    lc({ locale, date: [base, 'UTC'], call: ['calendar', d('2026-07-20 09:00:00')] });
+    lc({ locale, class: 'CarbonInterval', receiver: ['make', 'P1Y2M3DT4H5M6S'], call: ['forHumans'] });
+    lc({ locale, class: 'CarbonInterval', receiver: ['make', 'P21DT1H'], call: ['forHumans', { short: true, parts: 2 }] });
+    lc({ locale, class: 'CarbonInterval', receiver: ['make', 'P1Y2M3DT4H5M6S'], call: ['forHumans', { join: true, parts: 3 }] });
+    lc({ locale, static: ['localeHasShortUnits', locale] });
+    lc({ locale, static: ['localeHasDiffSyntax', locale] });
+    lc({ locale, static: ['localeHasDiffOneDayWords', locale] });
+    lc({ locale, static: ['localeHasPeriodSyntax', locale] });
+    lc({ locale, static: ['getLocale'] });
+  }
+  // core locales: names over a week/year, meridiem over the day, options and syntax modes
+  const CORE = ['en', 'fr', 'de', 'es', 'ar', 'ur', 'ru', 'uk', 'pl', 'cs', 'ja', 'zh_CN', 'zh_TW', 'ko', 'hi', 'fa', 'tr', 'pt_BR', 'it', 'nl', 'he', 'ka', 'sr_Latn_ME', 'en_GB', 'fr_CA', 'de_AT', 'bn', 'ps', 'lt', 'ga'];
+  for (const locale of CORE) {
+    for (let i = 0; i < 7; i++) lc({ locale, date: [`2026-06-${String(15 + i).padStart(2, '0')} 12:00:00`, 'UTC'], call: ['isoFormat', 'dddd|ddd|dd|[dddd] D MMMM|e|E'] });
+    for (let m = 1; m <= 12; m++) lc({ locale, date: [`2026-${String(m).padStart(2, '0')}-05 12:00:00`, 'UTC'], call: ['isoFormat', 'MMMM|MMM|D MMMM|MMMM YYYY|Do MMMM'] });
+    for (const h of [0, 3, 6, 9, 11, 12, 15, 18, 21, 23]) lc({ locale, date: [`2026-06-15 ${String(h).padStart(2, '0')}:30:00`, 'UTC'], call: ['isoFormat', 'a|A|h:mm A|LT'] });
+    // dayName… are PHP magic properties (methods here, D-04): read through get() on both sides
+    for (const call of [['get', 'dayName'], ['get', 'shortDayName'], ['get', 'minDayName'], ['get', 'monthName'], ['get', 'shortMonthName'], ['meridiem'], ['meridiem', true], ['get', 'meridiem'], ['get', 'upperMeridiem'], ['eraName'], ['eraAbbr'], ['eraNarrow'], ['eraYear'], ['get', 'localeDayOfWeek'], ['get', 'shortLocaleDayOfWeek'], ['get', 'localeMonth'], ['get', 'shortLocaleMonth'], ['getTranslatedDayName', 'dddd D'], ['getTranslatedMonthName', 'D MMMM'], ['getTranslatedShortMonthName', 'D MMM'], ['ordinal', 'day'], ['ordinal', 'month', 'M'], ['getAltNumber', 'day'], ['locale'], ['getIsoFormats'], ['getCalendarFormats']]) {
+      lc({ locale, date: [base, 'UTC'], call });
+    }
+    for (const n of [0, 1, 2, 3, 4, 5, 11, 12, 21, 22, 25, 101, 111]) {
+      lc({ locale, class: 'CarbonInterval', receiver: ['make', `PT${n}H`], call: ['forHumans'] });
+      lc({ locale, class: 'CarbonInterval', receiver: ['make', `P${n}D`], call: ['forHumans', { short: true }] });
+      lc({ locale, date: [base, 'UTC'], call: ['diffForHumans', d(`2026-06-15 14:05:09`), null, false, 1] });
+      lc({ locale, date: [base, 'UTC'], chain: [['subMinutes', n], ['diffForHumans']] });
+      lc({ locale, date: [base, 'UTC'], chain: [['addYears', n], ['diffForHumans', d(base)]] });
+    }
+    const other = d('2026-06-12 10:00:00');
+    for (const syntax of [0, 1, 2, 3]) {
+      lc({ locale, date: [base, 'UTC'], call: ['diffForHumans', other, syntax] });
+      lc({ locale, date: [base, 'UTC'], call: ['diffForHumans', other, syntax, true, 3] });
+    }
+    for (const opts of [{ parts: 3, join: true }, { parts: 3, join: ', ' }, { parts: 2, join: [' & ', ' and '] }, { aUnit: true }, { minimumUnit: 'hour', parts: 4 }, { skip: ['day'], parts: 3 }, { parts: 7, short: true, syntax: 0 }, { other: d('2026-06-15 14:05:09'), options: 2 }, { altNumbers: true }]) {
+      lc({ locale, date: [base, 'UTC'], call: ['diffForHumans', { other: d('2026-05-01 08:00:00'), ...opts }] });
+    }
+    for (const [date, opt] of [['2026-06-14 09:00:00', 1], ['2026-06-16 09:00:00', 1], ['2026-06-13 09:00:00', 2], ['2026-06-17 09:00:00', 2], ['2026-06-15 10:20:30', 4], ['2026-06-15 10:20:30', 8]]) {
+      lc({ locale, date: [date, 'UTC'], call: ['diffForHumans', null, null, false, 1, opt] });
+    }
+    for (const call of [['ago'], ['fromNow'], ['toNow'], ['from', d('2026-06-10')], ['since', d('2026-06-10')], ['to', d('2026-06-10')], ['until', d('2026-06-10')], ['timespan', d('2025-03-01 08:00:00')], ['shortRelativeDiffForHumans', d('2026-06-10')], ['longAbsoluteDiffForHumans', d('2026-06-10')], ['shortRelativeToNowDiffForHumans'], ['longRelativeToOtherDiffForHumans', d('2026-06-10'), 2]]) {
+      lc({ locale, date: ['2026-06-12 08:30:00', 'UTC'], call });
+    }
+    for (const [ref, tz] of [['2026-06-15 01:00:00', 'UTC'], ['2026-06-16 23:00:00', 'UTC'], ['2026-06-12 12:00:00', 'UTC'], ['2026-06-08 12:00:00', 'UTC'], ['2026-06-09 12:00:00', 'Asia/Karachi']]) {
+      lc({ locale, date: [base, 'UTC'], call: ['calendar', d(ref, tz)] });
+    }
+    lc({ locale, class: 'CarbonPeriod', receiver: ['create', '2026-01-01', '2 days', '2026-01-09'], call: ['toString'] });
+    lc({ locale, class: 'CarbonPeriod', receiver: ['create', 'R4/2026-01-01T00:00:00Z/P1W'], call: ['toString'] });
+    lc({ locale, class: 'CarbonInterval', receiver: ['make', 'P1Y2M3DT4H5M6.5S'], call: ['forHumans', { parts: -1, join: true }] });
+    lc({ locale, class: 'CarbonInterval', receiver: ['make', 'P1Y2M3DT4H5M6S'], call: ['forHumans', { syntax: 1, parts: 2 }] });
+    lc({ locale, class: 'CarbonInterval', receiver: ['make', 'PT0S'], call: ['forHumans'] });
+    lc({ locale, class: 'CarbonInterval', receiver: ['make', 'PT90M'], call: ['forHumans', { options: 4096 }] });
+  }
+  // locale-aware parsing / translation statics (expected values from PHP; inputs built with PHP-produced strings)
+  for (const [locale, text] of [['fr', 'mercredi 3 juin 2026'], ['de', 'Mittwoch, 3. Juni 2026'], ['es', '3 de junio de 2026'], ['ru', '3 июня 2026'], ['ar', '3 يونيو 2026'], ['ur', '3 جون 2026'], ['it', 'mercoledì 3 giugno 2026'], ['pt_BR', '3 de junho de 2026'], ['tr', '3 Haziran 2026 Çarşamba'], ['pl', 'środa, 3 czerwca 2026']]) {
+    lc({ static: ['translateTimeString', text, locale, 'en'] });
+    lc({ static: ['translateTimeString', 'Wednesday 3 June 2026 2 hours ago', 'en', locale] });
+    lc({ static: ['parseFromLocale', text, locale, 'UTC'] });
+  }
+  for (const [locale, fmt, text] of [['fr', 'D MMMM YYYY', '3 juin 2026'], ['fr', 'dddd D MMMM YYYY HH:mm', 'mercredi 3 juin 2026 14:30'], ['de', 'LL', '3. Juni 2026'], ['es', 'LLLL', 'miércoles, 3 de junio de 2026 14:30'], ['ru', 'D MMMM YYYY', '3 июня 2026'], ['en', 'MMMM Do YYYY, h:mm a', 'June 3rd 2026, 2:30 pm'], ['ja', 'YYYY年M月D日', '2026年6月3日']]) {
+    lc({ static: ['createFromLocaleIsoFormat', fmt, locale, text, 'UTC'] });
+  }
+  for (const [fmt, text] of [['YYYY-MM-DD HH:mm:ss', '2026-06-03 14:30:15'], ['DDDD YYYY', '154 2026'], ['X', '1780000000'], ['YYYY-MM-DD hh:mm a', '2026-06-03 02:30 pm']]) {
+    lc({ static: ['createFromIsoFormat', fmt, text, 'UTC'] });
+  }
+  for (const [locale, fmt, text] of [['fr', 'd F Y', '03 juin 2026'], ['de', 'l, d. F Y', 'Mittwoch, 03. Juni 2026'], ['es', 'j \\d\\e F \\d\\e Y', '3 de junio de 2026']]) {
+    lc({ static: ['createFromLocaleFormat', fmt, locale, text, 'UTC'] });
+  }
+  lc({ static: ['getAvailableLocales'] });
+  for (const locale of ['FR-ca', 'zh-hant', 'zh_Hant_TW', 'me', 'xx', 'en_XX', 'de_XX', 'sr-latn-me', 'ar_SA']) {
+    lc({ locale, static: ['getLocale'] });
+    lc({ date: [base, 'UTC'], chain: [['locale', locale], ['locale']] });
+    lc({ date: [base, 'UTC'], chain: [['locale', locale], ['isoFormat', 'dddd LLLL']] });
+    lc({ date: [base, 'UTC'], chain: [['locale', locale], ['diffForHumans', d('2026-06-10')]] });
+  }
+  lc({ date: [base, 'UTC'], chain: [['locale', 'xx', 'fr'], ['isoFormat', 'dddd LLLL']] });
+  lc({ date: [base, 'UTC'], chain: [['locale', 'de_XX', 'fr', 'es'], ['diffForHumans', d('2026-06-10')]] });
+  lc({ date: [base, 'UTC'], chain: [['locale', 'ar', 'fr'], ['getTranslationMessage', 'period_interval']] });
+
+  // every locale: parse/translate a date written with the locale's own Carbon names (strings only, closures skipped)
+  for (const locale of ALL) {
+    const m = JSON.parse(readFileSync(join(ROOT, `src/locales/data/${locale}.json`), 'utf8')).messages;
+    const month = m['months.5'];
+    const day = m['weekdays.3'];
+    const short = m['months_short.5'];
+    if (typeof month === 'string' && typeof day === 'string') {
+      lc({ locale: 'en', static: ['translateTimeString', `${day} 3 ${month} 2026`, locale, 'en'] });
+      lc({ locale: 'en', static: ['parseFromLocale', `3 ${month} 2026`, locale, 'UTC'] });
+      lc({ locale: 'en', class: 'Month', static: ['fromName', month, locale] });
+      lc({ locale: 'en', class: 'WeekDay', static: ['fromName', day, locale] });
+    }
+    if (typeof short === 'string') lc({ locale: 'en', class: 'Month', static: ['fromName', short, locale] });
+    lc({ locale: 'en', static: ['translateTimeString', 'Wednesday 3 June 2026 at 2 PM, 2 hours ago', 'en', locale] });
+    lc({ locale: 'en', static: ['translateTimeString', 'Wednesday 3 June 2026 at 2 PM', 'en', locale, 1 | 2] });
+    lc({ locale: 'en', class: 'Unit', receiver: ['from', 'hour'], call: ['singular', locale] });
+    lc({ locale: 'en', class: 'Unit', receiver: ['from', 'day'], call: ['plural', locale] });
+  }
+  for (const locale of ['fr', 'de', 'ru', 'ar', 'ur', 'ja']) {
+    lc({ class: 'WeekDay', receiver: ['from', 3], chain: [['locale', locale, { $date: '2026-06-15 10:00:00', tz: 'UTC' }], ['isoFormat', 'dddd LL']] });
+    lc({ class: 'Month', receiver: ['from', 2], chain: [['locale', locale, { $date: '2026-06-15 10:00:00', tz: 'UTC' }], ['isoFormat', 'MMMM LL']] });
+    lc({ class: 'Unit', receiver: ['from', 'week'], chain: [['locale', locale], ['forHumans']] });
+    for (const word of ['heure', 'Stunden', 'час', 'ساعة', 'گھنٹے', '時間', 'jour', 'Tag', 'xyz']) lc({ class: 'Unit', static: ['fromName', word, locale] });
+  }
+}
+
+// ---------------------------------------------------------------- locale on intervals / periods / settings (M4)
+{
+  const lm = area('locale-members');
+  const base = '2026-06-15 14:05:09.123456';
+  for (const locale of ['fr', 'de', 'ar', 'ur']) {
+    lm({ date: [base, 'UTC'], settings: { locale }, call: ['isoFormat', 'dddd LLLL'] });
+    lm({ date: [base, 'UTC'], settings: { locale: [ 'xx', locale ] }, call: ['isoFormat', 'dddd LLLL'] });
+    lm({ date: [base, 'UTC'], chain: [['settings', { locale }], ['getSettings']] });
+    lm({ date: [base, 'UTC'], chain: [['locale', locale], ['get', 'locale']] });
+    for (const cls of ['CarbonPeriod', 'CarbonPeriodImmutable']) {
+      lm({ class: cls, receiver: ['create', '2026-01-01', '2026-01-03'], chain: [['locale', locale], ['locale']] });
+      lm({ class: cls, receiver: ['create', '2026-01-01', '2026-01-03'], chain: [['locale', locale], ['first'], ['isoFormat', 'dddd LL']] });
+      lm({ class: cls, receiver: ['create', '2026-01-01', '2026-01-03'], chain: [['locale', locale], ['toString']] });
+      lm({ class: cls, receiver: ['create', '2026-01-01', '2026-01-03'], chain: [['locale', locale], ['translate', 'period_interval', { ':interval': '2 X' }]] });
+      lm({ class: cls, receiver: ['create', '2026-01-01', '2026-01-03'], chain: [['locale', locale], ['getTranslationMessage', 'year']] });
+      lm({ class: cls, receiver: ['create', '2026-01-01', '2026-01-03'], chain: [['settings', { locale }], ['get', 'locale']] });
+      lm({ class: cls, receiver: ['create', '2026-01-01', '2026-01-03'], chain: [['locale', locale], ['hasLocalTranslator']] });
+      lm({ class: cls, locale, static: ['getLocale'] });
+      lm({ class: cls, locale, static: ['localeHasPeriodSyntax', locale] });
+    }
+    lm({ class: 'CarbonInterval', receiver: ['make', 'P1DT2H'], chain: [['settings', { locale }], ['forHumans']] });
+    lm({ class: 'CarbonInterval', receiver: ['make', 'P1DT2H'], chain: [['locale', locale], ['get', 'locale']] });
+    lm({ class: 'CarbonInterval', receiver: ['make', 'P1DT2H'], chain: [['locale', locale], ['translateTimeStringTo', 'Wednesday 3 June']] });
+    lm({ class: 'CarbonInterval', locale, static: ['getLocale'] });
+    lm({ class: 'CarbonInterval', locale, static: ['localeHasShortUnits', locale] });
+    lm({ class: 'CarbonInterval', locale: 'en', static: ['getAvailableLocales'] });
+  }
+  for (const [text, locale] of [['2 heures 3 minutes', 'fr'], ['3 Tage', 'de'], ['5 минут', 'ru'], ['1 año 2 meses', 'es']]) {
+    lm({ class: 'CarbonInterval', receiver: ['parseFromLocale', text, locale], call: ['forHumans'] });
+  }
+  lm({ date: [base, 'UTC'], chain: [['locale', 'de'], ['translateTimeStringTo', 'Montag 15 Juni', 'fr']] });
+  lm({ date: [base, 'UTC'], chain: [['locale', 'fr'], ['translate', 'year', {}, 3]] });
+  lm({ date: [base, 'UTC'], chain: [['locale', 'ar'], ['translateNumber', 1234]] });
+  lm({ date: [base, 'UTC'], chain: [['locale', 'fa'], ['translate', 'hour', {}, 12, null, true]] });
+  lm({ date: [base, 'UTC'], chain: [['locale', 'ja'], ['getAltNumber', 'day']] });
+  lm({ date: [base, 'UTC'], chain: [['locale', 'ja'], ['isoFormat', 'OD OM OY OH Om Os']] });
 }
 
 for (const [name, spec] of Object.entries(files)) {

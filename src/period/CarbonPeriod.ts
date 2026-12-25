@@ -266,7 +266,7 @@ export class CarbonPeriod implements Iterable<CarbonBase> {
       case 'include_start_date': return this.isStartIncluded();
       case 'include_end_date': return this.isEndIncluded();
       case 'current': return this.current();
-      case 'locale': return this._local.locale ?? 'en';
+      case 'locale': return (this as unknown as { locale(): string }).locale();
       case 'tzname': case 'tz_name':
         return this._tzSetting === null ? null : (CarbonTimeZone.instance(this._tzSetting) as CarbonTimeZone).getName();
       default: throw new UnknownGetterError(`Unknown getter '${name}'`);
@@ -674,7 +674,7 @@ export class CarbonPeriod implements Iterable<CarbonBase> {
 
   spec(): string { return this.toIso8601String(); }
 
-  /** Localized description arrives with Milestone 4 translations; until then the ISO form. */
+  /** Replaced by the localized form in src/period/humans.ts (installed with the package entry). */
   toString(): string {
     const format = this._local.toStringFormat ?? null;
     if (typeof format === 'function') return (format as (p: CarbonPeriod) => string)(this);

@@ -1,0 +1,1990 @@
+{
+ "defaults": {
+  "class": "CarbonImmutable",
+  "defaultTz": "UTC",
+  "testNow": "2026-06-15 10:20:30.123456"
+ },
+ "cases": [
+  {
+   "id": "locale-members-0001",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "settings": {
+    "locale": "fr"
+   },
+   "call": [
+    "isoFormat",
+    "dddd LLLL"
+   ]
+  },
+  {
+   "id": "locale-members-0002",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "settings": {
+    "locale": [
+     "xx",
+     "fr"
+    ]
+   },
+   "call": [
+    "isoFormat",
+    "dddd LLLL"
+   ]
+  },
+  {
+   "id": "locale-members-0003",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "fr"
+     }
+    ],
+    [
+     "getSettings"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0004",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0005",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0006",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "first"
+    ],
+    [
+     "isoFormat",
+     "dddd LL"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0007",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "toString"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0008",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "translate",
+     "period_interval",
+     {
+      ":interval": "2 X"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0009",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "getTranslationMessage",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0010",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "fr"
+     }
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0011",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "hasLocalTranslator"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0012",
+   "class": "CarbonPeriod",
+   "locale": "fr",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0013",
+   "class": "CarbonPeriod",
+   "locale": "fr",
+   "static": [
+    "localeHasPeriodSyntax",
+    "fr"
+   ]
+  },
+  {
+   "id": "locale-members-0014",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0015",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "first"
+    ],
+    [
+     "isoFormat",
+     "dddd LL"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0016",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "toString"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0017",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "translate",
+     "period_interval",
+     {
+      ":interval": "2 X"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0018",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "getTranslationMessage",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0019",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "fr"
+     }
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0020",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "hasLocalTranslator"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0021",
+   "class": "CarbonPeriodImmutable",
+   "locale": "fr",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0022",
+   "class": "CarbonPeriodImmutable",
+   "locale": "fr",
+   "static": [
+    "localeHasPeriodSyntax",
+    "fr"
+   ]
+  },
+  {
+   "id": "locale-members-0023",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "fr"
+     }
+    ],
+    [
+     "forHumans"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0024",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0025",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "translateTimeStringTo",
+     "Wednesday 3 June"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0026",
+   "class": "CarbonInterval",
+   "locale": "fr",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0027",
+   "class": "CarbonInterval",
+   "locale": "fr",
+   "static": [
+    "localeHasShortUnits",
+    "fr"
+   ]
+  },
+  {
+   "id": "locale-members-0028",
+   "class": "CarbonInterval",
+   "locale": "en",
+   "static": [
+    "getAvailableLocales"
+   ]
+  },
+  {
+   "id": "locale-members-0029",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "settings": {
+    "locale": "de"
+   },
+   "call": [
+    "isoFormat",
+    "dddd LLLL"
+   ]
+  },
+  {
+   "id": "locale-members-0030",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "settings": {
+    "locale": [
+     "xx",
+     "de"
+    ]
+   },
+   "call": [
+    "isoFormat",
+    "dddd LLLL"
+   ]
+  },
+  {
+   "id": "locale-members-0031",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "de"
+     }
+    ],
+    [
+     "getSettings"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0032",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0033",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0034",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "first"
+    ],
+    [
+     "isoFormat",
+     "dddd LL"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0035",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "toString"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0036",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "translate",
+     "period_interval",
+     {
+      ":interval": "2 X"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0037",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "getTranslationMessage",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0038",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "de"
+     }
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0039",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "hasLocalTranslator"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0040",
+   "class": "CarbonPeriod",
+   "locale": "de",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0041",
+   "class": "CarbonPeriod",
+   "locale": "de",
+   "static": [
+    "localeHasPeriodSyntax",
+    "de"
+   ]
+  },
+  {
+   "id": "locale-members-0042",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0043",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "first"
+    ],
+    [
+     "isoFormat",
+     "dddd LL"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0044",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "toString"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0045",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "translate",
+     "period_interval",
+     {
+      ":interval": "2 X"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0046",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "getTranslationMessage",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0047",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "de"
+     }
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0048",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "hasLocalTranslator"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0049",
+   "class": "CarbonPeriodImmutable",
+   "locale": "de",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0050",
+   "class": "CarbonPeriodImmutable",
+   "locale": "de",
+   "static": [
+    "localeHasPeriodSyntax",
+    "de"
+   ]
+  },
+  {
+   "id": "locale-members-0051",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "de"
+     }
+    ],
+    [
+     "forHumans"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0052",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0053",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "translateTimeStringTo",
+     "Wednesday 3 June"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0054",
+   "class": "CarbonInterval",
+   "locale": "de",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0055",
+   "class": "CarbonInterval",
+   "locale": "de",
+   "static": [
+    "localeHasShortUnits",
+    "de"
+   ]
+  },
+  {
+   "id": "locale-members-0056",
+   "class": "CarbonInterval",
+   "locale": "en",
+   "static": [
+    "getAvailableLocales"
+   ]
+  },
+  {
+   "id": "locale-members-0057",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "settings": {
+    "locale": "ar"
+   },
+   "call": [
+    "isoFormat",
+    "dddd LLLL"
+   ]
+  },
+  {
+   "id": "locale-members-0058",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "settings": {
+    "locale": [
+     "xx",
+     "ar"
+    ]
+   },
+   "call": [
+    "isoFormat",
+    "dddd LLLL"
+   ]
+  },
+  {
+   "id": "locale-members-0059",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "ar"
+     }
+    ],
+    [
+     "getSettings"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0060",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0061",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0062",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "first"
+    ],
+    [
+     "isoFormat",
+     "dddd LL"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0063",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "toString"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0064",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "translate",
+     "period_interval",
+     {
+      ":interval": "2 X"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0065",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "getTranslationMessage",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0066",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "ar"
+     }
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0067",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "hasLocalTranslator"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0068",
+   "class": "CarbonPeriod",
+   "locale": "ar",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0069",
+   "class": "CarbonPeriod",
+   "locale": "ar",
+   "static": [
+    "localeHasPeriodSyntax",
+    "ar"
+   ]
+  },
+  {
+   "id": "locale-members-0070",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0071",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "first"
+    ],
+    [
+     "isoFormat",
+     "dddd LL"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0072",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "toString"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0073",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "translate",
+     "period_interval",
+     {
+      ":interval": "2 X"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0074",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "getTranslationMessage",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0075",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "ar"
+     }
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0076",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "hasLocalTranslator"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0077",
+   "class": "CarbonPeriodImmutable",
+   "locale": "ar",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0078",
+   "class": "CarbonPeriodImmutable",
+   "locale": "ar",
+   "static": [
+    "localeHasPeriodSyntax",
+    "ar"
+   ]
+  },
+  {
+   "id": "locale-members-0079",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "ar"
+     }
+    ],
+    [
+     "forHumans"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0080",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0081",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "translateTimeStringTo",
+     "Wednesday 3 June"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0082",
+   "class": "CarbonInterval",
+   "locale": "ar",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0083",
+   "class": "CarbonInterval",
+   "locale": "ar",
+   "static": [
+    "localeHasShortUnits",
+    "ar"
+   ]
+  },
+  {
+   "id": "locale-members-0084",
+   "class": "CarbonInterval",
+   "locale": "en",
+   "static": [
+    "getAvailableLocales"
+   ]
+  },
+  {
+   "id": "locale-members-0085",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "settings": {
+    "locale": "ur"
+   },
+   "call": [
+    "isoFormat",
+    "dddd LLLL"
+   ]
+  },
+  {
+   "id": "locale-members-0086",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "settings": {
+    "locale": [
+     "xx",
+     "ur"
+    ]
+   },
+   "call": [
+    "isoFormat",
+    "dddd LLLL"
+   ]
+  },
+  {
+   "id": "locale-members-0087",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "ur"
+     }
+    ],
+    [
+     "getSettings"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0088",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0089",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0090",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "first"
+    ],
+    [
+     "isoFormat",
+     "dddd LL"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0091",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "toString"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0092",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "translate",
+     "period_interval",
+     {
+      ":interval": "2 X"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0093",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "getTranslationMessage",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0094",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "ur"
+     }
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0095",
+   "class": "CarbonPeriod",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "hasLocalTranslator"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0096",
+   "class": "CarbonPeriod",
+   "locale": "ur",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0097",
+   "class": "CarbonPeriod",
+   "locale": "ur",
+   "static": [
+    "localeHasPeriodSyntax",
+    "ur"
+   ]
+  },
+  {
+   "id": "locale-members-0098",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0099",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "first"
+    ],
+    [
+     "isoFormat",
+     "dddd LL"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0100",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "toString"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0101",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "translate",
+     "period_interval",
+     {
+      ":interval": "2 X"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0102",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "getTranslationMessage",
+     "year"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0103",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "ur"
+     }
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0104",
+   "class": "CarbonPeriodImmutable",
+   "receiver": [
+    "create",
+    "2026-01-01",
+    "2026-01-03"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "hasLocalTranslator"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0105",
+   "class": "CarbonPeriodImmutable",
+   "locale": "ur",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0106",
+   "class": "CarbonPeriodImmutable",
+   "locale": "ur",
+   "static": [
+    "localeHasPeriodSyntax",
+    "ur"
+   ]
+  },
+  {
+   "id": "locale-members-0107",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "settings",
+     {
+      "locale": "ur"
+     }
+    ],
+    [
+     "forHumans"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0108",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "get",
+     "locale"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0109",
+   "class": "CarbonInterval",
+   "receiver": [
+    "make",
+    "P1DT2H"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ur"
+    ],
+    [
+     "translateTimeStringTo",
+     "Wednesday 3 June"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0110",
+   "class": "CarbonInterval",
+   "locale": "ur",
+   "static": [
+    "getLocale"
+   ]
+  },
+  {
+   "id": "locale-members-0111",
+   "class": "CarbonInterval",
+   "locale": "ur",
+   "static": [
+    "localeHasShortUnits",
+    "ur"
+   ]
+  },
+  {
+   "id": "locale-members-0112",
+   "class": "CarbonInterval",
+   "locale": "en",
+   "static": [
+    "getAvailableLocales"
+   ]
+  },
+  {
+   "id": "locale-members-0113",
+   "class": "CarbonInterval",
+   "receiver": [
+    "parseFromLocale",
+    "2 heures 3 minutes",
+    "fr"
+   ],
+   "call": [
+    "forHumans"
+   ]
+  },
+  {
+   "id": "locale-members-0114",
+   "class": "CarbonInterval",
+   "receiver": [
+    "parseFromLocale",
+    "3 Tage",
+    "de"
+   ],
+   "call": [
+    "forHumans"
+   ]
+  },
+  {
+   "id": "locale-members-0115",
+   "class": "CarbonInterval",
+   "receiver": [
+    "parseFromLocale",
+    "5 минут",
+    "ru"
+   ],
+   "call": [
+    "forHumans"
+   ]
+  },
+  {
+   "id": "locale-members-0116",
+   "class": "CarbonInterval",
+   "receiver": [
+    "parseFromLocale",
+    "1 año 2 meses",
+    "es"
+   ],
+   "call": [
+    "forHumans"
+   ]
+  },
+  {
+   "id": "locale-members-0117",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "de"
+    ],
+    [
+     "translateTimeStringTo",
+     "Montag 15 Juni",
+     "fr"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0118",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fr"
+    ],
+    [
+     "translate",
+     "year",
+     {},
+     3
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0119",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ar"
+    ],
+    [
+     "translateNumber",
+     1234
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0120",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "fa"
+    ],
+    [
+     "translate",
+     "hour",
+     {},
+     12,
+     null,
+     true
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0121",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ja"
+    ],
+    [
+     "getAltNumber",
+     "day"
+    ]
+   ]
+  },
+  {
+   "id": "locale-members-0122",
+   "date": [
+    "2026-06-15 14:05:09.123456",
+    "UTC"
+   ],
+   "chain": [
+    [
+     "locale",
+     "ja"
+    ],
+    [
+     "isoFormat",
+     "OD OM OY OH Om Os"
+    ]
+   ]
+  }
+ ]
+}

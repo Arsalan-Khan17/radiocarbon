@@ -227,6 +227,13 @@ Covered by D-03. `endOf*` returns `.999999` in microsecond mode (default) and `.
 - Each locale is a separate module for tree-shaking. Registration is explicit (`registerLocale(fr)`) or lazy (`setLocaleLoader(id => import(...))`). English (`en`) is bundled by default.
 - **Compatibility matrix** (`docs/locales.md`, generated). Per locale: data ported (yes/no), closures ported (n/m), fixture pass rate. A locale is claimed as supported only at 100% fixture pass.
 
+**As implemented (Milestone 4).**
+- `tools/locales/convert.php` includes every Lang file, flattens keys like Symfony's `ArrayLoader` (`months.0`), writes closures as `{"$fn": "<file>:<line>"}` references and infinite floats (Thai eras) as `{"$float": "INF"}`. The output is `src/locales/data/<id>.json` (824 files, 3.7 MB measured). Encoding errors fail the run (`JSON_THROW_ON_ERROR`) after a silent empty `th.json` was found in M4.
+- 142 distinct closures are hand-ported in `src/locales/functions/<locale>.ts`, indexed by `tools/locales/build-fn-index.mjs`. `tools/locales/eval-closures.php` runs each PHP closure over its domain (47,504 inputs). `tests/unit/locale-closures.test.ts` requires identical output. PCRE-specific details were ported explicitly: `/u` word boundaries, ASCII `\s`, and `$` before a final newline.
+- **Loading.** `en` is bundled. On Node, other locales are read synchronously from `dist/locales/data/<id>.json` the first time they are used (`process.getBuiltinModule('node:fs')`). Elsewhere, `import 'radiocarbon/locales/<id>'` stores the data in a `globalThis` registry (`Symbol.for('radiocarbon.localeData')`) shared by every copy of the library, and `setLocaleLoader()` installs a custom synchronous loader. Loading stays synchronous because Carbon's API (`locale()`, `setLocale()`) is synchronous. Custom ids are normalised at registration, as `setLocale()` would ask for them.
+- **Translator.** Carbon `AbstractTranslator` semantics: construction in "initializing" mode (an unknown locale is kept, untranslated), normalisation, the `me`/`scr` aliases, macro-language loading for unknown regional tags, singleton eviction, and `auto` (from `Intl`'s default locale, scored like Carbon's `compareChunkLists`). Fallback catalogues follow Symfony `LocaleFallbackProvider`: parents.json, then the tag minus its last subtag, then the configured fallbacks. The reference PHP has `intl` (`locale_parse`), which gives the same result for underscore tags. Only loaded locales contribute messages.
+- PCRE fragments from locale data (`*_regexp`, unit words) are converted by `src/i18n/pcre.ts`. A `{` that does not open a valid quantifier, and a stray `}`/`]`, are escaped, because PCRE reads them literally and JS `u`-mode rejects them (found in `br` and `el`). `preg_quote` escapes only JS syntax characters.
+
 ---
 
 ## D-14 Serialization
@@ -356,6 +363,7 @@ Each one was found by reading Carbon 3.16.1 source and/or measuring it, and is r
 | 5 | PHP `toString()` (Carbon method) prints a JS-Date-like string, while `__toString` uses `toStringFormat` | `toString()` follows `__toString` (JS string conversion calls `toString`). The JS-Date-like format becomes `toJsDateString()` (Milestone 4, together with isoFormat) | JS language |
 
 | 6 | `CarbonPeriod::equalTo()` against a period without an end date raises a PHP `TypeError` (`Carbon::eq(null)`) | returns `false` | PHP type-system artefact |
+| 7 | `locale()` on `CarbonImmutable` and `CarbonPeriodImmutable` assigns the translator on the receiver and returns `$this` (measured: `$d === $d->locale('fr')`, and `$d->dayName` becomes French) | returns a copy; the receiver is unchanged. `Carbon` and `CarbonInterval` change in place, as in PHP | Immutability guarantee (spec §3.2), as #4 |
 
 Reproduced on purpose (Carbon quirks that are well-defined, not bugs to fix): `addUTC*` drops microseconds (`setTimestamp(int)`); `addUTCMicroseconds(1.5)` throws because Carbon re-parses `@ts.µs.5`; negative timestamps apply the µs fraction backwards in that path; `closest()`/`farthest()` return the argument as given (possibly a string); `createFromTimestamp()` returns a `+00:00` offset zone, not `UTC`.
 

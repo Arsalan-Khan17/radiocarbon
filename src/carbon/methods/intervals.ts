@@ -23,8 +23,10 @@ const P = CarbonBase.prototype;
 
 P.diffAsCarbonInterval = function (date = null, absolute = false, skip = []) {
   const interval = CarbonInterval.diff(this, this._resolveCarbon(date), absolute, skip);
-  if (this._local.locale != null) interval.settings({ locale: this._local.locale });
-  return interval;
+  // Carbon: ->setLocalTranslator($this->getLocalTranslator())
+  return (interval as unknown as { setLocalTranslator(t: unknown): CarbonInterval }).setLocalTranslator(
+    (this as unknown as { _translator(): unknown })._translator(),
+  );
 };
 
 P.diff = function (date = null, absolute = false, skip = []) {

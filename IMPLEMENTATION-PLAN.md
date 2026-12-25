@@ -112,7 +112,7 @@ Each WP is done only when: code is in place; unit tests cover every public metho
 
 **Milestone 3 exit:** intervals, periods and differences are fixture-verified (English formatting).
 
-### Milestone 4 — Localization
+### Milestone 4 — Localization — **complete 2026-12-25** (see handoff.md; all 824 locales at 100% of their fixture cases, matrix in docs/locales.md)
 
 | WP | Content | Depends on | Size |
 |---|---|---|---|

@@ -15,6 +15,9 @@ import './methods/options.js';
 import './methods/intervals.js';
 import './methods/periods.js';
 import '../enums/helpers.js';
+import './methods/localization.js';
+import '../interval/humans.js';
+import '../period/humans.js';
 import './methods/magic.js';
 
 export { CarbonBase, type DateInput } from './CarbonBase.js';

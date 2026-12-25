@@ -1,0 +1,4643 @@
+[
+    {
+        "id": "af:67",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static fn ($number) => $number.(($number === 1 || $number === 8 || $number >= 20) ? 'ste' : 'de'),\n",
+        "keys": {
+            "af": [
+                "ordinal"
+            ],
+            "af_NA": [
+                "ordinal"
+            ],
+            "af_ZA": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "az:107",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'gecə';\n        }\n        if ($hour < 12) {\n            return 'səhər';\n        }\n        if ($hour < 17) {\n            return 'gündüz';\n        }\n\n        return 'axşam';\n    },\n",
+        "keys": {
+            "az": [
+                "meridiem"
+            ],
+            "az_AZ": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "az:77",
+        "params": [
+            "number"
+        ],
+        "uses": [
+            "suffixes"
+        ],
+        "source": "    'ordinal' => static function ($number) {\n        if ($number === 0) { // special case for zero\n            return \"$number-ıncı\";\n        }\n\n        static $suffixes = [\n            1 => '-inci',\n            5 => '-inci',\n            8 => '-inci',\n            70 => '-inci',\n            80 => '-inci',\n            2 => '-nci',\n            7 => '-nci',\n            20 => '-nci',\n            50 => '-nci',\n            3 => '-üncü',\n            4 => '-üncü',\n            100 => '-üncü',\n            6 => '-ncı',\n            9 => '-uncu',\n            10 => '-uncu',\n            30 => '-uncu',\n            60 => '-ıncı',\n            90 => '-ıncı',\n        ];\n\n        $lastDigit = $number % 10;\n\n        return $number.($suffixes[$lastDigit] ?? $suffixes[$number % 100 - $lastDigit] ?? $suffixes[$number >= 100 ? 100 : -1] ?? '');\n    },\n",
+        "keys": {
+            "az": [
+                "ordinal"
+            ],
+            "az_AZ": [
+                "ordinal"
+            ],
+            "az_Cyrl": [
+                "ordinal"
+            ],
+            "az_Latn": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "be:120",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $current) => match ($current->dayOfWeek) {\n            1, 2, 4 => '[У мінулы] dddd [ў] LT',\n            default => '[У мінулую] dddd [ў] LT',\n        },\n",
+        "keys": {
+            "be": [
+                "calendar.lastWeek"
+            ],
+            "be_BY": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "be:126",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static fn ($number, $period) => match ($period) {\n        'M', 'd', 'DDD', 'w', 'W' => ($number % 10 === 2 || $number % 10 === 3) &&\n                ($number % 100 !== 12 && $number % 100 !== 13) ? $number.'-і' : $number.'-ы',\n        'D' => $number.'-га',\n        default => $number,\n    },\n",
+        "keys": {
+            "be": [
+                "ordinal"
+            ],
+            "be_BY": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "be:132",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'ночы';\n        }\n\n        if ($hour < 12) {\n            return 'раніцы';\n        }\n\n        if ($hour < 17) {\n            return 'дня';\n        }\n\n        return 'вечара';\n    },\n",
+        "keys": {
+            "be": [
+                "meridiem"
+            ],
+            "be_BY": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "bg:69",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $current) => match ($current->dayOfWeek) {\n            0, 3, 6 => '[В изминалата] dddd [в] LT',\n            default => '[В изминалия] dddd [в] LT',\n        },\n",
+        "keys": {
+            "bg": [
+                "calendar.lastWeek"
+            ],
+            "bg_BG": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "bg:75",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        $lastDigit = $number % 10;\n        $last2Digits = $number % 100;\n        if ($number === 0) {\n            return \"$number-ев\";\n        }\n        if ($last2Digits === 0) {\n            return \"$number-ен\";\n        }\n        if ($last2Digits > 10 && $last2Digits < 20) {\n            return \"$number-ти\";\n        }\n        if ($lastDigit === 1) {\n            return \"$number-ви\";\n        }\n        if ($lastDigit === 2) {\n            return \"$number-ри\";\n        }\n        if ($lastDigit === 7 || $lastDigit === 8) {\n            return \"$number-ми\";\n        }\n\n        return \"$number-ти\";\n    },\n",
+        "keys": {
+            "bg": [
+                "ordinal"
+            ],
+            "bg_BG": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "bn:104",
+        "params": [
+            "number"
+        ],
+        "uses": [
+            "bengaliNumbers"
+        ],
+        "source": "    'ordinal' => static function ($number) use ($bengaliNumbers) {\n        // Convert to Bengali numerals\n        $bengaliNumber = str_replace(\n            ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],\n            $bengaliNumbers,\n            (string) $number\n        );\n\n        // Apply Bengali ordinal rules\n        $lastDigit = $number % 10;\n        $lastTwoDigits = $number % 100;\n\n        // Special cases for teens (11-19) always use তম\n        if ($lastTwoDigits >= 11 && $lastTwoDigits <= 19) {\n            return $bengaliNumber.'তম';\n        }\n\n        // For numbers 1-10, use specific rules\n        if ($number <= 10) {\n            switch ($number) {\n                case 1:\n                case 5:\n                case 7:\n                case 8:\n                case 9:\n                case 10:\n                    return $bengaliNumber.'ম';\n                case 2:\n                case 3:\n                    return $bengaliNumber.'য়';\n                case 4:\n                    return $bengaliNumber.'র্থ';\n                case 6:\n                    return $bengaliNumber.'ষ্ঠ';\n                default:\n                    return $bengaliNumber.'তম';\n            }\n        }\n\n        // For numbers > 20, all use তম\n        return $bengaliNumber.'তম';\n    },\n",
+        "keys": {
+            "bn": [
+                "ordinal"
+            ],
+            "bn_BD": [
+                "ordinal"
+            ],
+            "bn_IN": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "bn:83",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'রাত';\n        }\n        if ($hour < 10) {\n            return 'সকাল';\n        }\n        if ($hour < 17) {\n            return 'দুপুর';\n        }\n        if ($hour < 20) {\n            return 'বিকাল';\n        }\n\n        return 'রাত';\n    },\n",
+        "keys": {
+            "bn": [
+                "meridiem"
+            ],
+            "bn_BD": [
+                "meridiem"
+            ],
+            "bn_IN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "bo:53",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'མཚན་མོ';\n        }\n        if ($hour < 10) {\n            return 'ཞོགས་ཀས';\n        }\n        if ($hour < 17) {\n            return 'ཉིན་གུང';\n        }\n        if ($hour < 20) {\n            return 'དགོང་དག';\n        }\n\n        return 'མཚན་མོ';\n    },\n",
+        "keys": {
+            "bo": [
+                "meridiem"
+            ],
+            "bo_CN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "br:58",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static fn ($number) => $number.($number === 1 ? 'añ' : 'vet'),\n",
+        "keys": {
+            "br": [
+                "ordinal"
+            ],
+            "br_FR": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "bs:69",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static fn (CarbonInterface $current) => match ($current->dayOfWeek) {\n            0 => '[u] [nedjelju] [u] LT',\n            3 => '[u] [srijedu] [u] LT',\n            6 => '[u] [subotu] [u] LT',\n            default => '[u] dddd [u] LT',\n        },\n",
+        "keys": {
+            "bs": [
+                "calendar.nextWeek"
+            ],
+            "bs_BA": [
+                "calendar.nextWeek"
+            ],
+            "bs_Cyrl": [
+                "calendar.nextWeek"
+            ],
+            "bs_Latn": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "bs:76",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $current) => match ($current->dayOfWeek) {\n            0, 3 => '[prošlu] dddd [u] LT',\n            6 => '[prošle] [subote] [u] LT',\n            default => '[prošli] dddd [u] LT',\n        },\n",
+        "keys": {
+            "bs": [
+                "calendar.lastWeek"
+            ],
+            "bs_BA": [
+                "calendar.lastWeek"
+            ],
+            "bs_Cyrl": [
+                "calendar.lastWeek"
+            ],
+            "bs_Latn": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "ca:75",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'sameDay' => static function (CarbonInterface $current) {\n            return '[avui a '.($current->hour !== 1 ? 'les' : 'la').'] LT';\n        },\n",
+        "keys": {
+            "ca": [
+                "calendar.sameDay"
+            ],
+            "ca_AD": [
+                "calendar.sameDay"
+            ],
+            "ca_ES": [
+                "calendar.sameDay"
+            ],
+            "ca_ES_Valencia": [
+                "calendar.sameDay"
+            ],
+            "ca_FR": [
+                "calendar.sameDay"
+            ],
+            "ca_IT": [
+                "calendar.sameDay"
+            ]
+        }
+    },
+    {
+        "id": "ca:78",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'nextDay' => static function (CarbonInterface $current) {\n            return '[demà a '.($current->hour !== 1 ? 'les' : 'la').'] LT';\n        },\n",
+        "keys": {
+            "ca": [
+                "calendar.nextDay"
+            ],
+            "ca_AD": [
+                "calendar.nextDay"
+            ],
+            "ca_ES": [
+                "calendar.nextDay"
+            ],
+            "ca_ES_Valencia": [
+                "calendar.nextDay"
+            ],
+            "ca_FR": [
+                "calendar.nextDay"
+            ],
+            "ca_IT": [
+                "calendar.nextDay"
+            ]
+        }
+    },
+    {
+        "id": "ca:81",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static function (CarbonInterface $current) {\n            return 'dddd [a '.($current->hour !== 1 ? 'les' : 'la').'] LT';\n        },\n",
+        "keys": {
+            "ca": [
+                "calendar.nextWeek"
+            ],
+            "ca_AD": [
+                "calendar.nextWeek"
+            ],
+            "ca_ES": [
+                "calendar.nextWeek"
+            ],
+            "ca_ES_Valencia": [
+                "calendar.nextWeek"
+            ],
+            "ca_FR": [
+                "calendar.nextWeek"
+            ],
+            "ca_IT": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "ca:84",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastDay' => static function (CarbonInterface $current) {\n            return '[ahir a '.($current->hour !== 1 ? 'les' : 'la').'] LT';\n        },\n",
+        "keys": {
+            "ca": [
+                "calendar.lastDay"
+            ],
+            "ca_AD": [
+                "calendar.lastDay"
+            ],
+            "ca_ES": [
+                "calendar.lastDay"
+            ],
+            "ca_ES_Valencia": [
+                "calendar.lastDay"
+            ],
+            "ca_FR": [
+                "calendar.lastDay"
+            ],
+            "ca_IT": [
+                "calendar.lastDay"
+            ]
+        }
+    },
+    {
+        "id": "ca:87",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static function (CarbonInterface $current) {\n            return '[el] dddd [passat a '.($current->hour !== 1 ? 'les' : 'la').'] LT';\n        },\n",
+        "keys": {
+            "ca": [
+                "calendar.lastWeek"
+            ],
+            "ca_AD": [
+                "calendar.lastWeek"
+            ],
+            "ca_ES": [
+                "calendar.lastWeek"
+            ],
+            "ca_ES_Valencia": [
+                "calendar.lastWeek"
+            ],
+            "ca_FR": [
+                "calendar.lastWeek"
+            ],
+            "ca_IT": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "ca:92",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, $period) {\n        return $number.(\n            ($period === 'w' || $period === 'W') ? 'a' : (\n                ($number === 1) ? 'r' : (\n                    ($number === 2) ? 'n' : (\n                        ($number === 3) ? 'r' : (\n                            ($number === 4) ? 't' : 'è'\n                        )\n                    )\n                )\n            )\n        );\n    },\n",
+        "keys": {
+            "ca": [
+                "ordinal"
+            ],
+            "ca_AD": [
+                "ordinal"
+            ],
+            "ca_ES": [
+                "ordinal"
+            ],
+            "ca_ES_Valencia": [
+                "ordinal"
+            ],
+            "ca_FR": [
+                "ordinal"
+            ],
+            "ca_IT": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "cs:34",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "$za = static function ($time) {\n    return 'za '.strtr($time, [\n        'hodina' => 'hodinu',\n        'minuta' => 'minutu',\n        'sekunda' => 'sekundu',\n    ]);\n};\n",
+        "keys": {
+            "cs": [
+                "from_now",
+                "after"
+            ],
+            "cs_CZ": [
+                "from_now",
+                "after"
+            ]
+        }
+    },
+    {
+        "id": "cs:42",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "$pred = static function ($time) {\n    $time = strtr($time, [\n        'hodina' => 'hodinou',\n        'minuta' => 'minutou',\n        'sekunda' => 'sekundou',\n    ]);\n    $time = preg_replace('/hodiny?(?!\\w)/', 'hodinami', $time);\n    $time = preg_replace('/minuty?(?!\\w)/', 'minutami', $time);\n    $time = preg_replace('/sekundy?(?!\\w)/', 'sekundami', $time);\n\n    return \"před $time\";\n};\n",
+        "keys": {
+            "cs": [
+                "ago",
+                "before"
+            ],
+            "cs_CZ": [
+                "ago",
+                "before"
+            ]
+        }
+    },
+    {
+        "id": "cv:34",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'from_now' => static function ($time) {\n        return $time.(preg_match('/сехет$/u', $time) ? 'рен' : (preg_match('/ҫул/', $time) ? 'тан' : 'ран'));\n    },\n",
+        "keys": {
+            "cv": [
+                "from_now"
+            ],
+            "cv_RU": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "cy:67",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        return $number.(\n            $number > 20\n                ? (\\in_array((int) $number, [40, 50, 60, 80, 100], true) ? 'fed' : 'ain')\n                : ([\n                    '', 'af', 'il', 'ydd', 'ydd', 'ed', 'ed', 'ed', 'fed', 'fed', 'fed', // 1af to 10fed\n                    'eg', 'fed', 'eg', 'eg', 'fed', 'eg', 'eg', 'fed', 'eg', 'fed', // 11eg to 20fed\n                ])[$number] ?? ''\n        );\n    },\n",
+        "keys": {
+            "cy": [
+                "ordinal"
+            ],
+            "cy_GB": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "de:82",
+        "params": [
+            "interval"
+        ],
+        "uses": [],
+        "source": "    'period_interval' => static function (string $interval = '') {\n        /** @var string $output */\n        $output = preg_replace('/^(ein|eine|1)\\s+/u', '', $interval);\n\n        if (preg_match('/^(ein|1)( Monat| Mon.| Tag| Tg.)/u', $interval)) {\n            return \"jeden $output\";\n        }\n\n        if (preg_match('/^(ein|1)( Jahr| J.)/u', $interval)) {\n            return \"jedes $output\";\n        }\n\n        return \"jede $output\";\n    },\n",
+        "keys": {
+            "de": [
+                "period_interval"
+            ],
+            "de_AT": [
+                "period_interval"
+            ],
+            "de_BE": [
+                "period_interval"
+            ],
+            "de_CH": [
+                "period_interval"
+            ],
+            "de_DE": [
+                "period_interval"
+            ],
+            "de_IT": [
+                "period_interval"
+            ],
+            "de_LI": [
+                "period_interval"
+            ],
+            "de_LU": [
+                "period_interval"
+            ]
+        }
+    },
+    {
+        "id": "el:79",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $current) => match ($current->dayOfWeek) {\n            6 => '[το προηγούμενο] dddd [{}] LT',\n            default => '[την προηγούμενη] dddd [{}] LT',\n        },\n",
+        "keys": {
+            "el": [
+                "calendar.lastWeek"
+            ],
+            "el_CY": [
+                "calendar.lastWeek"
+            ],
+            "el_GR": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "en:71",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        $lastDigit = $number % 10;\n\n        return $number.(\n            ((int) ($number % 100 / 10) === 1) ? 'th' : (\n                ($lastDigit === 1) ? 'st' : (\n                    ($lastDigit === 2) ? 'nd' : (\n                        ($lastDigit === 3) ? 'rd' : 'th'\n                    )\n                )\n            )\n        );\n    },\n",
+        "keys": {
+            "aa": [
+                "ordinal"
+            ],
+            "aa_DJ": [
+                "ordinal"
+            ],
+            "aa_ER": [
+                "ordinal"
+            ],
+            "aa_ER@saaho": [
+                "ordinal"
+            ],
+            "aa_ET": [
+                "ordinal"
+            ],
+            "agq": [
+                "ordinal"
+            ],
+            "agr": [
+                "ordinal"
+            ],
+            "agr_PE": [
+                "ordinal"
+            ],
+            "ak": [
+                "ordinal"
+            ],
+            "ak_GH": [
+                "ordinal"
+            ],
+            "am": [
+                "ordinal"
+            ],
+            "am_ET": [
+                "ordinal"
+            ],
+            "an": [
+                "ordinal"
+            ],
+            "an_ES": [
+                "ordinal"
+            ],
+            "anp": [
+                "ordinal"
+            ],
+            "anp_IN": [
+                "ordinal"
+            ],
+            "as": [
+                "ordinal"
+            ],
+            "as_IN": [
+                "ordinal"
+            ],
+            "asa": [
+                "ordinal"
+            ],
+            "ayc": [
+                "ordinal"
+            ],
+            "ayc_PE": [
+                "ordinal"
+            ],
+            "az_Arab": [
+                "ordinal"
+            ],
+            "az_IR": [
+                "ordinal"
+            ],
+            "bas": [
+                "ordinal"
+            ],
+            "be_BY@latin": [
+                "ordinal"
+            ],
+            "bem": [
+                "ordinal"
+            ],
+            "bem_ZM": [
+                "ordinal"
+            ],
+            "ber": [
+                "ordinal"
+            ],
+            "ber_DZ": [
+                "ordinal"
+            ],
+            "ber_MA": [
+                "ordinal"
+            ],
+            "bez": [
+                "ordinal"
+            ],
+            "bhb": [
+                "ordinal"
+            ],
+            "bhb_IN": [
+                "ordinal"
+            ],
+            "bho": [
+                "ordinal"
+            ],
+            "bho_IN": [
+                "ordinal"
+            ],
+            "bi": [
+                "ordinal"
+            ],
+            "bi_VU": [
+                "ordinal"
+            ],
+            "brx": [
+                "ordinal"
+            ],
+            "brx_IN": [
+                "ordinal"
+            ],
+            "byn": [
+                "ordinal"
+            ],
+            "byn_ER": [
+                "ordinal"
+            ],
+            "ccp": [
+                "ordinal"
+            ],
+            "ccp_IN": [
+                "ordinal"
+            ],
+            "ce": [
+                "ordinal"
+            ],
+            "ce_RU": [
+                "ordinal"
+            ],
+            "cgg": [
+                "ordinal"
+            ],
+            "chr": [
+                "ordinal"
+            ],
+            "chr_US": [
+                "ordinal"
+            ],
+            "cmn": [
+                "ordinal"
+            ],
+            "cmn_TW": [
+                "ordinal"
+            ],
+            "crh": [
+                "ordinal"
+            ],
+            "crh_UA": [
+                "ordinal"
+            ],
+            "cu": [
+                "ordinal"
+            ],
+            "dav": [
+                "ordinal"
+            ],
+            "dje": [
+                "ordinal"
+            ],
+            "doi": [
+                "ordinal"
+            ],
+            "doi_IN": [
+                "ordinal"
+            ],
+            "dsb": [
+                "ordinal"
+            ],
+            "dsb_DE": [
+                "ordinal"
+            ],
+            "dua": [
+                "ordinal"
+            ],
+            "dyo": [
+                "ordinal"
+            ],
+            "dz": [
+                "ordinal"
+            ],
+            "dz_BT": [
+                "ordinal"
+            ],
+            "ebu": [
+                "ordinal"
+            ],
+            "ee": [
+                "ordinal"
+            ],
+            "ee_TG": [
+                "ordinal"
+            ],
+            "en": [
+                "ordinal"
+            ],
+            "en_001": [
+                "ordinal"
+            ],
+            "en_150": [
+                "ordinal"
+            ],
+            "en_AG": [
+                "ordinal"
+            ],
+            "en_AI": [
+                "ordinal"
+            ],
+            "en_AS": [
+                "ordinal"
+            ],
+            "en_AT": [
+                "ordinal"
+            ],
+            "en_AU": [
+                "ordinal"
+            ],
+            "en_BB": [
+                "ordinal"
+            ],
+            "en_BE": [
+                "ordinal"
+            ],
+            "en_BI": [
+                "ordinal"
+            ],
+            "en_BM": [
+                "ordinal"
+            ],
+            "en_BS": [
+                "ordinal"
+            ],
+            "en_BW": [
+                "ordinal"
+            ],
+            "en_BZ": [
+                "ordinal"
+            ],
+            "en_CA": [
+                "ordinal"
+            ],
+            "en_CC": [
+                "ordinal"
+            ],
+            "en_CH": [
+                "ordinal"
+            ],
+            "en_CK": [
+                "ordinal"
+            ],
+            "en_CM": [
+                "ordinal"
+            ],
+            "en_CX": [
+                "ordinal"
+            ],
+            "en_CY": [
+                "ordinal"
+            ],
+            "en_DE": [
+                "ordinal"
+            ],
+            "en_DG": [
+                "ordinal"
+            ],
+            "en_DK": [
+                "ordinal"
+            ],
+            "en_DM": [
+                "ordinal"
+            ],
+            "en_ER": [
+                "ordinal"
+            ],
+            "en_FI": [
+                "ordinal"
+            ],
+            "en_FJ": [
+                "ordinal"
+            ],
+            "en_FK": [
+                "ordinal"
+            ],
+            "en_FM": [
+                "ordinal"
+            ],
+            "en_GB": [
+                "ordinal"
+            ],
+            "en_GD": [
+                "ordinal"
+            ],
+            "en_GG": [
+                "ordinal"
+            ],
+            "en_GH": [
+                "ordinal"
+            ],
+            "en_GI": [
+                "ordinal"
+            ],
+            "en_GM": [
+                "ordinal"
+            ],
+            "en_GU": [
+                "ordinal"
+            ],
+            "en_GY": [
+                "ordinal"
+            ],
+            "en_HK": [
+                "ordinal"
+            ],
+            "en_IE": [
+                "ordinal"
+            ],
+            "en_IL": [
+                "ordinal"
+            ],
+            "en_IM": [
+                "ordinal"
+            ],
+            "en_IN": [
+                "ordinal"
+            ],
+            "en_IO": [
+                "ordinal"
+            ],
+            "en_ISO": [
+                "ordinal"
+            ],
+            "en_JE": [
+                "ordinal"
+            ],
+            "en_JM": [
+                "ordinal"
+            ],
+            "en_KE": [
+                "ordinal"
+            ],
+            "en_KI": [
+                "ordinal"
+            ],
+            "en_KN": [
+                "ordinal"
+            ],
+            "en_KY": [
+                "ordinal"
+            ],
+            "en_LC": [
+                "ordinal"
+            ],
+            "en_LR": [
+                "ordinal"
+            ],
+            "en_LS": [
+                "ordinal"
+            ],
+            "en_MG": [
+                "ordinal"
+            ],
+            "en_MH": [
+                "ordinal"
+            ],
+            "en_MO": [
+                "ordinal"
+            ],
+            "en_MP": [
+                "ordinal"
+            ],
+            "en_MS": [
+                "ordinal"
+            ],
+            "en_MT": [
+                "ordinal"
+            ],
+            "en_MU": [
+                "ordinal"
+            ],
+            "en_MW": [
+                "ordinal"
+            ],
+            "en_MY": [
+                "ordinal"
+            ],
+            "en_NA": [
+                "ordinal"
+            ],
+            "en_NF": [
+                "ordinal"
+            ],
+            "en_NG": [
+                "ordinal"
+            ],
+            "en_NL": [
+                "ordinal"
+            ],
+            "en_NR": [
+                "ordinal"
+            ],
+            "en_NU": [
+                "ordinal"
+            ],
+            "en_NZ": [
+                "ordinal"
+            ],
+            "en_PG": [
+                "ordinal"
+            ],
+            "en_PH": [
+                "ordinal"
+            ],
+            "en_PK": [
+                "ordinal"
+            ],
+            "en_PN": [
+                "ordinal"
+            ],
+            "en_PR": [
+                "ordinal"
+            ],
+            "en_PW": [
+                "ordinal"
+            ],
+            "en_RW": [
+                "ordinal"
+            ],
+            "en_SB": [
+                "ordinal"
+            ],
+            "en_SC": [
+                "ordinal"
+            ],
+            "en_SD": [
+                "ordinal"
+            ],
+            "en_SE": [
+                "ordinal"
+            ],
+            "en_SG": [
+                "ordinal"
+            ],
+            "en_SH": [
+                "ordinal"
+            ],
+            "en_SI": [
+                "ordinal"
+            ],
+            "en_SL": [
+                "ordinal"
+            ],
+            "en_SS": [
+                "ordinal"
+            ],
+            "en_SX": [
+                "ordinal"
+            ],
+            "en_SZ": [
+                "ordinal"
+            ],
+            "en_TC": [
+                "ordinal"
+            ],
+            "en_TK": [
+                "ordinal"
+            ],
+            "en_TO": [
+                "ordinal"
+            ],
+            "en_TT": [
+                "ordinal"
+            ],
+            "en_TV": [
+                "ordinal"
+            ],
+            "en_TZ": [
+                "ordinal"
+            ],
+            "en_UG": [
+                "ordinal"
+            ],
+            "en_UM": [
+                "ordinal"
+            ],
+            "en_US": [
+                "ordinal"
+            ],
+            "en_US_Posix": [
+                "ordinal"
+            ],
+            "en_VC": [
+                "ordinal"
+            ],
+            "en_VG": [
+                "ordinal"
+            ],
+            "en_VI": [
+                "ordinal"
+            ],
+            "en_VU": [
+                "ordinal"
+            ],
+            "en_WS": [
+                "ordinal"
+            ],
+            "en_ZA": [
+                "ordinal"
+            ],
+            "en_ZM": [
+                "ordinal"
+            ],
+            "en_ZW": [
+                "ordinal"
+            ],
+            "ewo": [
+                "ordinal"
+            ],
+            "ff": [
+                "ordinal"
+            ],
+            "ff_CM": [
+                "ordinal"
+            ],
+            "ff_GN": [
+                "ordinal"
+            ],
+            "ff_MR": [
+                "ordinal"
+            ],
+            "ff_SN": [
+                "ordinal"
+            ],
+            "fil": [
+                "ordinal"
+            ],
+            "fil_PH": [
+                "ordinal"
+            ],
+            "gez": [
+                "ordinal"
+            ],
+            "gez_ER": [
+                "ordinal"
+            ],
+            "gez_ET": [
+                "ordinal"
+            ],
+            "guz": [
+                "ordinal"
+            ],
+            "gv": [
+                "ordinal"
+            ],
+            "gv_GB": [
+                "ordinal"
+            ],
+            "ha": [
+                "ordinal"
+            ],
+            "ha_GH": [
+                "ordinal"
+            ],
+            "ha_NE": [
+                "ordinal"
+            ],
+            "ha_NG": [
+                "ordinal"
+            ],
+            "hak": [
+                "ordinal"
+            ],
+            "hak_TW": [
+                "ordinal"
+            ],
+            "haw": [
+                "ordinal"
+            ],
+            "hif": [
+                "ordinal"
+            ],
+            "hif_FJ": [
+                "ordinal"
+            ],
+            "hne": [
+                "ordinal"
+            ],
+            "hne_IN": [
+                "ordinal"
+            ],
+            "hsb": [
+                "ordinal"
+            ],
+            "hsb_DE": [
+                "ordinal"
+            ],
+            "ht": [
+                "ordinal"
+            ],
+            "ht_HT": [
+                "ordinal"
+            ],
+            "i18n": [
+                "ordinal"
+            ],
+            "ia": [
+                "ordinal"
+            ],
+            "ia_FR": [
+                "ordinal"
+            ],
+            "ig": [
+                "ordinal"
+            ],
+            "ig_NG": [
+                "ordinal"
+            ],
+            "ii": [
+                "ordinal"
+            ],
+            "ik": [
+                "ordinal"
+            ],
+            "ik_CA": [
+                "ordinal"
+            ],
+            "iu": [
+                "ordinal"
+            ],
+            "iu_CA": [
+                "ordinal"
+            ],
+            "iw": [
+                "ordinal"
+            ],
+            "jgo": [
+                "ordinal"
+            ],
+            "jmc": [
+                "ordinal"
+            ],
+            "kab": [
+                "ordinal"
+            ],
+            "kab_DZ": [
+                "ordinal"
+            ],
+            "kam": [
+                "ordinal"
+            ],
+            "kde": [
+                "ordinal"
+            ],
+            "kea": [
+                "ordinal"
+            ],
+            "khq": [
+                "ordinal"
+            ],
+            "ki": [
+                "ordinal"
+            ],
+            "kkj": [
+                "ordinal"
+            ],
+            "kl": [
+                "ordinal"
+            ],
+            "kl_GL": [
+                "ordinal"
+            ],
+            "kln": [
+                "ordinal"
+            ],
+            "kok": [
+                "ordinal"
+            ],
+            "kok_IN": [
+                "ordinal"
+            ],
+            "ks": [
+                "ordinal"
+            ],
+            "ks_IN": [
+                "ordinal"
+            ],
+            "ks_IN@devanagari": [
+                "ordinal"
+            ],
+            "ksb": [
+                "ordinal"
+            ],
+            "ksf": [
+                "ordinal"
+            ],
+            "ksh": [
+                "ordinal"
+            ],
+            "kw": [
+                "ordinal"
+            ],
+            "kw_GB": [
+                "ordinal"
+            ],
+            "lag": [
+                "ordinal"
+            ],
+            "lg": [
+                "ordinal"
+            ],
+            "lg_UG": [
+                "ordinal"
+            ],
+            "li": [
+                "ordinal"
+            ],
+            "li_NL": [
+                "ordinal"
+            ],
+            "lij": [
+                "ordinal"
+            ],
+            "lij_IT": [
+                "ordinal"
+            ],
+            "lkt": [
+                "ordinal"
+            ],
+            "ln": [
+                "ordinal"
+            ],
+            "ln_AO": [
+                "ordinal"
+            ],
+            "ln_CD": [
+                "ordinal"
+            ],
+            "ln_CF": [
+                "ordinal"
+            ],
+            "ln_CG": [
+                "ordinal"
+            ],
+            "lrc": [
+                "ordinal"
+            ],
+            "lrc_IQ": [
+                "ordinal"
+            ],
+            "lu": [
+                "ordinal"
+            ],
+            "luo": [
+                "ordinal"
+            ],
+            "luy": [
+                "ordinal"
+            ],
+            "lzh": [
+                "ordinal"
+            ],
+            "lzh_TW": [
+                "ordinal"
+            ],
+            "mag": [
+                "ordinal"
+            ],
+            "mag_IN": [
+                "ordinal"
+            ],
+            "mai": [
+                "ordinal"
+            ],
+            "mai_IN": [
+                "ordinal"
+            ],
+            "mas": [
+                "ordinal"
+            ],
+            "mas_TZ": [
+                "ordinal"
+            ],
+            "mer": [
+                "ordinal"
+            ],
+            "mfe": [
+                "ordinal"
+            ],
+            "mfe_MU": [
+                "ordinal"
+            ],
+            "mg": [
+                "ordinal"
+            ],
+            "mg_MG": [
+                "ordinal"
+            ],
+            "mgh": [
+                "ordinal"
+            ],
+            "mgo": [
+                "ordinal"
+            ],
+            "mhr": [
+                "ordinal"
+            ],
+            "mhr_RU": [
+                "ordinal"
+            ],
+            "miq": [
+                "ordinal"
+            ],
+            "miq_NI": [
+                "ordinal"
+            ],
+            "mjw": [
+                "ordinal"
+            ],
+            "mjw_IN": [
+                "ordinal"
+            ],
+            "mni": [
+                "ordinal"
+            ],
+            "mni_IN": [
+                "ordinal"
+            ],
+            "mua": [
+                "ordinal"
+            ],
+            "nan": [
+                "ordinal"
+            ],
+            "nan_TW": [
+                "ordinal"
+            ],
+            "nan_TW@latin": [
+                "ordinal"
+            ],
+            "naq": [
+                "ordinal"
+            ],
+            "nd": [
+                "ordinal"
+            ],
+            "nds": [
+                "ordinal"
+            ],
+            "nds_DE": [
+                "ordinal"
+            ],
+            "nds_NL": [
+                "ordinal"
+            ],
+            "nhn": [
+                "ordinal"
+            ],
+            "nhn_MX": [
+                "ordinal"
+            ],
+            "niu": [
+                "ordinal"
+            ],
+            "niu_NU": [
+                "ordinal"
+            ],
+            "nmg": [
+                "ordinal"
+            ],
+            "nnh": [
+                "ordinal"
+            ],
+            "nr": [
+                "ordinal"
+            ],
+            "nr_ZA": [
+                "ordinal"
+            ],
+            "nso": [
+                "ordinal"
+            ],
+            "nso_ZA": [
+                "ordinal"
+            ],
+            "nus": [
+                "ordinal"
+            ],
+            "nyn": [
+                "ordinal"
+            ],
+            "om": [
+                "ordinal"
+            ],
+            "om_ET": [
+                "ordinal"
+            ],
+            "om_KE": [
+                "ordinal"
+            ],
+            "os": [
+                "ordinal"
+            ],
+            "os_RU": [
+                "ordinal"
+            ],
+            "prg": [
+                "ordinal"
+            ],
+            "quz": [
+                "ordinal"
+            ],
+            "quz_PE": [
+                "ordinal"
+            ],
+            "raj": [
+                "ordinal"
+            ],
+            "raj_IN": [
+                "ordinal"
+            ],
+            "rm": [
+                "ordinal"
+            ],
+            "rn": [
+                "ordinal"
+            ],
+            "rof": [
+                "ordinal"
+            ],
+            "rw": [
+                "ordinal"
+            ],
+            "rw_RW": [
+                "ordinal"
+            ],
+            "rwk": [
+                "ordinal"
+            ],
+            "sa": [
+                "ordinal"
+            ],
+            "sa_IN": [
+                "ordinal"
+            ],
+            "saq": [
+                "ordinal"
+            ],
+            "sat": [
+                "ordinal"
+            ],
+            "sat_IN": [
+                "ordinal"
+            ],
+            "sbp": [
+                "ordinal"
+            ],
+            "sc": [
+                "ordinal"
+            ],
+            "sc_IT": [
+                "ordinal"
+            ],
+            "seh": [
+                "ordinal"
+            ],
+            "ses": [
+                "ordinal"
+            ],
+            "sg": [
+                "ordinal"
+            ],
+            "sgs": [
+                "ordinal"
+            ],
+            "sgs_LT": [
+                "ordinal"
+            ],
+            "shi": [
+                "ordinal"
+            ],
+            "shi_Latn": [
+                "ordinal"
+            ],
+            "shi_Tfng": [
+                "ordinal"
+            ],
+            "shn": [
+                "ordinal"
+            ],
+            "shn_MM": [
+                "ordinal"
+            ],
+            "shs": [
+                "ordinal"
+            ],
+            "shs_CA": [
+                "ordinal"
+            ],
+            "sid": [
+                "ordinal"
+            ],
+            "sid_ET": [
+                "ordinal"
+            ],
+            "sm": [
+                "ordinal"
+            ],
+            "sm_WS": [
+                "ordinal"
+            ],
+            "smn": [
+                "ordinal"
+            ],
+            "sn": [
+                "ordinal"
+            ],
+            "so": [
+                "ordinal"
+            ],
+            "so_DJ": [
+                "ordinal"
+            ],
+            "so_ET": [
+                "ordinal"
+            ],
+            "so_KE": [
+                "ordinal"
+            ],
+            "so_SO": [
+                "ordinal"
+            ],
+            "st": [
+                "ordinal"
+            ],
+            "st_ZA": [
+                "ordinal"
+            ],
+            "szl": [
+                "ordinal"
+            ],
+            "szl_PL": [
+                "ordinal"
+            ],
+            "tcy": [
+                "ordinal"
+            ],
+            "tcy_IN": [
+                "ordinal"
+            ],
+            "the": [
+                "ordinal"
+            ],
+            "the_NP": [
+                "ordinal"
+            ],
+            "ti": [
+                "ordinal"
+            ],
+            "ti_ER": [
+                "ordinal"
+            ],
+            "ti_ET": [
+                "ordinal"
+            ],
+            "tig": [
+                "ordinal"
+            ],
+            "tig_ER": [
+                "ordinal"
+            ],
+            "tk": [
+                "ordinal"
+            ],
+            "tk_TM": [
+                "ordinal"
+            ],
+            "tn": [
+                "ordinal"
+            ],
+            "tn_ZA": [
+                "ordinal"
+            ],
+            "to": [
+                "ordinal"
+            ],
+            "to_TO": [
+                "ordinal"
+            ],
+            "tpi": [
+                "ordinal"
+            ],
+            "tpi_PG": [
+                "ordinal"
+            ],
+            "ts": [
+                "ordinal"
+            ],
+            "ts_ZA": [
+                "ordinal"
+            ],
+            "tt_RU@iqtelif": [
+                "ordinal"
+            ],
+            "twq": [
+                "ordinal"
+            ],
+            "unm": [
+                "ordinal"
+            ],
+            "unm_US": [
+                "ordinal"
+            ],
+            "vai": [
+                "ordinal"
+            ],
+            "vai_Latn": [
+                "ordinal"
+            ],
+            "vai_Vaii": [
+                "ordinal"
+            ],
+            "ve": [
+                "ordinal"
+            ],
+            "ve_ZA": [
+                "ordinal"
+            ],
+            "vo": [
+                "ordinal"
+            ],
+            "vun": [
+                "ordinal"
+            ],
+            "wa": [
+                "ordinal"
+            ],
+            "wa_BE": [
+                "ordinal"
+            ],
+            "wae": [
+                "ordinal"
+            ],
+            "wae_CH": [
+                "ordinal"
+            ],
+            "wal": [
+                "ordinal"
+            ],
+            "wal_ET": [
+                "ordinal"
+            ],
+            "xh": [
+                "ordinal"
+            ],
+            "xh_ZA": [
+                "ordinal"
+            ],
+            "xog": [
+                "ordinal"
+            ],
+            "yav": [
+                "ordinal"
+            ],
+            "yuw": [
+                "ordinal"
+            ],
+            "yuw_PG": [
+                "ordinal"
+            ],
+            "zu": [
+                "ordinal"
+            ],
+            "zu_ZA": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "es:100",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static function (CarbonInterface $current) {\n            return '[el] dddd [pasado a la'.($current->hour !== 1 ? 's' : '').'] LT';\n        },\n",
+        "keys": {
+            "ast": [
+                "calendar.lastWeek"
+            ],
+            "ast_ES": [
+                "calendar.lastWeek"
+            ],
+            "es": [
+                "calendar.lastWeek"
+            ],
+            "es_419": [
+                "calendar.lastWeek"
+            ],
+            "es_AR": [
+                "calendar.lastWeek"
+            ],
+            "es_BO": [
+                "calendar.lastWeek"
+            ],
+            "es_BR": [
+                "calendar.lastWeek"
+            ],
+            "es_BZ": [
+                "calendar.lastWeek"
+            ],
+            "es_CL": [
+                "calendar.lastWeek"
+            ],
+            "es_CO": [
+                "calendar.lastWeek"
+            ],
+            "es_CR": [
+                "calendar.lastWeek"
+            ],
+            "es_CU": [
+                "calendar.lastWeek"
+            ],
+            "es_DO": [
+                "calendar.lastWeek"
+            ],
+            "es_EA": [
+                "calendar.lastWeek"
+            ],
+            "es_EC": [
+                "calendar.lastWeek"
+            ],
+            "es_ES": [
+                "calendar.lastWeek"
+            ],
+            "es_GQ": [
+                "calendar.lastWeek"
+            ],
+            "es_GT": [
+                "calendar.lastWeek"
+            ],
+            "es_HN": [
+                "calendar.lastWeek"
+            ],
+            "es_IC": [
+                "calendar.lastWeek"
+            ],
+            "es_MX": [
+                "calendar.lastWeek"
+            ],
+            "es_NI": [
+                "calendar.lastWeek"
+            ],
+            "es_PA": [
+                "calendar.lastWeek"
+            ],
+            "es_PE": [
+                "calendar.lastWeek"
+            ],
+            "es_PH": [
+                "calendar.lastWeek"
+            ],
+            "es_PR": [
+                "calendar.lastWeek"
+            ],
+            "es_PY": [
+                "calendar.lastWeek"
+            ],
+            "es_SV": [
+                "calendar.lastWeek"
+            ],
+            "es_US": [
+                "calendar.lastWeek"
+            ],
+            "es_UY": [
+                "calendar.lastWeek"
+            ],
+            "es_VE": [
+                "calendar.lastWeek"
+            ],
+            "qu": [
+                "calendar.lastWeek"
+            ],
+            "qu_BO": [
+                "calendar.lastWeek"
+            ],
+            "qu_EC": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "es:88",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'sameDay' => static function (CarbonInterface $current) {\n            return '[hoy a la'.($current->hour !== 1 ? 's' : '').'] LT';\n        },\n",
+        "keys": {
+            "ast": [
+                "calendar.sameDay"
+            ],
+            "ast_ES": [
+                "calendar.sameDay"
+            ],
+            "es": [
+                "calendar.sameDay"
+            ],
+            "es_419": [
+                "calendar.sameDay"
+            ],
+            "es_AR": [
+                "calendar.sameDay"
+            ],
+            "es_BO": [
+                "calendar.sameDay"
+            ],
+            "es_BR": [
+                "calendar.sameDay"
+            ],
+            "es_BZ": [
+                "calendar.sameDay"
+            ],
+            "es_CL": [
+                "calendar.sameDay"
+            ],
+            "es_CO": [
+                "calendar.sameDay"
+            ],
+            "es_CR": [
+                "calendar.sameDay"
+            ],
+            "es_CU": [
+                "calendar.sameDay"
+            ],
+            "es_DO": [
+                "calendar.sameDay"
+            ],
+            "es_EA": [
+                "calendar.sameDay"
+            ],
+            "es_EC": [
+                "calendar.sameDay"
+            ],
+            "es_ES": [
+                "calendar.sameDay"
+            ],
+            "es_GQ": [
+                "calendar.sameDay"
+            ],
+            "es_GT": [
+                "calendar.sameDay"
+            ],
+            "es_HN": [
+                "calendar.sameDay"
+            ],
+            "es_IC": [
+                "calendar.sameDay"
+            ],
+            "es_MX": [
+                "calendar.sameDay"
+            ],
+            "es_NI": [
+                "calendar.sameDay"
+            ],
+            "es_PA": [
+                "calendar.sameDay"
+            ],
+            "es_PE": [
+                "calendar.sameDay"
+            ],
+            "es_PH": [
+                "calendar.sameDay"
+            ],
+            "es_PR": [
+                "calendar.sameDay"
+            ],
+            "es_PY": [
+                "calendar.sameDay"
+            ],
+            "es_SV": [
+                "calendar.sameDay"
+            ],
+            "es_US": [
+                "calendar.sameDay"
+            ],
+            "es_UY": [
+                "calendar.sameDay"
+            ],
+            "es_VE": [
+                "calendar.sameDay"
+            ],
+            "qu": [
+                "calendar.sameDay"
+            ],
+            "qu_BO": [
+                "calendar.sameDay"
+            ],
+            "qu_EC": [
+                "calendar.sameDay"
+            ]
+        }
+    },
+    {
+        "id": "es:91",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'nextDay' => static function (CarbonInterface $current) {\n            return '[mañana a la'.($current->hour !== 1 ? 's' : '').'] LT';\n        },\n",
+        "keys": {
+            "ast": [
+                "calendar.nextDay"
+            ],
+            "ast_ES": [
+                "calendar.nextDay"
+            ],
+            "es": [
+                "calendar.nextDay"
+            ],
+            "es_419": [
+                "calendar.nextDay"
+            ],
+            "es_AR": [
+                "calendar.nextDay"
+            ],
+            "es_BO": [
+                "calendar.nextDay"
+            ],
+            "es_BR": [
+                "calendar.nextDay"
+            ],
+            "es_BZ": [
+                "calendar.nextDay"
+            ],
+            "es_CL": [
+                "calendar.nextDay"
+            ],
+            "es_CO": [
+                "calendar.nextDay"
+            ],
+            "es_CR": [
+                "calendar.nextDay"
+            ],
+            "es_CU": [
+                "calendar.nextDay"
+            ],
+            "es_DO": [
+                "calendar.nextDay"
+            ],
+            "es_EA": [
+                "calendar.nextDay"
+            ],
+            "es_EC": [
+                "calendar.nextDay"
+            ],
+            "es_ES": [
+                "calendar.nextDay"
+            ],
+            "es_GQ": [
+                "calendar.nextDay"
+            ],
+            "es_GT": [
+                "calendar.nextDay"
+            ],
+            "es_HN": [
+                "calendar.nextDay"
+            ],
+            "es_IC": [
+                "calendar.nextDay"
+            ],
+            "es_MX": [
+                "calendar.nextDay"
+            ],
+            "es_NI": [
+                "calendar.nextDay"
+            ],
+            "es_PA": [
+                "calendar.nextDay"
+            ],
+            "es_PE": [
+                "calendar.nextDay"
+            ],
+            "es_PH": [
+                "calendar.nextDay"
+            ],
+            "es_PR": [
+                "calendar.nextDay"
+            ],
+            "es_PY": [
+                "calendar.nextDay"
+            ],
+            "es_SV": [
+                "calendar.nextDay"
+            ],
+            "es_US": [
+                "calendar.nextDay"
+            ],
+            "es_UY": [
+                "calendar.nextDay"
+            ],
+            "es_VE": [
+                "calendar.nextDay"
+            ],
+            "qu": [
+                "calendar.nextDay"
+            ],
+            "qu_BO": [
+                "calendar.nextDay"
+            ],
+            "qu_EC": [
+                "calendar.nextDay"
+            ]
+        }
+    },
+    {
+        "id": "es:94",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static function (CarbonInterface $current) {\n            return 'dddd [a la'.($current->hour !== 1 ? 's' : '').'] LT';\n        },\n",
+        "keys": {
+            "ast": [
+                "calendar.nextWeek"
+            ],
+            "ast_ES": [
+                "calendar.nextWeek"
+            ],
+            "es": [
+                "calendar.nextWeek"
+            ],
+            "es_419": [
+                "calendar.nextWeek"
+            ],
+            "es_AR": [
+                "calendar.nextWeek"
+            ],
+            "es_BO": [
+                "calendar.nextWeek"
+            ],
+            "es_BR": [
+                "calendar.nextWeek"
+            ],
+            "es_BZ": [
+                "calendar.nextWeek"
+            ],
+            "es_CL": [
+                "calendar.nextWeek"
+            ],
+            "es_CO": [
+                "calendar.nextWeek"
+            ],
+            "es_CR": [
+                "calendar.nextWeek"
+            ],
+            "es_CU": [
+                "calendar.nextWeek"
+            ],
+            "es_DO": [
+                "calendar.nextWeek"
+            ],
+            "es_EA": [
+                "calendar.nextWeek"
+            ],
+            "es_EC": [
+                "calendar.nextWeek"
+            ],
+            "es_ES": [
+                "calendar.nextWeek"
+            ],
+            "es_GQ": [
+                "calendar.nextWeek"
+            ],
+            "es_GT": [
+                "calendar.nextWeek"
+            ],
+            "es_HN": [
+                "calendar.nextWeek"
+            ],
+            "es_IC": [
+                "calendar.nextWeek"
+            ],
+            "es_MX": [
+                "calendar.nextWeek"
+            ],
+            "es_NI": [
+                "calendar.nextWeek"
+            ],
+            "es_PA": [
+                "calendar.nextWeek"
+            ],
+            "es_PE": [
+                "calendar.nextWeek"
+            ],
+            "es_PH": [
+                "calendar.nextWeek"
+            ],
+            "es_PR": [
+                "calendar.nextWeek"
+            ],
+            "es_PY": [
+                "calendar.nextWeek"
+            ],
+            "es_SV": [
+                "calendar.nextWeek"
+            ],
+            "es_US": [
+                "calendar.nextWeek"
+            ],
+            "es_UY": [
+                "calendar.nextWeek"
+            ],
+            "es_VE": [
+                "calendar.nextWeek"
+            ],
+            "qu": [
+                "calendar.nextWeek"
+            ],
+            "qu_BO": [
+                "calendar.nextWeek"
+            ],
+            "qu_EC": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "es:97",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastDay' => static function (CarbonInterface $current) {\n            return '[ayer a la'.($current->hour !== 1 ? 's' : '').'] LT';\n        },\n",
+        "keys": {
+            "ast": [
+                "calendar.lastDay"
+            ],
+            "ast_ES": [
+                "calendar.lastDay"
+            ],
+            "es": [
+                "calendar.lastDay"
+            ],
+            "es_419": [
+                "calendar.lastDay"
+            ],
+            "es_AR": [
+                "calendar.lastDay"
+            ],
+            "es_BO": [
+                "calendar.lastDay"
+            ],
+            "es_BR": [
+                "calendar.lastDay"
+            ],
+            "es_BZ": [
+                "calendar.lastDay"
+            ],
+            "es_CL": [
+                "calendar.lastDay"
+            ],
+            "es_CO": [
+                "calendar.lastDay"
+            ],
+            "es_CR": [
+                "calendar.lastDay"
+            ],
+            "es_CU": [
+                "calendar.lastDay"
+            ],
+            "es_DO": [
+                "calendar.lastDay"
+            ],
+            "es_EA": [
+                "calendar.lastDay"
+            ],
+            "es_EC": [
+                "calendar.lastDay"
+            ],
+            "es_ES": [
+                "calendar.lastDay"
+            ],
+            "es_GQ": [
+                "calendar.lastDay"
+            ],
+            "es_GT": [
+                "calendar.lastDay"
+            ],
+            "es_HN": [
+                "calendar.lastDay"
+            ],
+            "es_IC": [
+                "calendar.lastDay"
+            ],
+            "es_MX": [
+                "calendar.lastDay"
+            ],
+            "es_NI": [
+                "calendar.lastDay"
+            ],
+            "es_PA": [
+                "calendar.lastDay"
+            ],
+            "es_PE": [
+                "calendar.lastDay"
+            ],
+            "es_PH": [
+                "calendar.lastDay"
+            ],
+            "es_PR": [
+                "calendar.lastDay"
+            ],
+            "es_PY": [
+                "calendar.lastDay"
+            ],
+            "es_SV": [
+                "calendar.lastDay"
+            ],
+            "es_US": [
+                "calendar.lastDay"
+            ],
+            "es_UY": [
+                "calendar.lastDay"
+            ],
+            "es_VE": [
+                "calendar.lastDay"
+            ],
+            "qu": [
+                "calendar.lastDay"
+            ],
+            "qu_BO": [
+                "calendar.lastDay"
+            ],
+            "qu_EC": [
+                "calendar.lastDay"
+            ]
+        }
+    },
+    {
+        "id": "fr:97",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, $period) {\n        return match ($period) {\n            // In French, only the first has to be ordinal, other number remains cardinal\n            // @link https://fr.wikihow.com/%C3%A9crire-la-date-en-fran%C3%A7ais\n            'D' => $number.($number === 1 ? 'er' : ''),\n            default => $number.($number === 1 ? 'er' : 'e'),\n            'w', 'W' => $number.($number === 1 ? 're' : 'e'),\n        };\n    },\n",
+        "keys": {
+            "fr": [
+                "ordinal"
+            ],
+            "fr_BE": [
+                "ordinal"
+            ],
+            "fr_BF": [
+                "ordinal"
+            ],
+            "fr_BI": [
+                "ordinal"
+            ],
+            "fr_BJ": [
+                "ordinal"
+            ],
+            "fr_BL": [
+                "ordinal"
+            ],
+            "fr_CA": [
+                "ordinal"
+            ],
+            "fr_CD": [
+                "ordinal"
+            ],
+            "fr_CF": [
+                "ordinal"
+            ],
+            "fr_CG": [
+                "ordinal"
+            ],
+            "fr_CH": [
+                "ordinal"
+            ],
+            "fr_CI": [
+                "ordinal"
+            ],
+            "fr_CM": [
+                "ordinal"
+            ],
+            "fr_DJ": [
+                "ordinal"
+            ],
+            "fr_DZ": [
+                "ordinal"
+            ],
+            "fr_FR": [
+                "ordinal"
+            ],
+            "fr_GA": [
+                "ordinal"
+            ],
+            "fr_GF": [
+                "ordinal"
+            ],
+            "fr_GN": [
+                "ordinal"
+            ],
+            "fr_GP": [
+                "ordinal"
+            ],
+            "fr_GQ": [
+                "ordinal"
+            ],
+            "fr_HT": [
+                "ordinal"
+            ],
+            "fr_KM": [
+                "ordinal"
+            ],
+            "fr_LU": [
+                "ordinal"
+            ],
+            "fr_MA": [
+                "ordinal"
+            ],
+            "fr_MC": [
+                "ordinal"
+            ],
+            "fr_MF": [
+                "ordinal"
+            ],
+            "fr_MG": [
+                "ordinal"
+            ],
+            "fr_ML": [
+                "ordinal"
+            ],
+            "fr_MQ": [
+                "ordinal"
+            ],
+            "fr_MR": [
+                "ordinal"
+            ],
+            "fr_MU": [
+                "ordinal"
+            ],
+            "fr_NC": [
+                "ordinal"
+            ],
+            "fr_NE": [
+                "ordinal"
+            ],
+            "fr_PF": [
+                "ordinal"
+            ],
+            "fr_PM": [
+                "ordinal"
+            ],
+            "fr_RE": [
+                "ordinal"
+            ],
+            "fr_RW": [
+                "ordinal"
+            ],
+            "fr_SC": [
+                "ordinal"
+            ],
+            "fr_SN": [
+                "ordinal"
+            ],
+            "fr_SY": [
+                "ordinal"
+            ],
+            "fr_TD": [
+                "ordinal"
+            ],
+            "fr_TG": [
+                "ordinal"
+            ],
+            "fr_TN": [
+                "ordinal"
+            ],
+            "fr_VU": [
+                "ordinal"
+            ],
+            "fr_WF": [
+                "ordinal"
+            ],
+            "fr_YT": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "fy:64",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        return $number.(($number === 1 || $number === 8 || $number >= 20) ? 'ste' : 'de');\n    },\n",
+        "keys": {
+            "fy": [
+                "ordinal"
+            ],
+            "fy_DE": [
+                "ordinal"
+            ],
+            "fy_NL": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "ga:70",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static fn ($number) => $number.($number === 1 ? 'd' : ($number % 10 === 2 ? 'na' : 'mh')),\n",
+        "keys": {
+            "ga": [
+                "ordinal"
+            ],
+            "ga_IE": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "gd:63",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        return $number.($number === 1 ? 'd' : ($number % 10 === 2 ? 'na' : 'mh'));\n    },\n",
+        "keys": {
+            "gd": [
+                "ordinal"
+            ],
+            "gd_GB": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "gl:46",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'from_now' => static function ($time) {\n        if (str_starts_with($time, 'un')) {\n            return \"n$time\";\n        }\n\n        return \"en $time\";\n    },\n",
+        "keys": {
+            "gl": [
+                "from_now"
+            ],
+            "gl_ES": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "gl:71",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'sameDay' => static function (CarbonInterface $current) {\n            return '[hoxe '.($current->hour !== 1 ? 'ás' : 'á').'] LT';\n        },\n",
+        "keys": {
+            "gl": [
+                "calendar.sameDay"
+            ],
+            "gl_ES": [
+                "calendar.sameDay"
+            ]
+        }
+    },
+    {
+        "id": "gl:74",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'nextDay' => static function (CarbonInterface $current) {\n            return '[mañá '.($current->hour !== 1 ? 'ás' : 'á').'] LT';\n        },\n",
+        "keys": {
+            "gl": [
+                "calendar.nextDay"
+            ],
+            "gl_ES": [
+                "calendar.nextDay"
+            ]
+        }
+    },
+    {
+        "id": "gl:77",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static function (CarbonInterface $current) {\n            return 'dddd ['.($current->hour !== 1 ? 'ás' : 'á').'] LT';\n        },\n",
+        "keys": {
+            "gl": [
+                "calendar.nextWeek"
+            ],
+            "gl_ES": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "gl:80",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastDay' => static function (CarbonInterface $current) {\n            return '[onte '.($current->hour !== 1 ? 'á' : 'a').'] LT';\n        },\n",
+        "keys": {
+            "gl": [
+                "calendar.lastDay"
+            ],
+            "gl_ES": [
+                "calendar.lastDay"
+            ]
+        }
+    },
+    {
+        "id": "gl:83",
+        "params": [
+            "current"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static function (CarbonInterface $current) {\n            return '[o] dddd [pasado '.($current->hour !== 1 ? 'ás' : 'á').'] LT';\n        },\n",
+        "keys": {
+            "gl": [
+                "calendar.lastWeek"
+            ],
+            "gl_ES": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "gom_Latn:56",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static fn ($number, $period) => $number.($period === 'D' ? 'er' : ''),\n",
+        "keys": {
+            "gom": [
+                "ordinal"
+            ],
+            "gom_Latn": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "gom_Latn:58",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'rati';\n        }\n        if ($hour < 12) {\n            return 'sokalli';\n        }\n        if ($hour < 16) {\n            return 'donparam';\n        }\n        if ($hour < 20) {\n            return 'sanje';\n        }\n\n        return 'rati';\n    },\n",
+        "keys": {
+            "gom": [
+                "meridiem"
+            ],
+            "gom_Latn": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "gu:57",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'રાત';\n        }\n        if ($hour < 10) {\n            return 'સવાર';\n        }\n        if ($hour < 17) {\n            return 'બપોર';\n        }\n        if ($hour < 20) {\n            return 'સાંજ';\n        }\n\n        return 'રાત';\n    },\n",
+        "keys": {
+            "gu": [
+                "meridiem"
+            ],
+            "gu_IN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "he:63",
+        "params": [
+            "hour",
+            "minute",
+            "isLower"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour, $minute, $isLower) {\n        if ($hour < 5) {\n            return 'לפנות בוקר';\n        }\n        if ($hour < 10) {\n            return 'בבוקר';\n        }\n        if ($hour < 12) {\n            return $isLower ? 'לפנה\"צ' : 'לפני הצהריים';\n        }\n        if ($hour < 18) {\n            return $isLower ? 'אחה\"צ' : 'אחרי הצהריים';\n        }\n\n        return 'בערב';\n    },\n",
+        "keys": {
+            "he": [
+                "meridiem"
+            ],
+            "he_IL": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "hi:57",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'रात';\n        }\n        if ($hour < 10) {\n            return 'सुबह';\n        }\n        if ($hour < 17) {\n            return 'दोपहर';\n        }\n        if ($hour < 20) {\n            return 'शाम';\n        }\n\n        return 'रात';\n    },\n",
+        "keys": {
+            "hi": [
+                "meridiem"
+            ],
+            "hi_IN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "hr:73",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[u] [nedjelju] [u] LT',\n            3 => '[u] [srijedu] [u] LT',\n            6 => '[u] [subotu] [u] LT',\n            default => '[u] dddd [u] LT',\n        },\n",
+        "keys": {
+            "hr": [
+                "calendar.nextWeek"
+            ],
+            "hr_BA": [
+                "calendar.nextWeek"
+            ],
+            "hr_HR": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "hr:80",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0, 3 => '[prošlu] dddd [u] LT',\n            6 => '[prošle] [subote] [u] LT',\n            default => '[prošli] dddd [u] LT',\n        },\n",
+        "keys": {
+            "hr": [
+                "calendar.lastWeek"
+            ],
+            "hr_BA": [
+                "calendar.lastWeek"
+            ],
+            "hr_HR": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "hu:105",
+        "params": [
+            "date"
+        ],
+        "uses": [
+            "huWeekEndings"
+        ],
+        "source": "        'nextWeek' => static function (CarbonInterface $date) use ($huWeekEndings) {\n            return '['.$huWeekEndings[$date->dayOfWeek].'] LT[-kor]';\n        },\n",
+        "keys": {
+            "hu": [
+                "calendar.nextWeek"
+            ],
+            "hu_HU": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "hu:109",
+        "params": [
+            "date"
+        ],
+        "uses": [
+            "huWeekEndings"
+        ],
+        "source": "        'lastWeek' => static function (CarbonInterface $date) use ($huWeekEndings) {\n            return '[múlt '.$huWeekEndings[$date->dayOfWeek].'] LT[-kor]';\n        },\n",
+        "keys": {
+            "hu": [
+                "calendar.lastWeek"
+            ],
+            "hu_HU": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "hy:62",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, $period) {\n        return match ($period) {\n            'DDD', 'w', 'W', 'DDDo' => $number.($number === 1 ? '-ին' : '-րդ'),\n            default => $number,\n        };\n    },\n",
+        "keys": {
+            "hy": [
+                "ordinal"
+            ],
+            "hy_AM": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "hy:68",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'գիշերվա';\n        }\n        if ($hour < 12) {\n            return 'առավոտվա';\n        }\n        if ($hour < 17) {\n            return 'ցերեկվա';\n        }\n\n        return 'երեկոյան';\n    },\n",
+        "keys": {
+            "hy": [
+                "meridiem"
+            ],
+            "hy_AM": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "id:71",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 11) {\n            return 'pagi';\n        }\n        if ($hour < 15) {\n            return 'siang';\n        }\n        if ($hour < 19) {\n            return 'sore';\n        }\n\n        return 'malam';\n    },\n",
+        "keys": {
+            "id": [
+                "meridiem"
+            ],
+            "id_ID": [
+                "meridiem"
+            ],
+            "in": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "it:57",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'from_now' => static function ($time) {\n        return (preg_match('/^\\d.+$/', $time) ? 'tra' : 'in').\" $time\";\n    },\n",
+        "keys": {
+            "it": [
+                "from_now"
+            ],
+            "it_CH": [
+                "from_now"
+            ],
+            "it_IT": [
+                "from_now"
+            ],
+            "it_SM": [
+                "from_now"
+            ],
+            "it_VA": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "it:87",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[la scorsa] dddd [alle] LT',\n            default => '[lo scorso] dddd [alle] LT',\n        },\n",
+        "keys": {
+            "it": [
+                "calendar.lastWeek"
+            ],
+            "it_CH": [
+                "calendar.lastWeek"
+            ],
+            "it_IT": [
+                "calendar.lastWeek"
+            ],
+            "it_SM": [
+                "calendar.lastWeek"
+            ],
+            "it_VA": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "ja:62",
+        "params": [
+            "current",
+            "other"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static function (CarbonInterface $current, \\Carbon\\CarbonInterface $other) {\n            if ($other->week !== $current->week) {\n                return '[来週]dddd LT';\n            }\n\n            return 'dddd LT';\n        },\n",
+        "keys": {
+            "ja": [
+                "calendar.nextWeek"
+            ],
+            "ja_JP": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "ja:70",
+        "params": [
+            "current",
+            "other"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static function (CarbonInterface $current, \\Carbon\\CarbonInterface $other) {\n            if ($other->week !== $current->week) {\n                return '[先週]dddd LT';\n            }\n\n            return 'dddd LT';\n        },\n",
+        "keys": {
+            "ja": [
+                "calendar.lastWeek"
+            ],
+            "ja_JP": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "ja:79",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, $period) {\n        return match ($period) {\n            'd', 'D', 'DDD' => $number.'日',\n            default => $number,\n        };\n    },\n",
+        "keys": {
+            "ja": [
+                "ordinal"
+            ],
+            "ja_JP": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "jv:57",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 11) {\n            return 'enjing';\n        }\n        if ($hour < 15) {\n            return 'siyang';\n        }\n        if ($hour < 19) {\n            return 'sonten';\n        }\n\n        return 'ndalu';\n    },\n",
+        "keys": {
+            "jv": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "ka:118",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'before' => static function ($time) {\n        $replacements = [\n            // year\n            'წელი' => 'წლით',\n            // month\n            'თვე' => 'თვით',\n            // week\n            'კვირა' => 'კვირით',\n            // day\n            'დღე' => 'დღით',\n            // hour\n            'საათი' => 'საათით',\n            // minute\n            'წუთი' => 'წუთით',\n            // second\n            'წამი' => 'წამით',\n        ];\n        $time = strtr($time, array_flip($replacements));\n        $time = strtr($time, $replacements);\n\n        return \"$time ადრე\";\n    },\n",
+        "keys": {
+            "ka": [
+                "before"
+            ],
+            "ka_GE": [
+                "before"
+            ]
+        }
+    },
+    {
+        "id": "ka:155",
+        "params": [
+            "current",
+            "other"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static function (CarbonInterface $current, \\Carbon\\CarbonInterface $other) {\n            return ($current->isSameWeek($other) ? '' : '[შემდეგ] ').'dddd, LT[-ზე]';\n        },\n",
+        "keys": {
+            "ka": [
+                "calendar.nextWeek"
+            ],
+            "ka_GE": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "ka:162",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        if ($number === 0) {\n            return $number;\n        }\n        if ($number === 1) {\n            return $number.'-ლი';\n        }\n        if (($number < 20) || ($number <= 100 && ($number % 20 === 0)) || ($number % 100 === 0)) {\n            return 'მე-'.$number;\n        }\n\n        return $number.'-ე';\n    },\n",
+        "keys": {
+            "ka": [
+                "ordinal"
+            ],
+            "ka_GE": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "ka:187",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour >= 4) {\n            if ($hour < 11) {\n                return 'დილის';\n            }\n\n            if ($hour < 16) {\n                return 'შუადღის';\n            }\n\n            if ($hour < 22) {\n                return 'საღამოს';\n            }\n        }\n\n        return 'ღამის';\n    },\n",
+        "keys": {
+            "ka": [
+                "meridiem"
+            ],
+            "ka_GE": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "ka:52",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'ago' => static function ($time) {\n        $replacements = [\n            // year\n            'წელი' => 'წლის',\n            // month\n            'თვე' => 'თვის',\n            // week\n            'კვირა' => 'კვირის',\n            // day\n            'დღე' => 'დღის',\n            // hour\n            'საათი' => 'საათის',\n            // minute\n            'წუთი' => 'წუთის',\n            // second\n            'წამი' => 'წამის',\n        ];\n        $time = strtr($time, array_flip($replacements));\n        $time = strtr($time, $replacements);\n\n        return \"$time წინ\";\n    },\n",
+        "keys": {
+            "ka": [
+                "ago"
+            ],
+            "ka_GE": [
+                "ago"
+            ]
+        }
+    },
+    {
+        "id": "ka:74",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'from_now' => static function ($time) {\n        $replacements = [\n            // year\n            'წელი' => 'წელიწადში',\n            // week\n            'კვირა' => 'კვირაში',\n            // day\n            'დღე' => 'დღეში',\n            // month\n            'თვე' => 'თვეში',\n            // hour\n            'საათი' => 'საათში',\n            // minute\n            'წუთი' => 'წუთში',\n            // second\n            'წამი' => 'წამში',\n        ];\n        $time = strtr($time, array_flip($replacements));\n        $time = strtr($time, $replacements);\n\n        return $time;\n    },\n",
+        "keys": {
+            "ka": [
+                "from_now"
+            ],
+            "ka_GE": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "ka:96",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'after' => static function ($time) {\n        $replacements = [\n            // year\n            'წელი' => 'წლის',\n            // month\n            'თვე' => 'თვის',\n            // week\n            'კვირა' => 'კვირის',\n            // day\n            'დღე' => 'დღის',\n            // hour\n            'საათი' => 'საათის',\n            // minute\n            'წუთი' => 'წუთის',\n            // second\n            'წამი' => 'წამის',\n        ];\n        $time = strtr($time, array_flip($replacements));\n        $time = strtr($time, $replacements);\n\n        return \"$time შემდეგ\";\n    },\n",
+        "keys": {
+            "ka": [
+                "after"
+            ],
+            "ka_GE": [
+                "after"
+            ]
+        }
+    },
+    {
+        "id": "kk:69",
+        "params": [
+            "number"
+        ],
+        "uses": [
+            "suffixes"
+        ],
+        "source": "    'ordinal' => static function ($number) {\n        static $suffixes = [\n            0 => '-ші',\n            1 => '-ші',\n            2 => '-ші',\n            3 => '-ші',\n            4 => '-ші',\n            5 => '-ші',\n            6 => '-шы',\n            7 => '-ші',\n            8 => '-ші',\n            9 => '-шы',\n            10 => '-шы',\n            20 => '-шы',\n            30 => '-шы',\n            40 => '-шы',\n            50 => '-ші',\n            60 => '-шы',\n            70 => '-ші',\n            80 => '-ші',\n            90 => '-шы',\n            100 => '-ші',\n        ];\n\n        return $number.($suffixes[$number] ?? $suffixes[$number % 10] ?? $suffixes[$number >= 100 ? 100 : -1] ?? '');\n    },\n",
+        "keys": {
+            "kk": [
+                "ordinal"
+            ],
+            "kk_KZ": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "kn:57",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'ರಾತ್ರಿ';\n        }\n        if ($hour < 10) {\n            return 'ಬೆಳಿಗ್ಗೆ';\n        }\n        if ($hour < 17) {\n            return 'ಮಧ್ಯಾಹ್ನ';\n        }\n        if ($hour < 20) {\n            return 'ಸಂಜೆ';\n        }\n\n        return 'ರಾತ್ರಿ';\n    },\n",
+        "keys": {
+            "kn": [
+                "meridiem"
+            ],
+            "kn_IN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "ko:79",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, $period) {\n        return match ($period) {\n            'd', 'D', 'DDD' => $number.'일',\n            'M' => $number.'월',\n            'w', 'W' => $number.'주',\n            default => $number,\n        };\n    },\n",
+        "keys": {
+            "ko": [
+                "ordinal"
+            ],
+            "ko_KP": [
+                "ordinal"
+            ],
+            "ko_KR": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "ky:71",
+        "params": [
+            "number"
+        ],
+        "uses": [
+            "suffixes"
+        ],
+        "source": "    'ordinal' => static function ($number) {\n        static $suffixes = [\n            0 => '-чү',\n            1 => '-чи',\n            2 => '-чи',\n            3 => '-чү',\n            4 => '-чү',\n            5 => '-чи',\n            6 => '-чы',\n            7 => '-чи',\n            8 => '-чи',\n            9 => '-чу',\n            10 => '-чу',\n            20 => '-чы',\n            30 => '-чу',\n            40 => '-чы',\n            50 => '-чү',\n            60 => '-чы',\n            70 => '-чи',\n            80 => '-чи',\n            90 => '-чу',\n            100 => '-чү',\n        ];\n\n        return $number.($suffixes[$number] ?? $suffixes[$number % 10] ?? $suffixes[$number >= 100 ? 100 : -1] ?? '');\n    },\n",
+        "keys": {
+            "ky": [
+                "ordinal"
+            ],
+            "ky_KG": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "lb:63",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static function (CarbonInterface $date) {\n            // Different date string for 'Dënschdeg' (Tuesday) and 'Donneschdeg' (Thursday) due to phonological rule\n            return match ($date->dayOfWeek) {\n                2, 4 => '[Leschten] dddd [um] LT',\n                default => '[Leschte] dddd [um] LT',\n            };\n        },\n",
+        "keys": {
+            "lb": [
+                "calendar.lastWeek"
+            ],
+            "lb_LU": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "lt:133",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        return match ($number) {\n            0 => '0-is',\n            3 => '3-ias',\n            default => \"$number-as\",\n        };\n    },\n",
+        "keys": {
+            "lt": [
+                "ordinal"
+            ],
+            "lt_LT": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "lv:156",
+        "params": [
+            "current",
+            "other"
+        ],
+        "uses": [
+            "daysOfWeekLocativum"
+        ],
+        "source": "        'nextWeek' => static function (CarbonInterface $current, CarbonInterface $other) use ($daysOfWeekLocativum) {\n            if ($current->week !== $other->week) {\n                return '[nākošo] ['.$daysOfWeekLocativum[$current->dayOfWeek].'] [plkst.] LT';\n            }\n\n            return '['.$daysOfWeekLocativum[$current->dayOfWeek].'] [plkst.] LT';\n        },\n",
+        "keys": {
+            "lv": [
+                "calendar.nextWeek"
+            ],
+            "lv_LV": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "lv:164",
+        "params": [
+            "current"
+        ],
+        "uses": [
+            "daysOfWeekLocativum"
+        ],
+        "source": "        'lastWeek' => static function (CarbonInterface $current) use ($daysOfWeekLocativum) {\n            return '[pagājušo] ['.$daysOfWeekLocativum[$current->dayOfWeek].'] [plkst.] LT';\n        },\n",
+        "keys": {
+            "lv": [
+                "calendar.lastWeek"
+            ],
+            "lv_LV": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "lv:76",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'ago' => static fn (string $time) => 'pirms '.$transformDiff($time),\n",
+        "keys": {
+            "lv": [
+                "ago"
+            ],
+            "lv_LV": [
+                "ago"
+            ]
+        }
+    },
+    {
+        "id": "lv:77",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'from_now' => static fn (string $time) => 'pēc '.$transformDiff($time),\n",
+        "keys": {
+            "lv": [
+                "from_now"
+            ],
+            "lv_LV": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "mk:71",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0, 3, 6 => '[Изминатата] dddd [во] LT',\n            default => '[Изминатиот] dddd [во] LT',\n        },\n",
+        "keys": {
+            "mk": [
+                "calendar.lastWeek"
+            ],
+            "mk_MK": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "mk:77",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        $lastDigit = $number % 10;\n        $last2Digits = $number % 100;\n        if ($number === 0) {\n            return $number.'-ев';\n        }\n        if ($last2Digits === 0) {\n            return $number.'-ен';\n        }\n        if ($last2Digits > 10 && $last2Digits < 20) {\n            return $number.'-ти';\n        }\n        if ($lastDigit === 1) {\n            return $number.'-ви';\n        }\n        if ($lastDigit === 2) {\n            return $number.'-ри';\n        }\n        if ($lastDigit === 7 || $lastDigit === 8) {\n            return $number.'-ми';\n        }\n\n        return $number.'-ти';\n    },\n",
+        "keys": {
+            "mk": [
+                "ordinal"
+            ],
+            "mk_MK": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "ml:53",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'രാത്രി';\n        }\n        if ($hour < 12) {\n            return 'രാവിലെ';\n        }\n        if ($hour < 17) {\n            return 'ഉച്ച കഴിഞ്ഞ്';\n        }\n        if ($hour < 20) {\n            return 'വൈകുന്നേരം';\n        }\n\n        return 'രാത്രി';\n    },\n",
+        "keys": {
+            "ml": [
+                "meridiem"
+            ],
+            "ml_IN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "mr:60",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'रात्री';\n        }\n        if ($hour < 10) {\n            return 'सकाळी';\n        }\n        if ($hour < 17) {\n            return 'दुपारी';\n        }\n        if ($hour < 20) {\n            return 'सायंकाळी';\n        }\n\n        return 'रात्री';\n    },\n",
+        "keys": {
+            "mr": [
+                "meridiem"
+            ],
+            "mr_IN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "ms:77",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 1) {\n            return 'tengah malam';\n        }\n\n        if ($hour < 12) {\n            return 'pagi';\n        }\n\n        if ($hour < 13) {\n            return 'tengah hari';\n        }\n\n        if ($hour < 19) {\n            return 'petang';\n        }\n\n        return 'malam';\n    },\n",
+        "keys": {
+            "ms": [
+                "meridiem"
+            ],
+            "ms_MY": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "ne:58",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 3) {\n            return 'राति';\n        }\n        if ($hour < 12) {\n            return 'बिहान';\n        }\n        if ($hour < 16) {\n            return 'दिउँसो';\n        }\n        if ($hour < 20) {\n            return 'साँझ';\n        }\n\n        return 'राति';\n    },\n",
+        "keys": {
+            "ne": [
+                "meridiem"
+            ],
+            "ne_NP": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "nl:100",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        return $number.(($number === 1 || $number === 8 || $number >= 20) ? 'ste' : 'de');\n    },\n",
+        "keys": {
+            "nl": [
+                "ordinal"
+            ],
+            "nl_AW": [
+                "ordinal"
+            ],
+            "nl_BE": [
+                "ordinal"
+            ],
+            "nl_BQ": [
+                "ordinal"
+            ],
+            "nl_CW": [
+                "ordinal"
+            ],
+            "nl_NL": [
+                "ordinal"
+            ],
+            "nl_SR": [
+                "ordinal"
+            ],
+            "nl_SX": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "nl:72",
+        "params": [
+            "interval"
+        ],
+        "uses": [],
+        "source": "    'period_interval' => static function (string $interval = '') {\n        /** @var string $output */\n        $output = preg_replace('/^(een|één|1)\\s+/u', '', $interval);\n\n        if (preg_match('/^(een|één|1)( jaar|j| uur|u)/u', $interval)) {\n            return \"elk $output\";\n        }\n\n        return \"elke $output\";\n    },\n",
+        "keys": {
+            "nl": [
+                "period_interval"
+            ],
+            "nl_AW": [
+                "period_interval"
+            ],
+            "nl_BE": [
+                "period_interval"
+            ],
+            "nl_BQ": [
+                "period_interval"
+            ],
+            "nl_CW": [
+                "period_interval"
+            ],
+            "nl_NL": [
+                "period_interval"
+            ],
+            "nl_SR": [
+                "period_interval"
+            ],
+            "nl_SX": [
+                "period_interval"
+            ]
+        }
+    },
+    {
+        "id": "oc:88",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, string $period = '') {\n        $ordinal = [1 => 'èr', 2 => 'nd'][(int) $number] ?? 'en';\n\n        // feminine for week, hour, minute, second\n        if (preg_match('/^[wWhHgGis]$/', $period)) {\n            $ordinal .= 'a';\n        }\n\n        return $number.$ordinal;\n    },\n",
+        "keys": {
+            "oc": [
+                "ordinal"
+            ],
+            "oc_FR": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "pa:50",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'ਰਾਤ';\n        }\n        if ($hour < 10) {\n            return 'ਸਵੇਰ';\n        }\n        if ($hour < 17) {\n            return 'ਦੁਪਹਿਰ';\n        }\n        if ($hour < 20) {\n            return 'ਸ਼ਾਮ';\n        }\n\n        return 'ਰਾਤ';\n    },\n",
+        "keys": {
+            "pa": [
+                "meridiem"
+            ],
+            "pa_Guru": [
+                "meridiem"
+            ],
+            "pa_IN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "pl:56",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'from_now' => static function ($time) {\n        return 'za '.strtr($time, [\n            'godzina' => 'godzinę',\n            'minuta' => 'minutę',\n            'sekunda' => 'sekundę',\n        ]);\n    },\n",
+        "keys": {
+            "pl": [
+                "from_now"
+            ],
+            "pl_PL": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "pl:85",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[W niedzielę o] LT',\n            2 => '[We wtorek o] LT',\n            3 => '[W środę o] LT',\n            6 => '[W sobotę o] LT',\n            default => '[W] dddd [o] LT',\n        },\n",
+        "keys": {
+            "pl": [
+                "calendar.nextWeek"
+            ],
+            "pl_PL": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "pl:93",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[W zeszłą niedzielę o] LT',\n            3 => '[W zeszłą środę o] LT',\n            6 => '[W zeszłą sobotę o] LT',\n            default => '[W zeszły] dddd [o] LT',\n        },\n",
+        "keys": {
+            "pl": [
+                "calendar.lastWeek"
+            ],
+            "pl_PL": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "pt:87",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0, 6 => '[Último] dddd [às] LT',\n            default => '[Última] dddd [às] LT',\n        },\n",
+        "keys": {
+            "pt": [
+                "calendar.lastWeek"
+            ],
+            "pt_AO": [
+                "calendar.lastWeek"
+            ],
+            "pt_BR": [
+                "calendar.lastWeek"
+            ],
+            "pt_CH": [
+                "calendar.lastWeek"
+            ],
+            "pt_CV": [
+                "calendar.lastWeek"
+            ],
+            "pt_GQ": [
+                "calendar.lastWeek"
+            ],
+            "pt_GW": [
+                "calendar.lastWeek"
+            ],
+            "pt_LU": [
+                "calendar.lastWeek"
+            ],
+            "pt_MO": [
+                "calendar.lastWeek"
+            ],
+            "pt_MZ": [
+                "calendar.lastWeek"
+            ],
+            "pt_PT": [
+                "calendar.lastWeek"
+            ],
+            "pt_ST": [
+                "calendar.lastWeek"
+            ],
+            "pt_TL": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "ru:122",
+        "params": [
+            "current",
+            "other"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static function (CarbonInterface $current, \\Carbon\\CarbonInterface $other) {\n            if ($current->week !== $other->week) {\n                switch ($current->dayOfWeek) {\n                    case 0:\n                        return '[В прошлое] dddd, [в] LT';\n                    case 1:\n                    case 2:\n                    case 4:\n                        return '[В прошлый] dddd, [в] LT';\n                    case 3:\n                    case 5:\n                    case 6:\n                        return '[В прошлую] dddd, [в] LT';\n                }\n            }\n\n            if ($current->dayOfWeek === 2) {\n                return '[Во] dddd, [в] LT';\n            }\n\n            return '[В] dddd, [в] LT';\n        },\n",
+        "keys": {
+            "ru": [
+                "calendar.lastWeek"
+            ],
+            "ru_BY": [
+                "calendar.lastWeek"
+            ],
+            "ru_KG": [
+                "calendar.lastWeek"
+            ],
+            "ru_KZ": [
+                "calendar.lastWeek"
+            ],
+            "ru_MD": [
+                "calendar.lastWeek"
+            ],
+            "ru_RU": [
+                "calendar.lastWeek"
+            ],
+            "ru_UA": [
+                "calendar.lastWeek"
+            ],
+            "sah": [
+                "calendar.lastWeek"
+            ],
+            "sah_RU": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "ru:146",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, $period) {\n        return match ($period) {\n            'M', 'd', 'DDD' => $number.'-й',\n            'D' => $number.'-го',\n            'w', 'W' => $number.'-я',\n            default => $number,\n        };\n    },\n",
+        "keys": {
+            "ru": [
+                "ordinal"
+            ],
+            "ru_BY": [
+                "ordinal"
+            ],
+            "ru_KG": [
+                "ordinal"
+            ],
+            "ru_KZ": [
+                "ordinal"
+            ],
+            "ru_MD": [
+                "ordinal"
+            ],
+            "ru_RU": [
+                "ordinal"
+            ],
+            "ru_UA": [
+                "ordinal"
+            ],
+            "sah": [
+                "ordinal"
+            ],
+            "sah_RU": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "ru:154",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'ночи';\n        }\n        if ($hour < 12) {\n            return 'утра';\n        }\n        if ($hour < 17) {\n            return 'дня';\n        }\n\n        return 'вечера';\n    },\n",
+        "keys": {
+            "ru": [
+                "meridiem"
+            ],
+            "ru_BY": [
+                "meridiem"
+            ],
+            "ru_KG": [
+                "meridiem"
+            ],
+            "ru_KZ": [
+                "meridiem"
+            ],
+            "ru_MD": [
+                "meridiem"
+            ],
+            "ru_RU": [
+                "meridiem"
+            ],
+            "ru_UA": [
+                "meridiem"
+            ],
+            "sah": [
+                "meridiem"
+            ],
+            "sah_RU": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "ru:75",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'ago' => static fn (string $time) => $transformDiff($time).' назад',\n",
+        "keys": {
+            "ru": [
+                "ago"
+            ],
+            "ru_BY": [
+                "ago"
+            ],
+            "ru_KG": [
+                "ago"
+            ],
+            "ru_KZ": [
+                "ago"
+            ],
+            "ru_MD": [
+                "ago"
+            ],
+            "ru_RU": [
+                "ago"
+            ],
+            "ru_UA": [
+                "ago"
+            ],
+            "sah": [
+                "ago"
+            ],
+            "sah_RU": [
+                "ago"
+            ]
+        }
+    },
+    {
+        "id": "ru:76",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'from_now' => static fn (string $time) => 'через '.$transformDiff($time),\n",
+        "keys": {
+            "ru": [
+                "from_now"
+            ],
+            "ru_BY": [
+                "from_now"
+            ],
+            "ru_KG": [
+                "from_now"
+            ],
+            "ru_KZ": [
+                "from_now"
+            ],
+            "ru_MD": [
+                "from_now"
+            ],
+            "ru_RU": [
+                "from_now"
+            ],
+            "ru_UA": [
+                "from_now"
+            ],
+            "sah": [
+                "from_now"
+            ],
+            "sah_RU": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "ru:77",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'after' => static fn (string $time) => $transformDiff($time).' после',\n",
+        "keys": {
+            "ru": [
+                "after"
+            ],
+            "ru_BY": [
+                "after"
+            ],
+            "ru_KG": [
+                "after"
+            ],
+            "ru_KZ": [
+                "after"
+            ],
+            "ru_MD": [
+                "after"
+            ],
+            "ru_RU": [
+                "after"
+            ],
+            "ru_UA": [
+                "after"
+            ],
+            "sah": [
+                "after"
+            ],
+            "sah_RU": [
+                "after"
+            ]
+        }
+    },
+    {
+        "id": "ru:78",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'before' => static fn (string $time) => $transformDiff($time).' до',\n",
+        "keys": {
+            "ru": [
+                "before"
+            ],
+            "ru_BY": [
+                "before"
+            ],
+            "ru_KG": [
+                "before"
+            ],
+            "ru_KZ": [
+                "before"
+            ],
+            "ru_MD": [
+                "before"
+            ],
+            "ru_RU": [
+                "before"
+            ],
+            "ru_UA": [
+                "before"
+            ],
+            "sah": [
+                "before"
+            ],
+            "sah_RU": [
+                "before"
+            ]
+        }
+    },
+    {
+        "id": "ru:99",
+        "params": [
+            "current",
+            "other"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static function (CarbonInterface $current, \\Carbon\\CarbonInterface $other) {\n            if ($current->week !== $other->week) {\n                switch ($current->dayOfWeek) {\n                    case 0:\n                        return '[В следующее] dddd, [в] LT';\n                    case 1:\n                    case 2:\n                    case 4:\n                        return '[В следующий] dddd, [в] LT';\n                    case 3:\n                    case 5:\n                    case 6:\n                        return '[В следующую] dddd, [в] LT';\n                }\n            }\n\n            if ($current->dayOfWeek === 2) {\n                return '[Во] dddd, [в] LT';\n            }\n\n            return '[В] dddd, [в] LT';\n        },\n",
+        "keys": {
+            "ru": [
+                "calendar.nextWeek"
+            ],
+            "ru_BY": [
+                "calendar.nextWeek"
+            ],
+            "ru_KG": [
+                "calendar.nextWeek"
+            ],
+            "ru_KZ": [
+                "calendar.nextWeek"
+            ],
+            "ru_MD": [
+                "calendar.nextWeek"
+            ],
+            "ru_RU": [
+                "calendar.nextWeek"
+            ],
+            "ru_UA": [
+                "calendar.nextWeek"
+            ],
+            "sah": [
+                "calendar.nextWeek"
+            ],
+            "sah_RU": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "si:35",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'from_now' => static function ($time) {\n        if (preg_match('/දින \\d+/u', $time)) {\n            return $time.' න්';\n        }\n\n        return $time.' කින්';\n    },\n",
+        "keys": {
+            "si": [
+                "from_now"
+            ],
+            "si_LK": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "si:43",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'after' => static function ($time) {\n        if (preg_match('/දින \\d+/u', $time)) {\n            return $time.' න්';\n        }\n\n        return $time.' කින්';\n    },\n",
+        "keys": {
+            "si": [
+                "after"
+            ],
+            "si_LK": [
+                "after"
+            ]
+        }
+    },
+    {
+        "id": "sk:139",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static function (CarbonInterface $date) {\n            switch ($date->dayOfWeek) {\n                case 1:\n                case 2:\n                case 4:\n                case 5:\n                    return '[minulý] dddd [o] LT'; //pondelok/utorok/štvrtok/piatok\n                default:\n                    return '[minulá] dddd [o] LT';\n            }\n        },\n",
+        "keys": {
+            "sk": [
+                "calendar.lastWeek"
+            ],
+            "sk_SK": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "sk:40",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "$fromNow = function ($time) {\n    return 'o '.strtr($time, [\n            'hodina' => 'hodinu',\n            'minúta' => 'minútu',\n            'sekunda' => 'sekundu',\n        ]);\n};\n",
+        "keys": {
+            "sk": [
+                "from_now"
+            ],
+            "sk_SK": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "sk:48",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "$ago = function ($time) {\n    $replacements = [\n        '/\\bhodina\\b/' => 'hodinou',\n        '/\\bminúta\\b/' => 'minútou',\n        '/\\bsekunda\\b/' => 'sekundou',\n        '/\\bdeň\\b/u' => 'dňom',\n        '/\\btýždeň\\b/u' => 'týždňom',\n        '/\\bmesiac\\b/' => 'mesiacom',\n        '/\\brok\\b/' => 'rokom',\n    ];\n\n    $replacementsPlural = [\n        '/\\b(?:hodiny|hodín)\\b/' => 'hodinami',\n        '/\\b(?:minúty|minút)\\b/' => 'minútami',\n        '/\\b(?:sekundy|sekúnd)\\b/' => 'sekundami',\n        '/\\bdeň\\b/' => 'dňom',\n        '/\\bdni\\b/' => 'dňami',\n        '/\\bdní\\b/u' => 'dňami',\n        '/\\b(?:týždne|týždňov)\\b/' => 'týždňami',\n        '/\\b(?:mesiace|mesiacov)\\b/' => 'mesiacmi',\n        '/\\b(?:roky|rokov)\\b/' => 'rokmi',\n    ];\n\n    foreach ($replacements + $replacementsPlural as $pattern => $replacement) {\n        $time = preg_replace($pattern, $replacement, $time);\n    }\n\n    return \"pred $time\";\n};\n",
+        "keys": {
+            "sk": [
+                "ago"
+            ],
+            "sk_SK": [
+                "ago"
+            ]
+        }
+    },
+    {
+        "id": "sl:102",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static function (CarbonInterface $date) {\n            switch ($date->dayOfWeek) {\n                case 0:\n                    return '[preteklo] [nedeljo] [ob] LT';\n                case 1:\n                    return '[pretekli] [ponedeljek] [ob] LT';\n                case 2:\n                    return '[pretekli] [torek] [ob] LT';\n                case 3:\n                    return '[preteklo] [sredo] [ob] LT';\n                case 4:\n                    return '[pretekli] [četrtek] [ob] LT';\n                case 5:\n                    return '[pretekli] [petek] [ob] LT';\n                case 6:\n                    return '[preteklo] [soboto] [ob] LT';\n            }\n        },\n",
+        "keys": {
+            "sl": [
+                "calendar.lastWeek"
+            ],
+            "sl_SI": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "sr:71",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[u nedelju u] LT',\n            3 => '[u sredu u] LT',\n            6 => '[u subotu u] LT',\n            default => '[u] dddd [u] LT',\n        },\n",
+        "keys": {
+            "sr": [
+                "calendar.nextWeek"
+            ],
+            "sr_Latn": [
+                "calendar.nextWeek"
+            ],
+            "sr_Latn_BA": [
+                "calendar.nextWeek"
+            ],
+            "sr_Latn_XK": [
+                "calendar.nextWeek"
+            ],
+            "sr_RS@latin": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "sr:78",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[prošle nedelje u] LT',\n            1 => '[prošlog ponedeljka u] LT',\n            2 => '[prošlog utorka u] LT',\n            3 => '[prošle srede u] LT',\n            4 => '[prošlog četvrtka u] LT',\n            5 => '[prošlog petka u] LT',\n            default => '[prošle subote u] LT',\n        },\n",
+        "keys": {
+            "sr": [
+                "calendar.lastWeek"
+            ],
+            "sr_Latn": [
+                "calendar.lastWeek"
+            ],
+            "sr_Latn_BA": [
+                "calendar.lastWeek"
+            ],
+            "sr_Latn_XK": [
+                "calendar.lastWeek"
+            ],
+            "sr_RS@latin": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "sr_Cyrl:69",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[у недељу у] LT',\n            3 => '[у среду у] LT',\n            6 => '[у суботу у] LT',\n            default => '[у] dddd [у] LT',\n        },\n",
+        "keys": {
+            "sr_Cyrl": [
+                "calendar.nextWeek"
+            ],
+            "sr_Cyrl_BA": [
+                "calendar.nextWeek"
+            ],
+            "sr_Cyrl_XK": [
+                "calendar.nextWeek"
+            ],
+            "sr_RS": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "sr_Cyrl:76",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[прошле недеље у] LT',\n            1 => '[прошлог понедељка у] LT',\n            2 => '[прошлог уторка у] LT',\n            3 => '[прошле среде у] LT',\n            4 => '[прошлог четвртка у] LT',\n            5 => '[прошлог петка у] LT',\n            default => '[прошле суботе у] LT',\n        },\n",
+        "keys": {
+            "sr_Cyrl": [
+                "calendar.lastWeek"
+            ],
+            "sr_Cyrl_BA": [
+                "calendar.lastWeek"
+            ],
+            "sr_Cyrl_XK": [
+                "calendar.lastWeek"
+            ],
+            "sr_RS": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "sr_Cyrl_ME:75",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[у недељу у] LT',\n            3 => '[у среду у] LT',\n            6 => '[у суботу у] LT',\n            default => '[у] dddd [у] LT',\n        },\n",
+        "keys": {
+            "sr_Cyrl_ME": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "sr_Cyrl_ME:82",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[прошле недеље у] LT',\n            1 => '[прошлог понедељка у] LT',\n            2 => '[прошлог уторка у] LT',\n            3 => '[прошле среде у] LT',\n            4 => '[прошлог четвртка у] LT',\n            5 => '[прошлог петка у] LT',\n            default => '[прошле суботе у] LT',\n        },\n",
+        "keys": {
+            "sr_Cyrl_ME": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "sr_Latn_ME:43",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'nextWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[u nedjelju u] LT',\n            3 => '[u srijedu u] LT',\n            6 => '[u subotu u] LT',\n            default => '[u] dddd [u] LT',\n        },\n",
+        "keys": {
+            "sr_Latn_ME": [
+                "calendar.nextWeek"
+            ],
+            "sr_ME": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "sr_Latn_ME:49",
+        "params": [
+            "date"
+        ],
+        "uses": [],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0 => '[prošle nedjelje u] LT',\n            1 => '[prošle nedjelje u] LT',\n            2 => '[prošlog utorka u] LT',\n            3 => '[prošle srijede u] LT',\n            4 => '[prošlog četvrtka u] LT',\n            5 => '[prošlog petka u] LT',\n            default => '[prošle subote u] LT',\n        },\n",
+        "keys": {
+            "sr_Latn_ME": [
+                "calendar.lastWeek"
+            ],
+            "sr_ME": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "ss:49",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        $lastDigit = $number % 10;\n\n        return $number.(\n            ((int) ($number % 100 / 10) === 1) ? 'e' : (\n                ($lastDigit === 1 || $lastDigit === 2) ? 'a' : 'e'\n            )\n        );\n    },\n",
+        "keys": {
+            "ss": [
+                "ordinal"
+            ],
+            "ss_ZA": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "ss:58",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 11) {\n            return 'ekuseni';\n        }\n        if ($hour < 15) {\n            return 'emini';\n        }\n        if ($hour < 19) {\n            return 'entsambama';\n        }\n\n        return 'ebusuku';\n    },\n",
+        "keys": {
+            "ss": [
+                "meridiem"
+            ],
+            "ss_ZA": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "sv:69",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        $lastDigit = $number % 10;\n\n        return $number.(\n            ((int) ($number % 100 / 10) === 1) ? 'e' : (\n                ($lastDigit === 1 || $lastDigit === 2) ? 'a' : 'e'\n            )\n        );\n    },\n",
+        "keys": {
+            "sv": [
+                "ordinal"
+            ],
+            "sv_AX": [
+                "ordinal"
+            ],
+            "sv_FI": [
+                "ordinal"
+            ],
+            "sv_SE": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "ta:66",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 2) {\n            return ' யாமம்';\n        }\n        if ($hour < 6) {\n            return ' வைகறை';\n        }\n        if ($hour < 10) {\n            return ' காலை';\n        }\n        if ($hour < 14) {\n            return ' நண்பகல்';\n        }\n        if ($hour < 18) {\n            return ' எற்பாடு';\n        }\n        if ($hour < 22) {\n            return ' மாலை';\n        }\n\n        return ' யாமம்';\n    },\n",
+        "keys": {
+            "ta": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "te:64",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'రాత్రి';\n        }\n        if ($hour < 10) {\n            return 'ఉదయం';\n        }\n        if ($hour < 17) {\n            return 'మధ్యాహ్నం';\n        }\n        if ($hour < 20) {\n            return 'సాయంత్రం';\n        }\n\n        return ' రాత్రి';\n    },\n",
+        "keys": {
+            "te": [
+                "meridiem"
+            ],
+            "te_IN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "tg:48",
+        "params": [
+            "number"
+        ],
+        "uses": [
+            "suffixes"
+        ],
+        "source": "    'ordinal' => static function ($number) {\n        if ($number === 0) { // special case for zero\n            return \"$number-ıncı\";\n        }\n\n        static $suffixes = [\n            0 => '-ум',\n            1 => '-ум',\n            2 => '-юм',\n            3 => '-юм',\n            4 => '-ум',\n            5 => '-ум',\n            6 => '-ум',\n            7 => '-ум',\n            8 => '-ум',\n            9 => '-ум',\n            10 => '-ум',\n            12 => '-ум',\n            13 => '-ум',\n            20 => '-ум',\n            30 => '-юм',\n            40 => '-ум',\n            50 => '-ум',\n            60 => '-ум',\n            70 => '-ум',\n            80 => '-ум',\n            90 => '-ум',\n            100 => '-ум',\n        ];\n\n        return $number.($suffixes[$number] ?? $suffixes[$number % 10] ?? $suffixes[$number >= 100 ? 100 : -1] ?? '');\n    },\n",
+        "keys": {
+            "tg": [
+                "ordinal"
+            ],
+            "tg_TJ": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "tg:80",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'шаб';\n        }\n        if ($hour < 11) {\n            return 'субҳ';\n        }\n        if ($hour < 16) {\n            return 'рӯз';\n        }\n        if ($hour < 19) {\n            return 'бегоҳ';\n        }\n\n        return 'шаб';\n    },\n",
+        "keys": {
+            "tg": [
+                "meridiem"
+            ],
+            "tg_TJ": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "tk_TM:63",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'ago' => static fn (string $time) => $transformDiff($time).' ozal',\n",
+        "keys": {
+            "tk": [
+                "ago"
+            ],
+            "tk_TM": [
+                "ago"
+            ]
+        }
+    },
+    {
+        "id": "tk_TM:64",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'from_now' => static fn (string $time) => $transformDiff($time).' soňra',\n",
+        "keys": {
+            "tk": [
+                "from_now"
+            ],
+            "tk_TM": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "tk_TM:65",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'after' => static fn (string $time) => $transformDiff($time).' soň',\n",
+        "keys": {
+            "tk": [
+                "after"
+            ],
+            "tk_TM": [
+                "after"
+            ]
+        }
+    },
+    {
+        "id": "tk_TM:66",
+        "params": [
+            "time"
+        ],
+        "uses": [
+            "transformDiff"
+        ],
+        "source": "    'before' => static fn (string $time) => $transformDiff($time).' öň',\n",
+        "keys": {
+            "tk": [
+                "before"
+            ],
+            "tk_TM": [
+                "before"
+            ]
+        }
+    },
+    {
+        "id": "tlh:26",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'ago' => static function ($time) {\n        $output = strtr($time, [\n            'jaj' => 'Hu’',\n            'jar' => 'wen',\n            'DIS' => 'ben',\n        ]);\n\n        return $output === $time ? \"$time ret\" : $output;\n    },\n",
+        "keys": {
+            "tlh": [
+                "ago"
+            ]
+        }
+    },
+    {
+        "id": "tlh:35",
+        "params": [
+            "time"
+        ],
+        "uses": [],
+        "source": "    'from_now' => static function ($time) {\n        $output = strtr($time, [\n            'jaj' => 'leS',\n            'jar' => 'waQ',\n            'DIS' => 'nem',\n        ]);\n\n        return $output === $time ? \"$time pIq\" : $output;\n    },\n",
+        "keys": {
+            "tlh": [
+                "from_now"
+            ]
+        }
+    },
+    {
+        "id": "tr:75",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [
+            "suffixes"
+        ],
+        "source": "    'ordinal' => static function ($number, $period) {\n        switch ($period) {\n            case 'd':\n            case 'D':\n            case 'Do':\n            case 'DD':\n                return $number;\n            default:\n                if ($number === 0) {  // special case for zero\n                    return \"$number'ıncı\";\n                }\n\n                static $suffixes = [\n                    1 => '\\'inci',\n                    5 => '\\'inci',\n                    8 => '\\'inci',\n                    70 => '\\'inci',\n                    80 => '\\'inci',\n                    2 => '\\'nci',\n                    7 => '\\'nci',\n                    20 => '\\'nci',\n                    50 => '\\'nci',\n                    3 => '\\'üncü',\n                    4 => '\\'üncü',\n                    100 => '\\'üncü',\n                    6 => '\\'ncı',\n                    9 => '\\'uncu',\n                    10 => '\\'uncu',\n                    30 => '\\'uncu',\n                    40 => '\\'ıncı',\n                    60 => '\\'ıncı',\n                    90 => '\\'ıncı',\n                ];\n\n                $lastDigit = $number % 10;\n\n                return $number.($suffixes[$lastDigit] ?? $suffixes[$number % 100 - $lastDigit] ?? $suffixes[$number >= 100 ? 100 : -1] ?? '');\n        }\n    },\n",
+        "keys": {
+            "tr": [
+                "ordinal"
+            ],
+            "tr_CY": [
+                "ordinal"
+            ],
+            "tr_TR": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "ug:49",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, $period) {\n        return match ($period) {\n            'd', 'D', 'DDD' => $number.'-كۈنى',\n            'w', 'W' => $number.'-ھەپتە',\n            default => $number,\n        };\n    },\n",
+        "keys": {
+            "ug": [
+                "ordinal"
+            ],
+            "ug_CN": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "ug:56",
+        "params": [
+            "hour",
+            "minute"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour, $minute) {\n        $time = $hour * 100 + $minute;\n        if ($time < 600) {\n            return 'يېرىم كېچە';\n        }\n        if ($time < 900) {\n            return 'سەھەر';\n        }\n        if ($time < 1130) {\n            return 'چۈشتىن بۇرۇن';\n        }\n        if ($time < 1230) {\n            return 'چۈش';\n        }\n        if ($time < 1800) {\n            return 'چۈشتىن كېيىن';\n        }\n\n        return 'كەچ';\n    },\n",
+        "keys": {
+            "ug": [
+                "meridiem"
+            ],
+            "ug_CN": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "uk:133",
+        "params": [
+            "date"
+        ],
+        "uses": [
+            "processHoursFunction"
+        ],
+        "source": "        'sameDay' => static fn (CarbonInterface $date) => $processHoursFunction($date, '[Сьогодні '),\n",
+        "keys": {
+            "uk": [
+                "calendar.sameDay"
+            ],
+            "uk_UA": [
+                "calendar.sameDay"
+            ]
+        }
+    },
+    {
+        "id": "uk:134",
+        "params": [
+            "date"
+        ],
+        "uses": [
+            "processHoursFunction"
+        ],
+        "source": "        'nextDay' => static fn (CarbonInterface $date) => $processHoursFunction($date, '[Завтра '),\n",
+        "keys": {
+            "uk": [
+                "calendar.nextDay"
+            ],
+            "uk_UA": [
+                "calendar.nextDay"
+            ]
+        }
+    },
+    {
+        "id": "uk:135",
+        "params": [
+            "date"
+        ],
+        "uses": [
+            "processHoursFunction"
+        ],
+        "source": "        'nextWeek' => static fn (CarbonInterface $date) => $processHoursFunction($date, '[У] dddd ['),\n",
+        "keys": {
+            "uk": [
+                "calendar.nextWeek"
+            ],
+            "uk_UA": [
+                "calendar.nextWeek"
+            ]
+        }
+    },
+    {
+        "id": "uk:136",
+        "params": [
+            "date"
+        ],
+        "uses": [
+            "processHoursFunction"
+        ],
+        "source": "        'lastDay' => static fn (CarbonInterface $date) => $processHoursFunction($date, '[Вчора '),\n",
+        "keys": {
+            "uk": [
+                "calendar.lastDay"
+            ],
+            "uk_UA": [
+                "calendar.lastDay"
+            ]
+        }
+    },
+    {
+        "id": "uk:137",
+        "params": [
+            "date"
+        ],
+        "uses": [
+            "processHoursFunction"
+        ],
+        "source": "        'lastWeek' => static fn (CarbonInterface $date) => match ($date->dayOfWeek) {\n            0, 3, 5, 6 => $processHoursFunction($date, '[Минулої] dddd ['),\n            default => $processHoursFunction($date, '[Минулого] dddd ['),\n        },\n",
+        "keys": {
+            "uk": [
+                "calendar.lastWeek"
+            ],
+            "uk_UA": [
+                "calendar.lastWeek"
+            ]
+        }
+    },
+    {
+        "id": "uk:143",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static fn ($number, $period) => match ($period) {\n        'M', 'd', 'DDD', 'w', 'W' => $number.'-й',\n        'D' => $number.'-го',\n        default => $number,\n    },\n",
+        "keys": {
+            "uk": [
+                "ordinal"
+            ],
+            "uk_UA": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "uk:148",
+        "params": [
+            "hour"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour) {\n        if ($hour < 4) {\n            return 'ночі';\n        }\n\n        if ($hour < 12) {\n            return 'ранку';\n        }\n\n        if ($hour < 17) {\n            return 'дня';\n        }\n\n        return 'вечора';\n    },\n",
+        "keys": {
+            "uk": [
+                "meridiem"
+            ],
+            "uk_UA": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "uk:167",
+        "params": [
+            "date",
+            "format",
+            "index"
+        ],
+        "uses": [
+            "words"
+        ],
+        "source": "    'weekdays' => static function (CarbonInterface $date, $format, $index) {\n        static $words = [\n            'nominative' => ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'п’ятниця', 'субота'],\n            'accusative' => ['неділю', 'понеділок', 'вівторок', 'середу', 'четвер', 'п’ятницю', 'суботу'],\n            'genitive' => ['неділі', 'понеділка', 'вівторка', 'середи', 'четверга', 'п’ятниці', 'суботи'],\n        ];\n\n        $format ??= '';\n        $nounCase = preg_match('/(\\[(В|в|У|у)\\])\\s+dddd/u', $format)\n            ? 'accusative'\n            : (\n                preg_match('/\\[?(?:минулої|наступної)?\\s*\\]\\s+dddd/u', $format)\n                    ? 'genitive'\n                    : 'nominative'\n            );\n\n        return $words[$nounCase][$index] ?? null;\n    },\n",
+        "keys": {
+            "uk": [
+                "weekdays"
+            ],
+            "uk_UA": [
+                "weekdays"
+            ]
+        }
+    },
+    {
+        "id": "yi_US:63",
+        "params": [
+            "number"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number) {\n        return $number.'טע';\n    },\n",
+        "keys": {
+            "yi": [
+                "ordinal"
+            ],
+            "yi_US": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "zh_Hans:66",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, $period) {\n        return match ($period) {\n            'd', 'D', 'DDD' => $number.'日',\n            'M' => $number.'月',\n            'w', 'W' => $number.'周',\n            default => $number,\n        };\n    },\n",
+        "keys": {
+            "yue_Hans": [
+                "ordinal"
+            ],
+            "zh": [
+                "ordinal"
+            ],
+            "zh_CN": [
+                "ordinal"
+            ],
+            "zh_Hans": [
+                "ordinal"
+            ],
+            "zh_Hans_HK": [
+                "ordinal"
+            ],
+            "zh_Hans_MO": [
+                "ordinal"
+            ],
+            "zh_Hans_SG": [
+                "ordinal"
+            ],
+            "zh_SG": [
+                "ordinal"
+            ],
+            "zh_YUE": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "zh_Hans:74",
+        "params": [
+            "hour",
+            "minute"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour, $minute) {\n        $time = $hour * 100 + $minute;\n        if ($time < 600) {\n            return '凌晨';\n        }\n        if ($time < 900) {\n            return '早上';\n        }\n        if ($time < 1130) {\n            return '上午';\n        }\n        if ($time < 1230) {\n            return '中午';\n        }\n        if ($time < 1800) {\n            return '下午';\n        }\n\n        return '晚上';\n    },\n",
+        "keys": {
+            "yue_Hans": [
+                "meridiem"
+            ],
+            "zh": [
+                "meridiem"
+            ],
+            "zh_CN": [
+                "meridiem"
+            ],
+            "zh_Hans": [
+                "meridiem"
+            ],
+            "zh_Hans_HK": [
+                "meridiem"
+            ],
+            "zh_Hans_MO": [
+                "meridiem"
+            ],
+            "zh_Hans_SG": [
+                "meridiem"
+            ],
+            "zh_SG": [
+                "meridiem"
+            ],
+            "zh_YUE": [
+                "meridiem"
+            ]
+        }
+    },
+    {
+        "id": "zh_Hant:68",
+        "params": [
+            "number",
+            "period"
+        ],
+        "uses": [],
+        "source": "    'ordinal' => static function ($number, $period) {\n        return match ($period) {\n            'd', 'D', 'DDD' => $number.'日',\n            'M' => $number.'月',\n            'w', 'W' => $number.'周',\n            default => $number,\n        };\n    },\n",
+        "keys": {
+            "yue": [
+                "ordinal"
+            ],
+            "yue_HK": [
+                "ordinal"
+            ],
+            "yue_Hant": [
+                "ordinal"
+            ],
+            "zh_HK": [
+                "ordinal"
+            ],
+            "zh_Hant": [
+                "ordinal"
+            ],
+            "zh_Hant_HK": [
+                "ordinal"
+            ],
+            "zh_Hant_MO": [
+                "ordinal"
+            ],
+            "zh_Hant_TW": [
+                "ordinal"
+            ],
+            "zh_MO": [
+                "ordinal"
+            ],
+            "zh_TW": [
+                "ordinal"
+            ]
+        }
+    },
+    {
+        "id": "zh_Hant:76",
+        "params": [
+            "hour",
+            "minute"
+        ],
+        "uses": [],
+        "source": "    'meridiem' => static function ($hour, $minute) {\n        $time = $hour * 100 + $minute;\n        if ($time < 600) {\n            return '凌晨';\n        }\n        if ($time < 900) {\n            return '早上';\n        }\n        if ($time < 1130) {\n            return '上午';\n        }\n        if ($time < 1230) {\n            return '中午';\n        }\n        if ($time < 1800) {\n            return '下午';\n        }\n\n        return '晚上';\n    },\n",
+        "keys": {
+            "yue_Hant": [
+                "meridiem"
+            ],
+            "zh_HK": [
+                "meridiem"
+            ],
+            "zh_Hant": [
+                "meridiem"
+            ],
+            "zh_Hant_HK": [
+                "meridiem"
+            ],
+            "zh_Hant_MO": [
+                "meridiem"
+            ],
+            "zh_Hant_TW": [
+                "meridiem"
+            ],
+            "zh_MO": [
+                "meridiem"
+            ],
+            "zh_TW": [
+                "meridiem"
+            ]
+        }
+    }
+]

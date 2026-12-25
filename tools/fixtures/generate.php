@@ -38,6 +38,9 @@ function classFor(string $short): string
         'CarbonPeriod' => CarbonPeriod::class,
         'CarbonPeriodImmutable' => \Carbon\CarbonPeriodImmutable::class,
         'CarbonTimeZone' => CarbonTimeZone::class,
+        'WeekDay' => \Carbon\WeekDay::class,
+        'Month' => \Carbon\Month::class,
+        'Unit' => \Carbon\Unit::class,
     ];
     if (!isset($map[$short])) {
         throw new RuntimeException("Unknown class $short");

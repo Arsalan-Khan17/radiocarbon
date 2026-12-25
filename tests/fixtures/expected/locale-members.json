@@ -1,0 +1,5429 @@
+{
+    "area": "locale-members",
+    "generator": "tools/fixtures/generate.php",
+    "carbon_version": "3.16.1",
+    "php_version": "8.5.13",
+    "tzdb_version": "2026.6",
+    "defaults": {
+        "class": "CarbonImmutable",
+        "defaultTz": "UTC",
+        "testNow": "2026-06-15 10:20:30.123456"
+    },
+    "cases": [
+        {
+            "id": "locale-members-0001",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "settings": {
+                "locale": "fr"
+            },
+            "call": [
+                "isoFormat",
+                "dddd LLLL"
+            ],
+            "expected": "lundi lundi 15 juin 2026 14:05"
+        },
+        {
+            "id": "locale-members-0002",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "settings": {
+                "locale": [
+                    "xx",
+                    "fr"
+                ]
+            },
+            "call": [
+                "isoFormat",
+                "dddd LLLL"
+            ],
+            "expected": "lundi lundi 15 juin 2026 14:05"
+        },
+        {
+            "id": "locale-members-0003",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "fr"
+                    }
+                ],
+                [
+                    "getSettings"
+                ]
+            ],
+            "expected": {
+                "locale": "fr",
+                "timezone": "UTC"
+            }
+        },
+        {
+            "id": "locale-members-0004",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "fr"
+        },
+        {
+            "id": "locale-members-0005",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "locale"
+                ]
+            ],
+            "expected": "fr"
+        },
+        {
+            "id": "locale-members-0006",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "first"
+                ],
+                [
+                    "isoFormat",
+                    "dddd LL"
+                ]
+            ],
+            "expected": "jeudi 1 janvier 2026"
+        },
+        {
+            "id": "locale-members-0007",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "toString"
+                ]
+            ],
+            "expected": "Every 1 day from 2026-01-01 to 2026-01-03"
+        },
+        {
+            "id": "locale-members-0008",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "translate",
+                    "period_interval",
+                    {
+                        ":interval": "2 X"
+                    }
+                ]
+            ],
+            "expected": "tous les 2 X"
+        },
+        {
+            "id": "locale-members-0009",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "getTranslationMessage",
+                    "year"
+                ]
+            ],
+            "expected": ":count an|:count ans"
+        },
+        {
+            "id": "locale-members-0010",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "fr"
+                    }
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "fr"
+        },
+        {
+            "id": "locale-members-0011",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "hasLocalTranslator"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0012",
+            "class": "CarbonPeriod",
+            "locale": "fr",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "fr"
+        },
+        {
+            "id": "locale-members-0013",
+            "class": "CarbonPeriod",
+            "locale": "fr",
+            "static": [
+                "localeHasPeriodSyntax",
+                "fr"
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0014",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "locale"
+                ]
+            ],
+            "expected": "fr"
+        },
+        {
+            "id": "locale-members-0015",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "first"
+                ],
+                [
+                    "isoFormat",
+                    "dddd LL"
+                ]
+            ],
+            "expected": "jeudi 1 janvier 2026"
+        },
+        {
+            "id": "locale-members-0016",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "toString"
+                ]
+            ],
+            "expected": "Every 1 day from 2026-01-01 to 2026-01-03"
+        },
+        {
+            "id": "locale-members-0017",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "translate",
+                    "period_interval",
+                    {
+                        ":interval": "2 X"
+                    }
+                ]
+            ],
+            "expected": "tous les 2 X"
+        },
+        {
+            "id": "locale-members-0018",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "getTranslationMessage",
+                    "year"
+                ]
+            ],
+            "expected": ":count an|:count ans"
+        },
+        {
+            "id": "locale-members-0019",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "fr"
+                    }
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "fr"
+        },
+        {
+            "id": "locale-members-0020",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "hasLocalTranslator"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0021",
+            "class": "CarbonPeriodImmutable",
+            "locale": "fr",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "fr"
+        },
+        {
+            "id": "locale-members-0022",
+            "class": "CarbonPeriodImmutable",
+            "locale": "fr",
+            "static": [
+                "localeHasPeriodSyntax",
+                "fr"
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0023",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "fr"
+                    }
+                ],
+                [
+                    "forHumans"
+                ]
+            ],
+            "expected": "1 jour 2 heures"
+        },
+        {
+            "id": "locale-members-0024",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "fr"
+        },
+        {
+            "id": "locale-members-0025",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "translateTimeStringTo",
+                    "Wednesday 3 June"
+                ]
+            ],
+            "expected": "Wednesday 3 June"
+        },
+        {
+            "id": "locale-members-0026",
+            "class": "CarbonInterval",
+            "locale": "fr",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "fr"
+        },
+        {
+            "id": "locale-members-0027",
+            "class": "CarbonInterval",
+            "locale": "fr",
+            "static": [
+                "localeHasShortUnits",
+                "fr"
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0028",
+            "class": "CarbonInterval",
+            "locale": "en",
+            "static": [
+                "getAvailableLocales"
+            ],
+            "expected": [
+                "aa",
+                "aa_DJ",
+                "aa_ER",
+                "aa_ER@saaho",
+                "aa_ET",
+                "af",
+                "af_NA",
+                "af_ZA",
+                "agq",
+                "agr",
+                "agr_PE",
+                "ak",
+                "ak_GH",
+                "am",
+                "am_ET",
+                "an",
+                "an_ES",
+                "anp",
+                "anp_IN",
+                "ar",
+                "ar_AE",
+                "ar_BH",
+                "ar_DJ",
+                "ar_DZ",
+                "ar_EG",
+                "ar_EH",
+                "ar_ER",
+                "ar_IL",
+                "ar_IN",
+                "ar_IQ",
+                "ar_JO",
+                "ar_KM",
+                "ar_KW",
+                "ar_LB",
+                "ar_LY",
+                "ar_MA",
+                "ar_MR",
+                "ar_OM",
+                "ar_PS",
+                "ar_QA",
+                "ar_SA",
+                "ar_SD",
+                "ar_SO",
+                "ar_SS",
+                "ar_SY",
+                "ar_Shakl",
+                "ar_TD",
+                "ar_TN",
+                "ar_YE",
+                "as",
+                "as_IN",
+                "asa",
+                "ast",
+                "ast_ES",
+                "ayc",
+                "ayc_PE",
+                "az",
+                "az_AZ",
+                "az_Arab",
+                "az_Cyrl",
+                "az_IR",
+                "az_Latn",
+                "bas",
+                "be",
+                "be_BY",
+                "be_BY@latin",
+                "bem",
+                "bem_ZM",
+                "ber",
+                "ber_DZ",
+                "ber_MA",
+                "bez",
+                "bg",
+                "bg_BG",
+                "bhb",
+                "bhb_IN",
+                "bho",
+                "bho_IN",
+                "bi",
+                "bi_VU",
+                "bm",
+                "bn",
+                "bn_BD",
+                "bn_IN",
+                "bo",
+                "bo_CN",
+                "bo_IN",
+                "br",
+                "br_FR",
+                "brx",
+                "brx_IN",
+                "bs",
+                "bs_BA",
+                "bs_Cyrl",
+                "bs_Latn",
+                "byn",
+                "byn_ER",
+                "ca",
+                "ca_AD",
+                "ca_ES",
+                "ca_ES_Valencia",
+                "ca_FR",
+                "ca_IT",
+                "ccp",
+                "ccp_IN",
+                "ce",
+                "ce_RU",
+                "cgg",
+                "chr",
+                "chr_US",
+                "ckb",
+                "cmn",
+                "cmn_TW",
+                "crh",
+                "crh_UA",
+                "cs",
+                "cs_CZ",
+                "csb",
+                "csb_PL",
+                "cu",
+                "cv",
+                "cv_RU",
+                "cy",
+                "cy_GB",
+                "da",
+                "da_DK",
+                "da_GL",
+                "dav",
+                "de",
+                "de_AT",
+                "de_BE",
+                "de_CH",
+                "de_DE",
+                "de_IT",
+                "de_LI",
+                "de_LU",
+                "dje",
+                "doi",
+                "doi_IN",
+                "dsb",
+                "dsb_DE",
+                "dua",
+                "dv",
+                "dv_MV",
+                "dyo",
+                "dz",
+                "dz_BT",
+                "ebu",
+                "ee",
+                "ee_TG",
+                "el",
+                "el_CY",
+                "el_GR",
+                "en",
+                "en_001",
+                "en_150",
+                "en_AG",
+                "en_AI",
+                "en_AS",
+                "en_AT",
+                "en_AU",
+                "en_BB",
+                "en_BE",
+                "en_BI",
+                "en_BM",
+                "en_BS",
+                "en_BW",
+                "en_BZ",
+                "en_CA",
+                "en_CC",
+                "en_CH",
+                "en_CK",
+                "en_CM",
+                "en_CX",
+                "en_CY",
+                "en_DE",
+                "en_DG",
+                "en_DK",
+                "en_DM",
+                "en_ER",
+                "en_FI",
+                "en_FJ",
+                "en_FK",
+                "en_FM",
+                "en_GB",
+                "en_GD",
+                "en_GG",
+                "en_GH",
+                "en_GI",
+                "en_GM",
+                "en_GU",
+                "en_GY",
+                "en_HK",
+                "en_IE",
+                "en_IL",
+                "en_IM",
+                "en_IN",
+                "en_IO",
+                "en_ISO",
+                "en_JE",
+                "en_JM",
+                "en_KE",
+                "en_KI",
+                "en_KN",
+                "en_KY",
+                "en_LC",
+                "en_LR",
+                "en_LS",
+                "en_MG",
+                "en_MH",
+                "en_MO",
+                "en_MP",
+                "en_MS",
+                "en_MT",
+                "en_MU",
+                "en_MW",
+                "en_MY",
+                "en_NA",
+                "en_NF",
+                "en_NG",
+                "en_NL",
+                "en_NR",
+                "en_NU",
+                "en_NZ",
+                "en_PG",
+                "en_PH",
+                "en_PK",
+                "en_PN",
+                "en_PR",
+                "en_PW",
+                "en_RW",
+                "en_SB",
+                "en_SC",
+                "en_SD",
+                "en_SE",
+                "en_SG",
+                "en_SH",
+                "en_SI",
+                "en_SL",
+                "en_SS",
+                "en_SX",
+                "en_SZ",
+                "en_TC",
+                "en_TK",
+                "en_TO",
+                "en_TT",
+                "en_TV",
+                "en_TZ",
+                "en_UG",
+                "en_UM",
+                "en_US",
+                "en_US_Posix",
+                "en_VC",
+                "en_VG",
+                "en_VI",
+                "en_VU",
+                "en_WS",
+                "en_ZA",
+                "en_ZM",
+                "en_ZW",
+                "eo",
+                "es",
+                "es_419",
+                "es_AR",
+                "es_BO",
+                "es_BR",
+                "es_BZ",
+                "es_CL",
+                "es_CO",
+                "es_CR",
+                "es_CU",
+                "es_DO",
+                "es_EA",
+                "es_EC",
+                "es_ES",
+                "es_GQ",
+                "es_GT",
+                "es_HN",
+                "es_IC",
+                "es_MX",
+                "es_NI",
+                "es_PA",
+                "es_PE",
+                "es_PH",
+                "es_PR",
+                "es_PY",
+                "es_SV",
+                "es_US",
+                "es_UY",
+                "es_VE",
+                "et",
+                "et_EE",
+                "eu",
+                "eu_ES",
+                "ewo",
+                "fa",
+                "fa_AF",
+                "fa_IR",
+                "ff",
+                "ff_CM",
+                "ff_GN",
+                "ff_MR",
+                "ff_SN",
+                "fi",
+                "fi_FI",
+                "fil",
+                "fil_PH",
+                "fo",
+                "fo_DK",
+                "fo_FO",
+                "fr",
+                "fr_BE",
+                "fr_BF",
+                "fr_BI",
+                "fr_BJ",
+                "fr_BL",
+                "fr_CA",
+                "fr_CD",
+                "fr_CF",
+                "fr_CG",
+                "fr_CH",
+                "fr_CI",
+                "fr_CM",
+                "fr_DJ",
+                "fr_DZ",
+                "fr_FR",
+                "fr_GA",
+                "fr_GF",
+                "fr_GN",
+                "fr_GP",
+                "fr_GQ",
+                "fr_HT",
+                "fr_KM",
+                "fr_LU",
+                "fr_MA",
+                "fr_MC",
+                "fr_MF",
+                "fr_MG",
+                "fr_ML",
+                "fr_MQ",
+                "fr_MR",
+                "fr_MU",
+                "fr_NC",
+                "fr_NE",
+                "fr_PF",
+                "fr_PM",
+                "fr_RE",
+                "fr_RW",
+                "fr_SC",
+                "fr_SN",
+                "fr_SY",
+                "fr_TD",
+                "fr_TG",
+                "fr_TN",
+                "fr_VU",
+                "fr_WF",
+                "fr_YT",
+                "fur",
+                "fur_IT",
+                "fy",
+                "fy_DE",
+                "fy_NL",
+                "ga",
+                "ga_IE",
+                "gd",
+                "gd_GB",
+                "gez",
+                "gez_ER",
+                "gez_ET",
+                "gl",
+                "gl_ES",
+                "gom",
+                "gom_Latn",
+                "gsw",
+                "gsw_CH",
+                "gsw_FR",
+                "gsw_LI",
+                "gu",
+                "gu_IN",
+                "guz",
+                "gv",
+                "gv_GB",
+                "ha",
+                "ha_GH",
+                "ha_NE",
+                "ha_NG",
+                "hak",
+                "hak_TW",
+                "haw",
+                "he",
+                "he_IL",
+                "hi",
+                "hi_IN",
+                "hif",
+                "hif_FJ",
+                "hne",
+                "hne_IN",
+                "hr",
+                "hr_BA",
+                "hr_HR",
+                "hsb",
+                "hsb_DE",
+                "ht",
+                "ht_HT",
+                "hu",
+                "hu_HU",
+                "hy",
+                "hy_AM",
+                "i18n",
+                "ia",
+                "ia_FR",
+                "id",
+                "id_ID",
+                "ig",
+                "ig_NG",
+                "ii",
+                "ik",
+                "ik_CA",
+                "in",
+                "is",
+                "is_IS",
+                "it",
+                "it_CH",
+                "it_IT",
+                "it_SM",
+                "it_VA",
+                "iu",
+                "iu_CA",
+                "iw",
+                "ja",
+                "ja_JP",
+                "jgo",
+                "jmc",
+                "jv",
+                "ka",
+                "ka_GE",
+                "kab",
+                "kab_DZ",
+                "kam",
+                "kde",
+                "kea",
+                "khq",
+                "ki",
+                "kk",
+                "kk_KZ",
+                "kkj",
+                "kl",
+                "kl_GL",
+                "kln",
+                "km",
+                "km_KH",
+                "kn",
+                "kn_IN",
+                "ko",
+                "ko_KP",
+                "ko_KR",
+                "kok",
+                "kok_IN",
+                "ks",
+                "ks_IN",
+                "ks_IN@devanagari",
+                "ksb",
+                "ksf",
+                "ksh",
+                "ku",
+                "ku_TR",
+                "kw",
+                "kw_GB",
+                "ky",
+                "ky_KG",
+                "lag",
+                "lb",
+                "lb_LU",
+                "lg",
+                "lg_UG",
+                "li",
+                "li_NL",
+                "lij",
+                "lij_IT",
+                "lkt",
+                "ln",
+                "ln_AO",
+                "ln_CD",
+                "ln_CF",
+                "ln_CG",
+                "lo",
+                "lo_LA",
+                "lrc",
+                "lrc_IQ",
+                "lt",
+                "lt_LT",
+                "lu",
+                "luo",
+                "luy",
+                "lv",
+                "lv_LV",
+                "lzh",
+                "lzh_TW",
+                "mag",
+                "mag_IN",
+                "mai",
+                "mai_IN",
+                "mas",
+                "mas_TZ",
+                "mer",
+                "mfe",
+                "mfe_MU",
+                "mg",
+                "mg_MG",
+                "mgh",
+                "mgo",
+                "mhr",
+                "mhr_RU",
+                "mi",
+                "mi_NZ",
+                "miq",
+                "miq_NI",
+                "mjw",
+                "mjw_IN",
+                "mk",
+                "mk_MK",
+                "ml",
+                "ml_IN",
+                "mn",
+                "mn_MN",
+                "mni",
+                "mni_IN",
+                "mo",
+                "mr",
+                "mr_IN",
+                "ms",
+                "ms_BN",
+                "ms_MY",
+                "ms_SG",
+                "mt",
+                "mt_MT",
+                "mua",
+                "my",
+                "my_MM",
+                "mzn",
+                "nan",
+                "nan_TW",
+                "nan_TW@latin",
+                "naq",
+                "nb",
+                "nb_NO",
+                "nb_SJ",
+                "nd",
+                "nds",
+                "nds_DE",
+                "nds_NL",
+                "ne",
+                "ne_IN",
+                "ne_NP",
+                "nhn",
+                "nhn_MX",
+                "niu",
+                "niu_NU",
+                "nl",
+                "nl_AW",
+                "nl_BE",
+                "nl_BQ",
+                "nl_CW",
+                "nl_NL",
+                "nl_SR",
+                "nl_SX",
+                "nmg",
+                "nn",
+                "nn_NO",
+                "nnh",
+                "no",
+                "nr",
+                "nr_ZA",
+                "nso",
+                "nso_ZA",
+                "nus",
+                "nyn",
+                "oc",
+                "oc_FR",
+                "om",
+                "om_ET",
+                "om_KE",
+                "or",
+                "or_IN",
+                "os",
+                "os_RU",
+                "pa",
+                "pa_Arab",
+                "pa_Guru",
+                "pa_IN",
+                "pa_PK",
+                "pap",
+                "pap_AW",
+                "pap_CW",
+                "pl",
+                "pl_PL",
+                "prg",
+                "ps",
+                "ps_AF",
+                "pt",
+                "pt_AO",
+                "pt_BR",
+                "pt_CH",
+                "pt_CV",
+                "pt_GQ",
+                "pt_GW",
+                "pt_LU",
+                "pt_MO",
+                "pt_MZ",
+                "pt_PT",
+                "pt_ST",
+                "pt_TL",
+                "qu",
+                "qu_BO",
+                "qu_EC",
+                "quz",
+                "quz_PE",
+                "raj",
+                "raj_IN",
+                "rm",
+                "rn",
+                "ro",
+                "ro_MD",
+                "ro_RO",
+                "rof",
+                "ru",
+                "ru_BY",
+                "ru_KG",
+                "ru_KZ",
+                "ru_MD",
+                "ru_RU",
+                "ru_UA",
+                "rw",
+                "rw_RW",
+                "rwk",
+                "sa",
+                "sa_IN",
+                "sah",
+                "sah_RU",
+                "saq",
+                "sat",
+                "sat_IN",
+                "sbp",
+                "sc",
+                "sc_IT",
+                "sd",
+                "sd_IN",
+                "sd_IN@devanagari",
+                "se",
+                "se_FI",
+                "se_NO",
+                "se_SE",
+                "seh",
+                "ses",
+                "sg",
+                "sgs",
+                "sgs_LT",
+                "sh",
+                "shi",
+                "shi_Latn",
+                "shi_Tfng",
+                "shn",
+                "shn_MM",
+                "shs",
+                "shs_CA",
+                "si",
+                "si_LK",
+                "sid",
+                "sid_ET",
+                "sk",
+                "sk_SK",
+                "sl",
+                "sl_SI",
+                "sm",
+                "sm_WS",
+                "smn",
+                "sn",
+                "so",
+                "so_DJ",
+                "so_ET",
+                "so_KE",
+                "so_SO",
+                "sq",
+                "sq_AL",
+                "sq_MK",
+                "sq_XK",
+                "sr",
+                "sr_Cyrl",
+                "sr_Cyrl_BA",
+                "sr_Cyrl_ME",
+                "sr_Cyrl_XK",
+                "sr_Latn",
+                "sr_Latn_BA",
+                "sr_Latn_ME",
+                "sr_Latn_XK",
+                "sr_ME",
+                "sr_RS",
+                "sr_RS@latin",
+                "ss",
+                "ss_ZA",
+                "st",
+                "st_ZA",
+                "sv",
+                "sv_AX",
+                "sv_FI",
+                "sv_SE",
+                "sw",
+                "sw_CD",
+                "sw_KE",
+                "sw_TZ",
+                "sw_UG",
+                "szl",
+                "szl_PL",
+                "ta",
+                "ta_IN",
+                "ta_LK",
+                "ta_MY",
+                "ta_SG",
+                "tcy",
+                "tcy_IN",
+                "te",
+                "te_IN",
+                "teo",
+                "teo_KE",
+                "tet",
+                "tg",
+                "tg_TJ",
+                "th",
+                "th_TH",
+                "the",
+                "the_NP",
+                "ti",
+                "ti_ER",
+                "ti_ET",
+                "tig",
+                "tig_ER",
+                "tk",
+                "tk_TM",
+                "tl",
+                "tl_PH",
+                "tlh",
+                "tn",
+                "tn_ZA",
+                "to",
+                "to_TO",
+                "tpi",
+                "tpi_PG",
+                "tr",
+                "tr_CY",
+                "tr_TR",
+                "ts",
+                "ts_ZA",
+                "tt",
+                "tt_RU",
+                "tt_RU@iqtelif",
+                "twq",
+                "tzl",
+                "tzm",
+                "tzm_Latn",
+                "ug",
+                "ug_CN",
+                "uk",
+                "uk_UA",
+                "unm",
+                "unm_US",
+                "ur",
+                "ur_IN",
+                "ur_PK",
+                "uz",
+                "uz_Arab",
+                "uz_Cyrl",
+                "uz_Latn",
+                "uz_UZ",
+                "uz_UZ@cyrillic",
+                "vai",
+                "vai_Latn",
+                "vai_Vaii",
+                "ve",
+                "ve_ZA",
+                "vi",
+                "vi_VN",
+                "vo",
+                "vun",
+                "wa",
+                "wa_BE",
+                "wae",
+                "wae_CH",
+                "wal",
+                "wal_ET",
+                "wo",
+                "wo_SN",
+                "xh",
+                "xh_ZA",
+                "xog",
+                "yav",
+                "yi",
+                "yi_US",
+                "yo",
+                "yo_BJ",
+                "yo_NG",
+                "yue",
+                "yue_HK",
+                "yue_Hans",
+                "yue_Hant",
+                "yuw",
+                "yuw_PG",
+                "zgh",
+                "zh",
+                "zh_CN",
+                "zh_HK",
+                "zh_Hans",
+                "zh_Hans_HK",
+                "zh_Hans_MO",
+                "zh_Hans_SG",
+                "zh_Hant",
+                "zh_Hant_HK",
+                "zh_Hant_MO",
+                "zh_Hant_TW",
+                "zh_MO",
+                "zh_SG",
+                "zh_TW",
+                "zh_YUE",
+                "zu",
+                "zu_ZA"
+            ]
+        },
+        {
+            "id": "locale-members-0029",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "settings": {
+                "locale": "de"
+            },
+            "call": [
+                "isoFormat",
+                "dddd LLLL"
+            ],
+            "expected": "Montag Montag, 15. Juni 2026 14:05"
+        },
+        {
+            "id": "locale-members-0030",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "settings": {
+                "locale": [
+                    "xx",
+                    "de"
+                ]
+            },
+            "call": [
+                "isoFormat",
+                "dddd LLLL"
+            ],
+            "expected": "Montag Montag, 15. Juni 2026 14:05"
+        },
+        {
+            "id": "locale-members-0031",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "de"
+                    }
+                ],
+                [
+                    "getSettings"
+                ]
+            ],
+            "expected": {
+                "locale": "de",
+                "timezone": "UTC"
+            }
+        },
+        {
+            "id": "locale-members-0032",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "de"
+        },
+        {
+            "id": "locale-members-0033",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "locale"
+                ]
+            ],
+            "expected": "de"
+        },
+        {
+            "id": "locale-members-0034",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "first"
+                ],
+                [
+                    "isoFormat",
+                    "dddd LL"
+                ]
+            ],
+            "expected": "Donnerstag 1. Januar 2026"
+        },
+        {
+            "id": "locale-members-0035",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "toString"
+                ]
+            ],
+            "expected": "Every 1 day from 2026-01-01 to 2026-01-03"
+        },
+        {
+            "id": "locale-members-0036",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "translate",
+                    "period_interval",
+                    {
+                        ":interval": "2 X"
+                    }
+                ]
+            ],
+            "expected": "jede 2 X"
+        },
+        {
+            "id": "locale-members-0037",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "getTranslationMessage",
+                    "year"
+                ]
+            ],
+            "expected": ":count Jahr|:count Jahre"
+        },
+        {
+            "id": "locale-members-0038",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "de"
+                    }
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "de"
+        },
+        {
+            "id": "locale-members-0039",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "hasLocalTranslator"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0040",
+            "class": "CarbonPeriod",
+            "locale": "de",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "de"
+        },
+        {
+            "id": "locale-members-0041",
+            "class": "CarbonPeriod",
+            "locale": "de",
+            "static": [
+                "localeHasPeriodSyntax",
+                "de"
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0042",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "locale"
+                ]
+            ],
+            "expected": "de"
+        },
+        {
+            "id": "locale-members-0043",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "first"
+                ],
+                [
+                    "isoFormat",
+                    "dddd LL"
+                ]
+            ],
+            "expected": "Donnerstag 1. Januar 2026"
+        },
+        {
+            "id": "locale-members-0044",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "toString"
+                ]
+            ],
+            "expected": "Every 1 day from 2026-01-01 to 2026-01-03"
+        },
+        {
+            "id": "locale-members-0045",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "translate",
+                    "period_interval",
+                    {
+                        ":interval": "2 X"
+                    }
+                ]
+            ],
+            "expected": "jede 2 X"
+        },
+        {
+            "id": "locale-members-0046",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "getTranslationMessage",
+                    "year"
+                ]
+            ],
+            "expected": ":count Jahr|:count Jahre"
+        },
+        {
+            "id": "locale-members-0047",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "de"
+                    }
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "de"
+        },
+        {
+            "id": "locale-members-0048",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "hasLocalTranslator"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0049",
+            "class": "CarbonPeriodImmutable",
+            "locale": "de",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "de"
+        },
+        {
+            "id": "locale-members-0050",
+            "class": "CarbonPeriodImmutable",
+            "locale": "de",
+            "static": [
+                "localeHasPeriodSyntax",
+                "de"
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0051",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "de"
+                    }
+                ],
+                [
+                    "forHumans"
+                ]
+            ],
+            "expected": "1 Tag 2 Stunden"
+        },
+        {
+            "id": "locale-members-0052",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "de"
+        },
+        {
+            "id": "locale-members-0053",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "translateTimeStringTo",
+                    "Wednesday 3 June"
+                ]
+            ],
+            "expected": "Wednesday 3 June"
+        },
+        {
+            "id": "locale-members-0054",
+            "class": "CarbonInterval",
+            "locale": "de",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "de"
+        },
+        {
+            "id": "locale-members-0055",
+            "class": "CarbonInterval",
+            "locale": "de",
+            "static": [
+                "localeHasShortUnits",
+                "de"
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0056",
+            "class": "CarbonInterval",
+            "locale": "en",
+            "static": [
+                "getAvailableLocales"
+            ],
+            "expected": [
+                "aa",
+                "aa_DJ",
+                "aa_ER",
+                "aa_ER@saaho",
+                "aa_ET",
+                "af",
+                "af_NA",
+                "af_ZA",
+                "agq",
+                "agr",
+                "agr_PE",
+                "ak",
+                "ak_GH",
+                "am",
+                "am_ET",
+                "an",
+                "an_ES",
+                "anp",
+                "anp_IN",
+                "ar",
+                "ar_AE",
+                "ar_BH",
+                "ar_DJ",
+                "ar_DZ",
+                "ar_EG",
+                "ar_EH",
+                "ar_ER",
+                "ar_IL",
+                "ar_IN",
+                "ar_IQ",
+                "ar_JO",
+                "ar_KM",
+                "ar_KW",
+                "ar_LB",
+                "ar_LY",
+                "ar_MA",
+                "ar_MR",
+                "ar_OM",
+                "ar_PS",
+                "ar_QA",
+                "ar_SA",
+                "ar_SD",
+                "ar_SO",
+                "ar_SS",
+                "ar_SY",
+                "ar_Shakl",
+                "ar_TD",
+                "ar_TN",
+                "ar_YE",
+                "as",
+                "as_IN",
+                "asa",
+                "ast",
+                "ast_ES",
+                "ayc",
+                "ayc_PE",
+                "az",
+                "az_AZ",
+                "az_Arab",
+                "az_Cyrl",
+                "az_IR",
+                "az_Latn",
+                "bas",
+                "be",
+                "be_BY",
+                "be_BY@latin",
+                "bem",
+                "bem_ZM",
+                "ber",
+                "ber_DZ",
+                "ber_MA",
+                "bez",
+                "bg",
+                "bg_BG",
+                "bhb",
+                "bhb_IN",
+                "bho",
+                "bho_IN",
+                "bi",
+                "bi_VU",
+                "bm",
+                "bn",
+                "bn_BD",
+                "bn_IN",
+                "bo",
+                "bo_CN",
+                "bo_IN",
+                "br",
+                "br_FR",
+                "brx",
+                "brx_IN",
+                "bs",
+                "bs_BA",
+                "bs_Cyrl",
+                "bs_Latn",
+                "byn",
+                "byn_ER",
+                "ca",
+                "ca_AD",
+                "ca_ES",
+                "ca_ES_Valencia",
+                "ca_FR",
+                "ca_IT",
+                "ccp",
+                "ccp_IN",
+                "ce",
+                "ce_RU",
+                "cgg",
+                "chr",
+                "chr_US",
+                "ckb",
+                "cmn",
+                "cmn_TW",
+                "crh",
+                "crh_UA",
+                "cs",
+                "cs_CZ",
+                "csb",
+                "csb_PL",
+                "cu",
+                "cv",
+                "cv_RU",
+                "cy",
+                "cy_GB",
+                "da",
+                "da_DK",
+                "da_GL",
+                "dav",
+                "de",
+                "de_AT",
+                "de_BE",
+                "de_CH",
+                "de_DE",
+                "de_IT",
+                "de_LI",
+                "de_LU",
+                "dje",
+                "doi",
+                "doi_IN",
+                "dsb",
+                "dsb_DE",
+                "dua",
+                "dv",
+                "dv_MV",
+                "dyo",
+                "dz",
+                "dz_BT",
+                "ebu",
+                "ee",
+                "ee_TG",
+                "el",
+                "el_CY",
+                "el_GR",
+                "en",
+                "en_001",
+                "en_150",
+                "en_AG",
+                "en_AI",
+                "en_AS",
+                "en_AT",
+                "en_AU",
+                "en_BB",
+                "en_BE",
+                "en_BI",
+                "en_BM",
+                "en_BS",
+                "en_BW",
+                "en_BZ",
+                "en_CA",
+                "en_CC",
+                "en_CH",
+                "en_CK",
+                "en_CM",
+                "en_CX",
+                "en_CY",
+                "en_DE",
+                "en_DG",
+                "en_DK",
+                "en_DM",
+                "en_ER",
+                "en_FI",
+                "en_FJ",
+                "en_FK",
+                "en_FM",
+                "en_GB",
+                "en_GD",
+                "en_GG",
+                "en_GH",
+                "en_GI",
+                "en_GM",
+                "en_GU",
+                "en_GY",
+                "en_HK",
+                "en_IE",
+                "en_IL",
+                "en_IM",
+                "en_IN",
+                "en_IO",
+                "en_ISO",
+                "en_JE",
+                "en_JM",
+                "en_KE",
+                "en_KI",
+                "en_KN",
+                "en_KY",
+                "en_LC",
+                "en_LR",
+                "en_LS",
+                "en_MG",
+                "en_MH",
+                "en_MO",
+                "en_MP",
+                "en_MS",
+                "en_MT",
+                "en_MU",
+                "en_MW",
+                "en_MY",
+                "en_NA",
+                "en_NF",
+                "en_NG",
+                "en_NL",
+                "en_NR",
+                "en_NU",
+                "en_NZ",
+                "en_PG",
+                "en_PH",
+                "en_PK",
+                "en_PN",
+                "en_PR",
+                "en_PW",
+                "en_RW",
+                "en_SB",
+                "en_SC",
+                "en_SD",
+                "en_SE",
+                "en_SG",
+                "en_SH",
+                "en_SI",
+                "en_SL",
+                "en_SS",
+                "en_SX",
+                "en_SZ",
+                "en_TC",
+                "en_TK",
+                "en_TO",
+                "en_TT",
+                "en_TV",
+                "en_TZ",
+                "en_UG",
+                "en_UM",
+                "en_US",
+                "en_US_Posix",
+                "en_VC",
+                "en_VG",
+                "en_VI",
+                "en_VU",
+                "en_WS",
+                "en_ZA",
+                "en_ZM",
+                "en_ZW",
+                "eo",
+                "es",
+                "es_419",
+                "es_AR",
+                "es_BO",
+                "es_BR",
+                "es_BZ",
+                "es_CL",
+                "es_CO",
+                "es_CR",
+                "es_CU",
+                "es_DO",
+                "es_EA",
+                "es_EC",
+                "es_ES",
+                "es_GQ",
+                "es_GT",
+                "es_HN",
+                "es_IC",
+                "es_MX",
+                "es_NI",
+                "es_PA",
+                "es_PE",
+                "es_PH",
+                "es_PR",
+                "es_PY",
+                "es_SV",
+                "es_US",
+                "es_UY",
+                "es_VE",
+                "et",
+                "et_EE",
+                "eu",
+                "eu_ES",
+                "ewo",
+                "fa",
+                "fa_AF",
+                "fa_IR",
+                "ff",
+                "ff_CM",
+                "ff_GN",
+                "ff_MR",
+                "ff_SN",
+                "fi",
+                "fi_FI",
+                "fil",
+                "fil_PH",
+                "fo",
+                "fo_DK",
+                "fo_FO",
+                "fr",
+                "fr_BE",
+                "fr_BF",
+                "fr_BI",
+                "fr_BJ",
+                "fr_BL",
+                "fr_CA",
+                "fr_CD",
+                "fr_CF",
+                "fr_CG",
+                "fr_CH",
+                "fr_CI",
+                "fr_CM",
+                "fr_DJ",
+                "fr_DZ",
+                "fr_FR",
+                "fr_GA",
+                "fr_GF",
+                "fr_GN",
+                "fr_GP",
+                "fr_GQ",
+                "fr_HT",
+                "fr_KM",
+                "fr_LU",
+                "fr_MA",
+                "fr_MC",
+                "fr_MF",
+                "fr_MG",
+                "fr_ML",
+                "fr_MQ",
+                "fr_MR",
+                "fr_MU",
+                "fr_NC",
+                "fr_NE",
+                "fr_PF",
+                "fr_PM",
+                "fr_RE",
+                "fr_RW",
+                "fr_SC",
+                "fr_SN",
+                "fr_SY",
+                "fr_TD",
+                "fr_TG",
+                "fr_TN",
+                "fr_VU",
+                "fr_WF",
+                "fr_YT",
+                "fur",
+                "fur_IT",
+                "fy",
+                "fy_DE",
+                "fy_NL",
+                "ga",
+                "ga_IE",
+                "gd",
+                "gd_GB",
+                "gez",
+                "gez_ER",
+                "gez_ET",
+                "gl",
+                "gl_ES",
+                "gom",
+                "gom_Latn",
+                "gsw",
+                "gsw_CH",
+                "gsw_FR",
+                "gsw_LI",
+                "gu",
+                "gu_IN",
+                "guz",
+                "gv",
+                "gv_GB",
+                "ha",
+                "ha_GH",
+                "ha_NE",
+                "ha_NG",
+                "hak",
+                "hak_TW",
+                "haw",
+                "he",
+                "he_IL",
+                "hi",
+                "hi_IN",
+                "hif",
+                "hif_FJ",
+                "hne",
+                "hne_IN",
+                "hr",
+                "hr_BA",
+                "hr_HR",
+                "hsb",
+                "hsb_DE",
+                "ht",
+                "ht_HT",
+                "hu",
+                "hu_HU",
+                "hy",
+                "hy_AM",
+                "i18n",
+                "ia",
+                "ia_FR",
+                "id",
+                "id_ID",
+                "ig",
+                "ig_NG",
+                "ii",
+                "ik",
+                "ik_CA",
+                "in",
+                "is",
+                "is_IS",
+                "it",
+                "it_CH",
+                "it_IT",
+                "it_SM",
+                "it_VA",
+                "iu",
+                "iu_CA",
+                "iw",
+                "ja",
+                "ja_JP",
+                "jgo",
+                "jmc",
+                "jv",
+                "ka",
+                "ka_GE",
+                "kab",
+                "kab_DZ",
+                "kam",
+                "kde",
+                "kea",
+                "khq",
+                "ki",
+                "kk",
+                "kk_KZ",
+                "kkj",
+                "kl",
+                "kl_GL",
+                "kln",
+                "km",
+                "km_KH",
+                "kn",
+                "kn_IN",
+                "ko",
+                "ko_KP",
+                "ko_KR",
+                "kok",
+                "kok_IN",
+                "ks",
+                "ks_IN",
+                "ks_IN@devanagari",
+                "ksb",
+                "ksf",
+                "ksh",
+                "ku",
+                "ku_TR",
+                "kw",
+                "kw_GB",
+                "ky",
+                "ky_KG",
+                "lag",
+                "lb",
+                "lb_LU",
+                "lg",
+                "lg_UG",
+                "li",
+                "li_NL",
+                "lij",
+                "lij_IT",
+                "lkt",
+                "ln",
+                "ln_AO",
+                "ln_CD",
+                "ln_CF",
+                "ln_CG",
+                "lo",
+                "lo_LA",
+                "lrc",
+                "lrc_IQ",
+                "lt",
+                "lt_LT",
+                "lu",
+                "luo",
+                "luy",
+                "lv",
+                "lv_LV",
+                "lzh",
+                "lzh_TW",
+                "mag",
+                "mag_IN",
+                "mai",
+                "mai_IN",
+                "mas",
+                "mas_TZ",
+                "mer",
+                "mfe",
+                "mfe_MU",
+                "mg",
+                "mg_MG",
+                "mgh",
+                "mgo",
+                "mhr",
+                "mhr_RU",
+                "mi",
+                "mi_NZ",
+                "miq",
+                "miq_NI",
+                "mjw",
+                "mjw_IN",
+                "mk",
+                "mk_MK",
+                "ml",
+                "ml_IN",
+                "mn",
+                "mn_MN",
+                "mni",
+                "mni_IN",
+                "mo",
+                "mr",
+                "mr_IN",
+                "ms",
+                "ms_BN",
+                "ms_MY",
+                "ms_SG",
+                "mt",
+                "mt_MT",
+                "mua",
+                "my",
+                "my_MM",
+                "mzn",
+                "nan",
+                "nan_TW",
+                "nan_TW@latin",
+                "naq",
+                "nb",
+                "nb_NO",
+                "nb_SJ",
+                "nd",
+                "nds",
+                "nds_DE",
+                "nds_NL",
+                "ne",
+                "ne_IN",
+                "ne_NP",
+                "nhn",
+                "nhn_MX",
+                "niu",
+                "niu_NU",
+                "nl",
+                "nl_AW",
+                "nl_BE",
+                "nl_BQ",
+                "nl_CW",
+                "nl_NL",
+                "nl_SR",
+                "nl_SX",
+                "nmg",
+                "nn",
+                "nn_NO",
+                "nnh",
+                "no",
+                "nr",
+                "nr_ZA",
+                "nso",
+                "nso_ZA",
+                "nus",
+                "nyn",
+                "oc",
+                "oc_FR",
+                "om",
+                "om_ET",
+                "om_KE",
+                "or",
+                "or_IN",
+                "os",
+                "os_RU",
+                "pa",
+                "pa_Arab",
+                "pa_Guru",
+                "pa_IN",
+                "pa_PK",
+                "pap",
+                "pap_AW",
+                "pap_CW",
+                "pl",
+                "pl_PL",
+                "prg",
+                "ps",
+                "ps_AF",
+                "pt",
+                "pt_AO",
+                "pt_BR",
+                "pt_CH",
+                "pt_CV",
+                "pt_GQ",
+                "pt_GW",
+                "pt_LU",
+                "pt_MO",
+                "pt_MZ",
+                "pt_PT",
+                "pt_ST",
+                "pt_TL",
+                "qu",
+                "qu_BO",
+                "qu_EC",
+                "quz",
+                "quz_PE",
+                "raj",
+                "raj_IN",
+                "rm",
+                "rn",
+                "ro",
+                "ro_MD",
+                "ro_RO",
+                "rof",
+                "ru",
+                "ru_BY",
+                "ru_KG",
+                "ru_KZ",
+                "ru_MD",
+                "ru_RU",
+                "ru_UA",
+                "rw",
+                "rw_RW",
+                "rwk",
+                "sa",
+                "sa_IN",
+                "sah",
+                "sah_RU",
+                "saq",
+                "sat",
+                "sat_IN",
+                "sbp",
+                "sc",
+                "sc_IT",
+                "sd",
+                "sd_IN",
+                "sd_IN@devanagari",
+                "se",
+                "se_FI",
+                "se_NO",
+                "se_SE",
+                "seh",
+                "ses",
+                "sg",
+                "sgs",
+                "sgs_LT",
+                "sh",
+                "shi",
+                "shi_Latn",
+                "shi_Tfng",
+                "shn",
+                "shn_MM",
+                "shs",
+                "shs_CA",
+                "si",
+                "si_LK",
+                "sid",
+                "sid_ET",
+                "sk",
+                "sk_SK",
+                "sl",
+                "sl_SI",
+                "sm",
+                "sm_WS",
+                "smn",
+                "sn",
+                "so",
+                "so_DJ",
+                "so_ET",
+                "so_KE",
+                "so_SO",
+                "sq",
+                "sq_AL",
+                "sq_MK",
+                "sq_XK",
+                "sr",
+                "sr_Cyrl",
+                "sr_Cyrl_BA",
+                "sr_Cyrl_ME",
+                "sr_Cyrl_XK",
+                "sr_Latn",
+                "sr_Latn_BA",
+                "sr_Latn_ME",
+                "sr_Latn_XK",
+                "sr_ME",
+                "sr_RS",
+                "sr_RS@latin",
+                "ss",
+                "ss_ZA",
+                "st",
+                "st_ZA",
+                "sv",
+                "sv_AX",
+                "sv_FI",
+                "sv_SE",
+                "sw",
+                "sw_CD",
+                "sw_KE",
+                "sw_TZ",
+                "sw_UG",
+                "szl",
+                "szl_PL",
+                "ta",
+                "ta_IN",
+                "ta_LK",
+                "ta_MY",
+                "ta_SG",
+                "tcy",
+                "tcy_IN",
+                "te",
+                "te_IN",
+                "teo",
+                "teo_KE",
+                "tet",
+                "tg",
+                "tg_TJ",
+                "th",
+                "th_TH",
+                "the",
+                "the_NP",
+                "ti",
+                "ti_ER",
+                "ti_ET",
+                "tig",
+                "tig_ER",
+                "tk",
+                "tk_TM",
+                "tl",
+                "tl_PH",
+                "tlh",
+                "tn",
+                "tn_ZA",
+                "to",
+                "to_TO",
+                "tpi",
+                "tpi_PG",
+                "tr",
+                "tr_CY",
+                "tr_TR",
+                "ts",
+                "ts_ZA",
+                "tt",
+                "tt_RU",
+                "tt_RU@iqtelif",
+                "twq",
+                "tzl",
+                "tzm",
+                "tzm_Latn",
+                "ug",
+                "ug_CN",
+                "uk",
+                "uk_UA",
+                "unm",
+                "unm_US",
+                "ur",
+                "ur_IN",
+                "ur_PK",
+                "uz",
+                "uz_Arab",
+                "uz_Cyrl",
+                "uz_Latn",
+                "uz_UZ",
+                "uz_UZ@cyrillic",
+                "vai",
+                "vai_Latn",
+                "vai_Vaii",
+                "ve",
+                "ve_ZA",
+                "vi",
+                "vi_VN",
+                "vo",
+                "vun",
+                "wa",
+                "wa_BE",
+                "wae",
+                "wae_CH",
+                "wal",
+                "wal_ET",
+                "wo",
+                "wo_SN",
+                "xh",
+                "xh_ZA",
+                "xog",
+                "yav",
+                "yi",
+                "yi_US",
+                "yo",
+                "yo_BJ",
+                "yo_NG",
+                "yue",
+                "yue_HK",
+                "yue_Hans",
+                "yue_Hant",
+                "yuw",
+                "yuw_PG",
+                "zgh",
+                "zh",
+                "zh_CN",
+                "zh_HK",
+                "zh_Hans",
+                "zh_Hans_HK",
+                "zh_Hans_MO",
+                "zh_Hans_SG",
+                "zh_Hant",
+                "zh_Hant_HK",
+                "zh_Hant_MO",
+                "zh_Hant_TW",
+                "zh_MO",
+                "zh_SG",
+                "zh_TW",
+                "zh_YUE",
+                "zu",
+                "zu_ZA"
+            ]
+        },
+        {
+            "id": "locale-members-0057",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "settings": {
+                "locale": "ar"
+            },
+            "call": [
+                "isoFormat",
+                "dddd LLLL"
+            ],
+            "expected": "الاثنين الاثنين 15 يونيو 2026 14:05"
+        },
+        {
+            "id": "locale-members-0058",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "settings": {
+                "locale": [
+                    "xx",
+                    "ar"
+                ]
+            },
+            "call": [
+                "isoFormat",
+                "dddd LLLL"
+            ],
+            "expected": "الاثنين الاثنين 15 يونيو 2026 14:05"
+        },
+        {
+            "id": "locale-members-0059",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "ar"
+                    }
+                ],
+                [
+                    "getSettings"
+                ]
+            ],
+            "expected": {
+                "locale": "ar",
+                "timezone": "UTC"
+            }
+        },
+        {
+            "id": "locale-members-0060",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "ar"
+        },
+        {
+            "id": "locale-members-0061",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "locale"
+                ]
+            ],
+            "expected": "ar"
+        },
+        {
+            "id": "locale-members-0062",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "first"
+                ],
+                [
+                    "isoFormat",
+                    "dddd LL"
+                ]
+            ],
+            "expected": "الخميس 1 يناير 2026"
+        },
+        {
+            "id": "locale-members-0063",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "toString"
+                ]
+            ],
+            "expected": "Every 1 day from 2026-01-01 to 2026-01-03"
+        },
+        {
+            "id": "locale-members-0064",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "translate",
+                    "period_interval",
+                    {
+                        ":interval": "2 X"
+                    }
+                ]
+            ],
+            "expected": "كل 2 X"
+        },
+        {
+            "id": "locale-members-0065",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "getTranslationMessage",
+                    "year"
+                ]
+            ],
+            "expected": ":count سنة|سنة|سنتين|:count سنوات|:count سنة|:count سنة"
+        },
+        {
+            "id": "locale-members-0066",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "ar"
+                    }
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "ar"
+        },
+        {
+            "id": "locale-members-0067",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "hasLocalTranslator"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0068",
+            "class": "CarbonPeriod",
+            "locale": "ar",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "ar"
+        },
+        {
+            "id": "locale-members-0069",
+            "class": "CarbonPeriod",
+            "locale": "ar",
+            "static": [
+                "localeHasPeriodSyntax",
+                "ar"
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0070",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "locale"
+                ]
+            ],
+            "expected": "ar"
+        },
+        {
+            "id": "locale-members-0071",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "first"
+                ],
+                [
+                    "isoFormat",
+                    "dddd LL"
+                ]
+            ],
+            "expected": "الخميس 1 يناير 2026"
+        },
+        {
+            "id": "locale-members-0072",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "toString"
+                ]
+            ],
+            "expected": "Every 1 day from 2026-01-01 to 2026-01-03"
+        },
+        {
+            "id": "locale-members-0073",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "translate",
+                    "period_interval",
+                    {
+                        ":interval": "2 X"
+                    }
+                ]
+            ],
+            "expected": "كل 2 X"
+        },
+        {
+            "id": "locale-members-0074",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "getTranslationMessage",
+                    "year"
+                ]
+            ],
+            "expected": ":count سنة|سنة|سنتين|:count سنوات|:count سنة|:count سنة"
+        },
+        {
+            "id": "locale-members-0075",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "ar"
+                    }
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "ar"
+        },
+        {
+            "id": "locale-members-0076",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "hasLocalTranslator"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0077",
+            "class": "CarbonPeriodImmutable",
+            "locale": "ar",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "ar"
+        },
+        {
+            "id": "locale-members-0078",
+            "class": "CarbonPeriodImmutable",
+            "locale": "ar",
+            "static": [
+                "localeHasPeriodSyntax",
+                "ar"
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0079",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "ar"
+                    }
+                ],
+                [
+                    "forHumans"
+                ]
+            ],
+            "expected": "يوم ساعتين"
+        },
+        {
+            "id": "locale-members-0080",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "ar"
+        },
+        {
+            "id": "locale-members-0081",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "translateTimeStringTo",
+                    "Wednesday 3 June"
+                ]
+            ],
+            "expected": "Wednesday 3 June"
+        },
+        {
+            "id": "locale-members-0082",
+            "class": "CarbonInterval",
+            "locale": "ar",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "ar"
+        },
+        {
+            "id": "locale-members-0083",
+            "class": "CarbonInterval",
+            "locale": "ar",
+            "static": [
+                "localeHasShortUnits",
+                "ar"
+            ],
+            "expected": false
+        },
+        {
+            "id": "locale-members-0084",
+            "class": "CarbonInterval",
+            "locale": "en",
+            "static": [
+                "getAvailableLocales"
+            ],
+            "expected": [
+                "aa",
+                "aa_DJ",
+                "aa_ER",
+                "aa_ER@saaho",
+                "aa_ET",
+                "af",
+                "af_NA",
+                "af_ZA",
+                "agq",
+                "agr",
+                "agr_PE",
+                "ak",
+                "ak_GH",
+                "am",
+                "am_ET",
+                "an",
+                "an_ES",
+                "anp",
+                "anp_IN",
+                "ar",
+                "ar_AE",
+                "ar_BH",
+                "ar_DJ",
+                "ar_DZ",
+                "ar_EG",
+                "ar_EH",
+                "ar_ER",
+                "ar_IL",
+                "ar_IN",
+                "ar_IQ",
+                "ar_JO",
+                "ar_KM",
+                "ar_KW",
+                "ar_LB",
+                "ar_LY",
+                "ar_MA",
+                "ar_MR",
+                "ar_OM",
+                "ar_PS",
+                "ar_QA",
+                "ar_SA",
+                "ar_SD",
+                "ar_SO",
+                "ar_SS",
+                "ar_SY",
+                "ar_Shakl",
+                "ar_TD",
+                "ar_TN",
+                "ar_YE",
+                "as",
+                "as_IN",
+                "asa",
+                "ast",
+                "ast_ES",
+                "ayc",
+                "ayc_PE",
+                "az",
+                "az_AZ",
+                "az_Arab",
+                "az_Cyrl",
+                "az_IR",
+                "az_Latn",
+                "bas",
+                "be",
+                "be_BY",
+                "be_BY@latin",
+                "bem",
+                "bem_ZM",
+                "ber",
+                "ber_DZ",
+                "ber_MA",
+                "bez",
+                "bg",
+                "bg_BG",
+                "bhb",
+                "bhb_IN",
+                "bho",
+                "bho_IN",
+                "bi",
+                "bi_VU",
+                "bm",
+                "bn",
+                "bn_BD",
+                "bn_IN",
+                "bo",
+                "bo_CN",
+                "bo_IN",
+                "br",
+                "br_FR",
+                "brx",
+                "brx_IN",
+                "bs",
+                "bs_BA",
+                "bs_Cyrl",
+                "bs_Latn",
+                "byn",
+                "byn_ER",
+                "ca",
+                "ca_AD",
+                "ca_ES",
+                "ca_ES_Valencia",
+                "ca_FR",
+                "ca_IT",
+                "ccp",
+                "ccp_IN",
+                "ce",
+                "ce_RU",
+                "cgg",
+                "chr",
+                "chr_US",
+                "ckb",
+                "cmn",
+                "cmn_TW",
+                "crh",
+                "crh_UA",
+                "cs",
+                "cs_CZ",
+                "csb",
+                "csb_PL",
+                "cu",
+                "cv",
+                "cv_RU",
+                "cy",
+                "cy_GB",
+                "da",
+                "da_DK",
+                "da_GL",
+                "dav",
+                "de",
+                "de_AT",
+                "de_BE",
+                "de_CH",
+                "de_DE",
+                "de_IT",
+                "de_LI",
+                "de_LU",
+                "dje",
+                "doi",
+                "doi_IN",
+                "dsb",
+                "dsb_DE",
+                "dua",
+                "dv",
+                "dv_MV",
+                "dyo",
+                "dz",
+                "dz_BT",
+                "ebu",
+                "ee",
+                "ee_TG",
+                "el",
+                "el_CY",
+                "el_GR",
+                "en",
+                "en_001",
+                "en_150",
+                "en_AG",
+                "en_AI",
+                "en_AS",
+                "en_AT",
+                "en_AU",
+                "en_BB",
+                "en_BE",
+                "en_BI",
+                "en_BM",
+                "en_BS",
+                "en_BW",
+                "en_BZ",
+                "en_CA",
+                "en_CC",
+                "en_CH",
+                "en_CK",
+                "en_CM",
+                "en_CX",
+                "en_CY",
+                "en_DE",
+                "en_DG",
+                "en_DK",
+                "en_DM",
+                "en_ER",
+                "en_FI",
+                "en_FJ",
+                "en_FK",
+                "en_FM",
+                "en_GB",
+                "en_GD",
+                "en_GG",
+                "en_GH",
+                "en_GI",
+                "en_GM",
+                "en_GU",
+                "en_GY",
+                "en_HK",
+                "en_IE",
+                "en_IL",
+                "en_IM",
+                "en_IN",
+                "en_IO",
+                "en_ISO",
+                "en_JE",
+                "en_JM",
+                "en_KE",
+                "en_KI",
+                "en_KN",
+                "en_KY",
+                "en_LC",
+                "en_LR",
+                "en_LS",
+                "en_MG",
+                "en_MH",
+                "en_MO",
+                "en_MP",
+                "en_MS",
+                "en_MT",
+                "en_MU",
+                "en_MW",
+                "en_MY",
+                "en_NA",
+                "en_NF",
+                "en_NG",
+                "en_NL",
+                "en_NR",
+                "en_NU",
+                "en_NZ",
+                "en_PG",
+                "en_PH",
+                "en_PK",
+                "en_PN",
+                "en_PR",
+                "en_PW",
+                "en_RW",
+                "en_SB",
+                "en_SC",
+                "en_SD",
+                "en_SE",
+                "en_SG",
+                "en_SH",
+                "en_SI",
+                "en_SL",
+                "en_SS",
+                "en_SX",
+                "en_SZ",
+                "en_TC",
+                "en_TK",
+                "en_TO",
+                "en_TT",
+                "en_TV",
+                "en_TZ",
+                "en_UG",
+                "en_UM",
+                "en_US",
+                "en_US_Posix",
+                "en_VC",
+                "en_VG",
+                "en_VI",
+                "en_VU",
+                "en_WS",
+                "en_ZA",
+                "en_ZM",
+                "en_ZW",
+                "eo",
+                "es",
+                "es_419",
+                "es_AR",
+                "es_BO",
+                "es_BR",
+                "es_BZ",
+                "es_CL",
+                "es_CO",
+                "es_CR",
+                "es_CU",
+                "es_DO",
+                "es_EA",
+                "es_EC",
+                "es_ES",
+                "es_GQ",
+                "es_GT",
+                "es_HN",
+                "es_IC",
+                "es_MX",
+                "es_NI",
+                "es_PA",
+                "es_PE",
+                "es_PH",
+                "es_PR",
+                "es_PY",
+                "es_SV",
+                "es_US",
+                "es_UY",
+                "es_VE",
+                "et",
+                "et_EE",
+                "eu",
+                "eu_ES",
+                "ewo",
+                "fa",
+                "fa_AF",
+                "fa_IR",
+                "ff",
+                "ff_CM",
+                "ff_GN",
+                "ff_MR",
+                "ff_SN",
+                "fi",
+                "fi_FI",
+                "fil",
+                "fil_PH",
+                "fo",
+                "fo_DK",
+                "fo_FO",
+                "fr",
+                "fr_BE",
+                "fr_BF",
+                "fr_BI",
+                "fr_BJ",
+                "fr_BL",
+                "fr_CA",
+                "fr_CD",
+                "fr_CF",
+                "fr_CG",
+                "fr_CH",
+                "fr_CI",
+                "fr_CM",
+                "fr_DJ",
+                "fr_DZ",
+                "fr_FR",
+                "fr_GA",
+                "fr_GF",
+                "fr_GN",
+                "fr_GP",
+                "fr_GQ",
+                "fr_HT",
+                "fr_KM",
+                "fr_LU",
+                "fr_MA",
+                "fr_MC",
+                "fr_MF",
+                "fr_MG",
+                "fr_ML",
+                "fr_MQ",
+                "fr_MR",
+                "fr_MU",
+                "fr_NC",
+                "fr_NE",
+                "fr_PF",
+                "fr_PM",
+                "fr_RE",
+                "fr_RW",
+                "fr_SC",
+                "fr_SN",
+                "fr_SY",
+                "fr_TD",
+                "fr_TG",
+                "fr_TN",
+                "fr_VU",
+                "fr_WF",
+                "fr_YT",
+                "fur",
+                "fur_IT",
+                "fy",
+                "fy_DE",
+                "fy_NL",
+                "ga",
+                "ga_IE",
+                "gd",
+                "gd_GB",
+                "gez",
+                "gez_ER",
+                "gez_ET",
+                "gl",
+                "gl_ES",
+                "gom",
+                "gom_Latn",
+                "gsw",
+                "gsw_CH",
+                "gsw_FR",
+                "gsw_LI",
+                "gu",
+                "gu_IN",
+                "guz",
+                "gv",
+                "gv_GB",
+                "ha",
+                "ha_GH",
+                "ha_NE",
+                "ha_NG",
+                "hak",
+                "hak_TW",
+                "haw",
+                "he",
+                "he_IL",
+                "hi",
+                "hi_IN",
+                "hif",
+                "hif_FJ",
+                "hne",
+                "hne_IN",
+                "hr",
+                "hr_BA",
+                "hr_HR",
+                "hsb",
+                "hsb_DE",
+                "ht",
+                "ht_HT",
+                "hu",
+                "hu_HU",
+                "hy",
+                "hy_AM",
+                "i18n",
+                "ia",
+                "ia_FR",
+                "id",
+                "id_ID",
+                "ig",
+                "ig_NG",
+                "ii",
+                "ik",
+                "ik_CA",
+                "in",
+                "is",
+                "is_IS",
+                "it",
+                "it_CH",
+                "it_IT",
+                "it_SM",
+                "it_VA",
+                "iu",
+                "iu_CA",
+                "iw",
+                "ja",
+                "ja_JP",
+                "jgo",
+                "jmc",
+                "jv",
+                "ka",
+                "ka_GE",
+                "kab",
+                "kab_DZ",
+                "kam",
+                "kde",
+                "kea",
+                "khq",
+                "ki",
+                "kk",
+                "kk_KZ",
+                "kkj",
+                "kl",
+                "kl_GL",
+                "kln",
+                "km",
+                "km_KH",
+                "kn",
+                "kn_IN",
+                "ko",
+                "ko_KP",
+                "ko_KR",
+                "kok",
+                "kok_IN",
+                "ks",
+                "ks_IN",
+                "ks_IN@devanagari",
+                "ksb",
+                "ksf",
+                "ksh",
+                "ku",
+                "ku_TR",
+                "kw",
+                "kw_GB",
+                "ky",
+                "ky_KG",
+                "lag",
+                "lb",
+                "lb_LU",
+                "lg",
+                "lg_UG",
+                "li",
+                "li_NL",
+                "lij",
+                "lij_IT",
+                "lkt",
+                "ln",
+                "ln_AO",
+                "ln_CD",
+                "ln_CF",
+                "ln_CG",
+                "lo",
+                "lo_LA",
+                "lrc",
+                "lrc_IQ",
+                "lt",
+                "lt_LT",
+                "lu",
+                "luo",
+                "luy",
+                "lv",
+                "lv_LV",
+                "lzh",
+                "lzh_TW",
+                "mag",
+                "mag_IN",
+                "mai",
+                "mai_IN",
+                "mas",
+                "mas_TZ",
+                "mer",
+                "mfe",
+                "mfe_MU",
+                "mg",
+                "mg_MG",
+                "mgh",
+                "mgo",
+                "mhr",
+                "mhr_RU",
+                "mi",
+                "mi_NZ",
+                "miq",
+                "miq_NI",
+                "mjw",
+                "mjw_IN",
+                "mk",
+                "mk_MK",
+                "ml",
+                "ml_IN",
+                "mn",
+                "mn_MN",
+                "mni",
+                "mni_IN",
+                "mo",
+                "mr",
+                "mr_IN",
+                "ms",
+                "ms_BN",
+                "ms_MY",
+                "ms_SG",
+                "mt",
+                "mt_MT",
+                "mua",
+                "my",
+                "my_MM",
+                "mzn",
+                "nan",
+                "nan_TW",
+                "nan_TW@latin",
+                "naq",
+                "nb",
+                "nb_NO",
+                "nb_SJ",
+                "nd",
+                "nds",
+                "nds_DE",
+                "nds_NL",
+                "ne",
+                "ne_IN",
+                "ne_NP",
+                "nhn",
+                "nhn_MX",
+                "niu",
+                "niu_NU",
+                "nl",
+                "nl_AW",
+                "nl_BE",
+                "nl_BQ",
+                "nl_CW",
+                "nl_NL",
+                "nl_SR",
+                "nl_SX",
+                "nmg",
+                "nn",
+                "nn_NO",
+                "nnh",
+                "no",
+                "nr",
+                "nr_ZA",
+                "nso",
+                "nso_ZA",
+                "nus",
+                "nyn",
+                "oc",
+                "oc_FR",
+                "om",
+                "om_ET",
+                "om_KE",
+                "or",
+                "or_IN",
+                "os",
+                "os_RU",
+                "pa",
+                "pa_Arab",
+                "pa_Guru",
+                "pa_IN",
+                "pa_PK",
+                "pap",
+                "pap_AW",
+                "pap_CW",
+                "pl",
+                "pl_PL",
+                "prg",
+                "ps",
+                "ps_AF",
+                "pt",
+                "pt_AO",
+                "pt_BR",
+                "pt_CH",
+                "pt_CV",
+                "pt_GQ",
+                "pt_GW",
+                "pt_LU",
+                "pt_MO",
+                "pt_MZ",
+                "pt_PT",
+                "pt_ST",
+                "pt_TL",
+                "qu",
+                "qu_BO",
+                "qu_EC",
+                "quz",
+                "quz_PE",
+                "raj",
+                "raj_IN",
+                "rm",
+                "rn",
+                "ro",
+                "ro_MD",
+                "ro_RO",
+                "rof",
+                "ru",
+                "ru_BY",
+                "ru_KG",
+                "ru_KZ",
+                "ru_MD",
+                "ru_RU",
+                "ru_UA",
+                "rw",
+                "rw_RW",
+                "rwk",
+                "sa",
+                "sa_IN",
+                "sah",
+                "sah_RU",
+                "saq",
+                "sat",
+                "sat_IN",
+                "sbp",
+                "sc",
+                "sc_IT",
+                "sd",
+                "sd_IN",
+                "sd_IN@devanagari",
+                "se",
+                "se_FI",
+                "se_NO",
+                "se_SE",
+                "seh",
+                "ses",
+                "sg",
+                "sgs",
+                "sgs_LT",
+                "sh",
+                "shi",
+                "shi_Latn",
+                "shi_Tfng",
+                "shn",
+                "shn_MM",
+                "shs",
+                "shs_CA",
+                "si",
+                "si_LK",
+                "sid",
+                "sid_ET",
+                "sk",
+                "sk_SK",
+                "sl",
+                "sl_SI",
+                "sm",
+                "sm_WS",
+                "smn",
+                "sn",
+                "so",
+                "so_DJ",
+                "so_ET",
+                "so_KE",
+                "so_SO",
+                "sq",
+                "sq_AL",
+                "sq_MK",
+                "sq_XK",
+                "sr",
+                "sr_Cyrl",
+                "sr_Cyrl_BA",
+                "sr_Cyrl_ME",
+                "sr_Cyrl_XK",
+                "sr_Latn",
+                "sr_Latn_BA",
+                "sr_Latn_ME",
+                "sr_Latn_XK",
+                "sr_ME",
+                "sr_RS",
+                "sr_RS@latin",
+                "ss",
+                "ss_ZA",
+                "st",
+                "st_ZA",
+                "sv",
+                "sv_AX",
+                "sv_FI",
+                "sv_SE",
+                "sw",
+                "sw_CD",
+                "sw_KE",
+                "sw_TZ",
+                "sw_UG",
+                "szl",
+                "szl_PL",
+                "ta",
+                "ta_IN",
+                "ta_LK",
+                "ta_MY",
+                "ta_SG",
+                "tcy",
+                "tcy_IN",
+                "te",
+                "te_IN",
+                "teo",
+                "teo_KE",
+                "tet",
+                "tg",
+                "tg_TJ",
+                "th",
+                "th_TH",
+                "the",
+                "the_NP",
+                "ti",
+                "ti_ER",
+                "ti_ET",
+                "tig",
+                "tig_ER",
+                "tk",
+                "tk_TM",
+                "tl",
+                "tl_PH",
+                "tlh",
+                "tn",
+                "tn_ZA",
+                "to",
+                "to_TO",
+                "tpi",
+                "tpi_PG",
+                "tr",
+                "tr_CY",
+                "tr_TR",
+                "ts",
+                "ts_ZA",
+                "tt",
+                "tt_RU",
+                "tt_RU@iqtelif",
+                "twq",
+                "tzl",
+                "tzm",
+                "tzm_Latn",
+                "ug",
+                "ug_CN",
+                "uk",
+                "uk_UA",
+                "unm",
+                "unm_US",
+                "ur",
+                "ur_IN",
+                "ur_PK",
+                "uz",
+                "uz_Arab",
+                "uz_Cyrl",
+                "uz_Latn",
+                "uz_UZ",
+                "uz_UZ@cyrillic",
+                "vai",
+                "vai_Latn",
+                "vai_Vaii",
+                "ve",
+                "ve_ZA",
+                "vi",
+                "vi_VN",
+                "vo",
+                "vun",
+                "wa",
+                "wa_BE",
+                "wae",
+                "wae_CH",
+                "wal",
+                "wal_ET",
+                "wo",
+                "wo_SN",
+                "xh",
+                "xh_ZA",
+                "xog",
+                "yav",
+                "yi",
+                "yi_US",
+                "yo",
+                "yo_BJ",
+                "yo_NG",
+                "yue",
+                "yue_HK",
+                "yue_Hans",
+                "yue_Hant",
+                "yuw",
+                "yuw_PG",
+                "zgh",
+                "zh",
+                "zh_CN",
+                "zh_HK",
+                "zh_Hans",
+                "zh_Hans_HK",
+                "zh_Hans_MO",
+                "zh_Hans_SG",
+                "zh_Hant",
+                "zh_Hant_HK",
+                "zh_Hant_MO",
+                "zh_Hant_TW",
+                "zh_MO",
+                "zh_SG",
+                "zh_TW",
+                "zh_YUE",
+                "zu",
+                "zu_ZA"
+            ]
+        },
+        {
+            "id": "locale-members-0085",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "settings": {
+                "locale": "ur"
+            },
+            "call": [
+                "isoFormat",
+                "dddd LLLL"
+            ],
+            "expected": "پیر پیر، 15 جون 2026 14:05"
+        },
+        {
+            "id": "locale-members-0086",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "settings": {
+                "locale": [
+                    "xx",
+                    "ur"
+                ]
+            },
+            "call": [
+                "isoFormat",
+                "dddd LLLL"
+            ],
+            "expected": "پیر پیر، 15 جون 2026 14:05"
+        },
+        {
+            "id": "locale-members-0087",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "ur"
+                    }
+                ],
+                [
+                    "getSettings"
+                ]
+            ],
+            "expected": {
+                "locale": "ur",
+                "timezone": "UTC"
+            }
+        },
+        {
+            "id": "locale-members-0088",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "ur"
+        },
+        {
+            "id": "locale-members-0089",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "locale"
+                ]
+            ],
+            "expected": "ur"
+        },
+        {
+            "id": "locale-members-0090",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "first"
+                ],
+                [
+                    "isoFormat",
+                    "dddd LL"
+                ]
+            ],
+            "expected": "جمعرات 1 جنوری 2026"
+        },
+        {
+            "id": "locale-members-0091",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "toString"
+                ]
+            ],
+            "expected": "Every 1 day from 2026-01-01 to 2026-01-03"
+        },
+        {
+            "id": "locale-members-0092",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "translate",
+                    "period_interval",
+                    {
+                        ":interval": "2 X"
+                    }
+                ]
+            ],
+            "expected": "period_interval"
+        },
+        {
+            "id": "locale-members-0093",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "getTranslationMessage",
+                    "year"
+                ]
+            ],
+            "expected": ":count سال"
+        },
+        {
+            "id": "locale-members-0094",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "ur"
+                    }
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "ur"
+        },
+        {
+            "id": "locale-members-0095",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "hasLocalTranslator"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0096",
+            "class": "CarbonPeriod",
+            "locale": "ur",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "ur"
+        },
+        {
+            "id": "locale-members-0097",
+            "class": "CarbonPeriod",
+            "locale": "ur",
+            "static": [
+                "localeHasPeriodSyntax",
+                "ur"
+            ],
+            "expected": false
+        },
+        {
+            "id": "locale-members-0098",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "locale"
+                ]
+            ],
+            "expected": "ur"
+        },
+        {
+            "id": "locale-members-0099",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "first"
+                ],
+                [
+                    "isoFormat",
+                    "dddd LL"
+                ]
+            ],
+            "expected": "جمعرات 1 جنوری 2026"
+        },
+        {
+            "id": "locale-members-0100",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "toString"
+                ]
+            ],
+            "expected": "Every 1 day from 2026-01-01 to 2026-01-03"
+        },
+        {
+            "id": "locale-members-0101",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "translate",
+                    "period_interval",
+                    {
+                        ":interval": "2 X"
+                    }
+                ]
+            ],
+            "expected": "period_interval"
+        },
+        {
+            "id": "locale-members-0102",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "getTranslationMessage",
+                    "year"
+                ]
+            ],
+            "expected": ":count سال"
+        },
+        {
+            "id": "locale-members-0103",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "ur"
+                    }
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "ur"
+        },
+        {
+            "id": "locale-members-0104",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-03"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "hasLocalTranslator"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "locale-members-0105",
+            "class": "CarbonPeriodImmutable",
+            "locale": "ur",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "ur"
+        },
+        {
+            "id": "locale-members-0106",
+            "class": "CarbonPeriodImmutable",
+            "locale": "ur",
+            "static": [
+                "localeHasPeriodSyntax",
+                "ur"
+            ],
+            "expected": false
+        },
+        {
+            "id": "locale-members-0107",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "settings",
+                    {
+                        "locale": "ur"
+                    }
+                ],
+                [
+                    "forHumans"
+                ]
+            ],
+            "expected": "1 دن 2 گھنٹے"
+        },
+        {
+            "id": "locale-members-0108",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "get",
+                    "locale"
+                ]
+            ],
+            "expected": "ur"
+        },
+        {
+            "id": "locale-members-0109",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ur"
+                ],
+                [
+                    "translateTimeStringTo",
+                    "Wednesday 3 June"
+                ]
+            ],
+            "expected": "Wednesday 3 June"
+        },
+        {
+            "id": "locale-members-0110",
+            "class": "CarbonInterval",
+            "locale": "ur",
+            "static": [
+                "getLocale"
+            ],
+            "expected": "ur"
+        },
+        {
+            "id": "locale-members-0111",
+            "class": "CarbonInterval",
+            "locale": "ur",
+            "static": [
+                "localeHasShortUnits",
+                "ur"
+            ],
+            "expected": false
+        },
+        {
+            "id": "locale-members-0112",
+            "class": "CarbonInterval",
+            "locale": "en",
+            "static": [
+                "getAvailableLocales"
+            ],
+            "expected": [
+                "aa",
+                "aa_DJ",
+                "aa_ER",
+                "aa_ER@saaho",
+                "aa_ET",
+                "af",
+                "af_NA",
+                "af_ZA",
+                "agq",
+                "agr",
+                "agr_PE",
+                "ak",
+                "ak_GH",
+                "am",
+                "am_ET",
+                "an",
+                "an_ES",
+                "anp",
+                "anp_IN",
+                "ar",
+                "ar_AE",
+                "ar_BH",
+                "ar_DJ",
+                "ar_DZ",
+                "ar_EG",
+                "ar_EH",
+                "ar_ER",
+                "ar_IL",
+                "ar_IN",
+                "ar_IQ",
+                "ar_JO",
+                "ar_KM",
+                "ar_KW",
+                "ar_LB",
+                "ar_LY",
+                "ar_MA",
+                "ar_MR",
+                "ar_OM",
+                "ar_PS",
+                "ar_QA",
+                "ar_SA",
+                "ar_SD",
+                "ar_SO",
+                "ar_SS",
+                "ar_SY",
+                "ar_Shakl",
+                "ar_TD",
+                "ar_TN",
+                "ar_YE",
+                "as",
+                "as_IN",
+                "asa",
+                "ast",
+                "ast_ES",
+                "ayc",
+                "ayc_PE",
+                "az",
+                "az_AZ",
+                "az_Arab",
+                "az_Cyrl",
+                "az_IR",
+                "az_Latn",
+                "bas",
+                "be",
+                "be_BY",
+                "be_BY@latin",
+                "bem",
+                "bem_ZM",
+                "ber",
+                "ber_DZ",
+                "ber_MA",
+                "bez",
+                "bg",
+                "bg_BG",
+                "bhb",
+                "bhb_IN",
+                "bho",
+                "bho_IN",
+                "bi",
+                "bi_VU",
+                "bm",
+                "bn",
+                "bn_BD",
+                "bn_IN",
+                "bo",
+                "bo_CN",
+                "bo_IN",
+                "br",
+                "br_FR",
+                "brx",
+                "brx_IN",
+                "bs",
+                "bs_BA",
+                "bs_Cyrl",
+                "bs_Latn",
+                "byn",
+                "byn_ER",
+                "ca",
+                "ca_AD",
+                "ca_ES",
+                "ca_ES_Valencia",
+                "ca_FR",
+                "ca_IT",
+                "ccp",
+                "ccp_IN",
+                "ce",
+                "ce_RU",
+                "cgg",
+                "chr",
+                "chr_US",
+                "ckb",
+                "cmn",
+                "cmn_TW",
+                "crh",
+                "crh_UA",
+                "cs",
+                "cs_CZ",
+                "csb",
+                "csb_PL",
+                "cu",
+                "cv",
+                "cv_RU",
+                "cy",
+                "cy_GB",
+                "da",
+                "da_DK",
+                "da_GL",
+                "dav",
+                "de",
+                "de_AT",
+                "de_BE",
+                "de_CH",
+                "de_DE",
+                "de_IT",
+                "de_LI",
+                "de_LU",
+                "dje",
+                "doi",
+                "doi_IN",
+                "dsb",
+                "dsb_DE",
+                "dua",
+                "dv",
+                "dv_MV",
+                "dyo",
+                "dz",
+                "dz_BT",
+                "ebu",
+                "ee",
+                "ee_TG",
+                "el",
+                "el_CY",
+                "el_GR",
+                "en",
+                "en_001",
+                "en_150",
+                "en_AG",
+                "en_AI",
+                "en_AS",
+                "en_AT",
+                "en_AU",
+                "en_BB",
+                "en_BE",
+                "en_BI",
+                "en_BM",
+                "en_BS",
+                "en_BW",
+                "en_BZ",
+                "en_CA",
+                "en_CC",
+                "en_CH",
+                "en_CK",
+                "en_CM",
+                "en_CX",
+                "en_CY",
+                "en_DE",
+                "en_DG",
+                "en_DK",
+                "en_DM",
+                "en_ER",
+                "en_FI",
+                "en_FJ",
+                "en_FK",
+                "en_FM",
+                "en_GB",
+                "en_GD",
+                "en_GG",
+                "en_GH",
+                "en_GI",
+                "en_GM",
+                "en_GU",
+                "en_GY",
+                "en_HK",
+                "en_IE",
+                "en_IL",
+                "en_IM",
+                "en_IN",
+                "en_IO",
+                "en_ISO",
+                "en_JE",
+                "en_JM",
+                "en_KE",
+                "en_KI",
+                "en_KN",
+                "en_KY",
+                "en_LC",
+                "en_LR",
+                "en_LS",
+                "en_MG",
+                "en_MH",
+                "en_MO",
+                "en_MP",
+                "en_MS",
+                "en_MT",
+                "en_MU",
+                "en_MW",
+                "en_MY",
+                "en_NA",
+                "en_NF",
+                "en_NG",
+                "en_NL",
+                "en_NR",
+                "en_NU",
+                "en_NZ",
+                "en_PG",
+                "en_PH",
+                "en_PK",
+                "en_PN",
+                "en_PR",
+                "en_PW",
+                "en_RW",
+                "en_SB",
+                "en_SC",
+                "en_SD",
+                "en_SE",
+                "en_SG",
+                "en_SH",
+                "en_SI",
+                "en_SL",
+                "en_SS",
+                "en_SX",
+                "en_SZ",
+                "en_TC",
+                "en_TK",
+                "en_TO",
+                "en_TT",
+                "en_TV",
+                "en_TZ",
+                "en_UG",
+                "en_UM",
+                "en_US",
+                "en_US_Posix",
+                "en_VC",
+                "en_VG",
+                "en_VI",
+                "en_VU",
+                "en_WS",
+                "en_ZA",
+                "en_ZM",
+                "en_ZW",
+                "eo",
+                "es",
+                "es_419",
+                "es_AR",
+                "es_BO",
+                "es_BR",
+                "es_BZ",
+                "es_CL",
+                "es_CO",
+                "es_CR",
+                "es_CU",
+                "es_DO",
+                "es_EA",
+                "es_EC",
+                "es_ES",
+                "es_GQ",
+                "es_GT",
+                "es_HN",
+                "es_IC",
+                "es_MX",
+                "es_NI",
+                "es_PA",
+                "es_PE",
+                "es_PH",
+                "es_PR",
+                "es_PY",
+                "es_SV",
+                "es_US",
+                "es_UY",
+                "es_VE",
+                "et",
+                "et_EE",
+                "eu",
+                "eu_ES",
+                "ewo",
+                "fa",
+                "fa_AF",
+                "fa_IR",
+                "ff",
+                "ff_CM",
+                "ff_GN",
+                "ff_MR",
+                "ff_SN",
+                "fi",
+                "fi_FI",
+                "fil",
+                "fil_PH",
+                "fo",
+                "fo_DK",
+                "fo_FO",
+                "fr",
+                "fr_BE",
+                "fr_BF",
+                "fr_BI",
+                "fr_BJ",
+                "fr_BL",
+                "fr_CA",
+                "fr_CD",
+                "fr_CF",
+                "fr_CG",
+                "fr_CH",
+                "fr_CI",
+                "fr_CM",
+                "fr_DJ",
+                "fr_DZ",
+                "fr_FR",
+                "fr_GA",
+                "fr_GF",
+                "fr_GN",
+                "fr_GP",
+                "fr_GQ",
+                "fr_HT",
+                "fr_KM",
+                "fr_LU",
+                "fr_MA",
+                "fr_MC",
+                "fr_MF",
+                "fr_MG",
+                "fr_ML",
+                "fr_MQ",
+                "fr_MR",
+                "fr_MU",
+                "fr_NC",
+                "fr_NE",
+                "fr_PF",
+                "fr_PM",
+                "fr_RE",
+                "fr_RW",
+                "fr_SC",
+                "fr_SN",
+                "fr_SY",
+                "fr_TD",
+                "fr_TG",
+                "fr_TN",
+                "fr_VU",
+                "fr_WF",
+                "fr_YT",
+                "fur",
+                "fur_IT",
+                "fy",
+                "fy_DE",
+                "fy_NL",
+                "ga",
+                "ga_IE",
+                "gd",
+                "gd_GB",
+                "gez",
+                "gez_ER",
+                "gez_ET",
+                "gl",
+                "gl_ES",
+                "gom",
+                "gom_Latn",
+                "gsw",
+                "gsw_CH",
+                "gsw_FR",
+                "gsw_LI",
+                "gu",
+                "gu_IN",
+                "guz",
+                "gv",
+                "gv_GB",
+                "ha",
+                "ha_GH",
+                "ha_NE",
+                "ha_NG",
+                "hak",
+                "hak_TW",
+                "haw",
+                "he",
+                "he_IL",
+                "hi",
+                "hi_IN",
+                "hif",
+                "hif_FJ",
+                "hne",
+                "hne_IN",
+                "hr",
+                "hr_BA",
+                "hr_HR",
+                "hsb",
+                "hsb_DE",
+                "ht",
+                "ht_HT",
+                "hu",
+                "hu_HU",
+                "hy",
+                "hy_AM",
+                "i18n",
+                "ia",
+                "ia_FR",
+                "id",
+                "id_ID",
+                "ig",
+                "ig_NG",
+                "ii",
+                "ik",
+                "ik_CA",
+                "in",
+                "is",
+                "is_IS",
+                "it",
+                "it_CH",
+                "it_IT",
+                "it_SM",
+                "it_VA",
+                "iu",
+                "iu_CA",
+                "iw",
+                "ja",
+                "ja_JP",
+                "jgo",
+                "jmc",
+                "jv",
+                "ka",
+                "ka_GE",
+                "kab",
+                "kab_DZ",
+                "kam",
+                "kde",
+                "kea",
+                "khq",
+                "ki",
+                "kk",
+                "kk_KZ",
+                "kkj",
+                "kl",
+                "kl_GL",
+                "kln",
+                "km",
+                "km_KH",
+                "kn",
+                "kn_IN",
+                "ko",
+                "ko_KP",
+                "ko_KR",
+                "kok",
+                "kok_IN",
+                "ks",
+                "ks_IN",
+                "ks_IN@devanagari",
+                "ksb",
+                "ksf",
+                "ksh",
+                "ku",
+                "ku_TR",
+                "kw",
+                "kw_GB",
+                "ky",
+                "ky_KG",
+                "lag",
+                "lb",
+                "lb_LU",
+                "lg",
+                "lg_UG",
+                "li",
+                "li_NL",
+                "lij",
+                "lij_IT",
+                "lkt",
+                "ln",
+                "ln_AO",
+                "ln_CD",
+                "ln_CF",
+                "ln_CG",
+                "lo",
+                "lo_LA",
+                "lrc",
+                "lrc_IQ",
+                "lt",
+                "lt_LT",
+                "lu",
+                "luo",
+                "luy",
+                "lv",
+                "lv_LV",
+                "lzh",
+                "lzh_TW",
+                "mag",
+                "mag_IN",
+                "mai",
+                "mai_IN",
+                "mas",
+                "mas_TZ",
+                "mer",
+                "mfe",
+                "mfe_MU",
+                "mg",
+                "mg_MG",
+                "mgh",
+                "mgo",
+                "mhr",
+                "mhr_RU",
+                "mi",
+                "mi_NZ",
+                "miq",
+                "miq_NI",
+                "mjw",
+                "mjw_IN",
+                "mk",
+                "mk_MK",
+                "ml",
+                "ml_IN",
+                "mn",
+                "mn_MN",
+                "mni",
+                "mni_IN",
+                "mo",
+                "mr",
+                "mr_IN",
+                "ms",
+                "ms_BN",
+                "ms_MY",
+                "ms_SG",
+                "mt",
+                "mt_MT",
+                "mua",
+                "my",
+                "my_MM",
+                "mzn",
+                "nan",
+                "nan_TW",
+                "nan_TW@latin",
+                "naq",
+                "nb",
+                "nb_NO",
+                "nb_SJ",
+                "nd",
+                "nds",
+                "nds_DE",
+                "nds_NL",
+                "ne",
+                "ne_IN",
+                "ne_NP",
+                "nhn",
+                "nhn_MX",
+                "niu",
+                "niu_NU",
+                "nl",
+                "nl_AW",
+                "nl_BE",
+                "nl_BQ",
+                "nl_CW",
+                "nl_NL",
+                "nl_SR",
+                "nl_SX",
+                "nmg",
+                "nn",
+                "nn_NO",
+                "nnh",
+                "no",
+                "nr",
+                "nr_ZA",
+                "nso",
+                "nso_ZA",
+                "nus",
+                "nyn",
+                "oc",
+                "oc_FR",
+                "om",
+                "om_ET",
+                "om_KE",
+                "or",
+                "or_IN",
+                "os",
+                "os_RU",
+                "pa",
+                "pa_Arab",
+                "pa_Guru",
+                "pa_IN",
+                "pa_PK",
+                "pap",
+                "pap_AW",
+                "pap_CW",
+                "pl",
+                "pl_PL",
+                "prg",
+                "ps",
+                "ps_AF",
+                "pt",
+                "pt_AO",
+                "pt_BR",
+                "pt_CH",
+                "pt_CV",
+                "pt_GQ",
+                "pt_GW",
+                "pt_LU",
+                "pt_MO",
+                "pt_MZ",
+                "pt_PT",
+                "pt_ST",
+                "pt_TL",
+                "qu",
+                "qu_BO",
+                "qu_EC",
+                "quz",
+                "quz_PE",
+                "raj",
+                "raj_IN",
+                "rm",
+                "rn",
+                "ro",
+                "ro_MD",
+                "ro_RO",
+                "rof",
+                "ru",
+                "ru_BY",
+                "ru_KG",
+                "ru_KZ",
+                "ru_MD",
+                "ru_RU",
+                "ru_UA",
+                "rw",
+                "rw_RW",
+                "rwk",
+                "sa",
+                "sa_IN",
+                "sah",
+                "sah_RU",
+                "saq",
+                "sat",
+                "sat_IN",
+                "sbp",
+                "sc",
+                "sc_IT",
+                "sd",
+                "sd_IN",
+                "sd_IN@devanagari",
+                "se",
+                "se_FI",
+                "se_NO",
+                "se_SE",
+                "seh",
+                "ses",
+                "sg",
+                "sgs",
+                "sgs_LT",
+                "sh",
+                "shi",
+                "shi_Latn",
+                "shi_Tfng",
+                "shn",
+                "shn_MM",
+                "shs",
+                "shs_CA",
+                "si",
+                "si_LK",
+                "sid",
+                "sid_ET",
+                "sk",
+                "sk_SK",
+                "sl",
+                "sl_SI",
+                "sm",
+                "sm_WS",
+                "smn",
+                "sn",
+                "so",
+                "so_DJ",
+                "so_ET",
+                "so_KE",
+                "so_SO",
+                "sq",
+                "sq_AL",
+                "sq_MK",
+                "sq_XK",
+                "sr",
+                "sr_Cyrl",
+                "sr_Cyrl_BA",
+                "sr_Cyrl_ME",
+                "sr_Cyrl_XK",
+                "sr_Latn",
+                "sr_Latn_BA",
+                "sr_Latn_ME",
+                "sr_Latn_XK",
+                "sr_ME",
+                "sr_RS",
+                "sr_RS@latin",
+                "ss",
+                "ss_ZA",
+                "st",
+                "st_ZA",
+                "sv",
+                "sv_AX",
+                "sv_FI",
+                "sv_SE",
+                "sw",
+                "sw_CD",
+                "sw_KE",
+                "sw_TZ",
+                "sw_UG",
+                "szl",
+                "szl_PL",
+                "ta",
+                "ta_IN",
+                "ta_LK",
+                "ta_MY",
+                "ta_SG",
+                "tcy",
+                "tcy_IN",
+                "te",
+                "te_IN",
+                "teo",
+                "teo_KE",
+                "tet",
+                "tg",
+                "tg_TJ",
+                "th",
+                "th_TH",
+                "the",
+                "the_NP",
+                "ti",
+                "ti_ER",
+                "ti_ET",
+                "tig",
+                "tig_ER",
+                "tk",
+                "tk_TM",
+                "tl",
+                "tl_PH",
+                "tlh",
+                "tn",
+                "tn_ZA",
+                "to",
+                "to_TO",
+                "tpi",
+                "tpi_PG",
+                "tr",
+                "tr_CY",
+                "tr_TR",
+                "ts",
+                "ts_ZA",
+                "tt",
+                "tt_RU",
+                "tt_RU@iqtelif",
+                "twq",
+                "tzl",
+                "tzm",
+                "tzm_Latn",
+                "ug",
+                "ug_CN",
+                "uk",
+                "uk_UA",
+                "unm",
+                "unm_US",
+                "ur",
+                "ur_IN",
+                "ur_PK",
+                "uz",
+                "uz_Arab",
+                "uz_Cyrl",
+                "uz_Latn",
+                "uz_UZ",
+                "uz_UZ@cyrillic",
+                "vai",
+                "vai_Latn",
+                "vai_Vaii",
+                "ve",
+                "ve_ZA",
+                "vi",
+                "vi_VN",
+                "vo",
+                "vun",
+                "wa",
+                "wa_BE",
+                "wae",
+                "wae_CH",
+                "wal",
+                "wal_ET",
+                "wo",
+                "wo_SN",
+                "xh",
+                "xh_ZA",
+                "xog",
+                "yav",
+                "yi",
+                "yi_US",
+                "yo",
+                "yo_BJ",
+                "yo_NG",
+                "yue",
+                "yue_HK",
+                "yue_Hans",
+                "yue_Hant",
+                "yuw",
+                "yuw_PG",
+                "zgh",
+                "zh",
+                "zh_CN",
+                "zh_HK",
+                "zh_Hans",
+                "zh_Hans_HK",
+                "zh_Hans_MO",
+                "zh_Hans_SG",
+                "zh_Hant",
+                "zh_Hant_HK",
+                "zh_Hant_MO",
+                "zh_Hant_TW",
+                "zh_MO",
+                "zh_SG",
+                "zh_TW",
+                "zh_YUE",
+                "zu",
+                "zu_ZA"
+            ]
+        },
+        {
+            "id": "locale-members-0113",
+            "class": "CarbonInterval",
+            "receiver": [
+                "parseFromLocale",
+                "2 heures 3 minutes",
+                "fr"
+            ],
+            "call": [
+                "forHumans"
+            ],
+            "expected": "2 hours 3 minutes"
+        },
+        {
+            "id": "locale-members-0114",
+            "class": "CarbonInterval",
+            "receiver": [
+                "parseFromLocale",
+                "3 Tage",
+                "de"
+            ],
+            "call": [
+                "forHumans"
+            ],
+            "expected": "3 days"
+        },
+        {
+            "id": "locale-members-0115",
+            "class": "CarbonInterval",
+            "receiver": [
+                "parseFromLocale",
+                "5 минут",
+                "ru"
+            ],
+            "call": [
+                "forHumans"
+            ],
+            "expected": "5 minutes"
+        },
+        {
+            "id": "locale-members-0116",
+            "class": "CarbonInterval",
+            "receiver": [
+                "parseFromLocale",
+                "1 año 2 meses",
+                "es"
+            ],
+            "call": [
+                "forHumans"
+            ],
+            "expected": "1 year 2 months"
+        },
+        {
+            "id": "locale-members-0117",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "de"
+                ],
+                [
+                    "translateTimeStringTo",
+                    "Montag 15 Juni",
+                    "fr"
+                ]
+            ],
+            "expected": "lundi 15 juin"
+        },
+        {
+            "id": "locale-members-0118",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fr"
+                ],
+                [
+                    "translate",
+                    "year",
+                    [],
+                    3
+                ]
+            ],
+            "expected": "3 ans"
+        },
+        {
+            "id": "locale-members-0119",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ar"
+                ],
+                [
+                    "translateNumber",
+                    1234
+                ]
+            ],
+            "expected": "1234"
+        },
+        {
+            "id": "locale-members-0120",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "fa"
+                ],
+                [
+                    "translate",
+                    "hour",
+                    [],
+                    12,
+                    null,
+                    true
+                ]
+            ],
+            "expected": "۱۲ ساعت"
+        },
+        {
+            "id": "locale-members-0121",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ja"
+                ],
+                [
+                    "getAltNumber",
+                    "day"
+                ]
+            ],
+            "expected": "十五"
+        },
+        {
+            "id": "locale-members-0122",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "UTC"
+            ],
+            "chain": [
+                [
+                    "locale",
+                    "ja"
+                ],
+                [
+                    "isoFormat",
+                    "OD OM OY OH Om Os"
+                ]
+            ],
+            "expected": "十五 六 二千二十六 十四 五 九"
+        }
+    ]
+}

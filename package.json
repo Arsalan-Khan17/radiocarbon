@@ -13,7 +13,13 @@
     "./dist/index.cjs",
     "./dist/native.js",
     "./dist/native.cjs",
-    "./dist/chunk-*.js"
+    "./dist/chunk-*.js",
+    "./src/i18n/registry.ts",
+    "./src/interval/humans.ts",
+    "./src/period/humans.ts",
+    "./src/enums/helpers.ts",
+    "./dist/locales/*.js",
+    "./dist/locales/*.cjs"
   ],
   "engines": {
     "node": ">=20"
@@ -28,6 +34,11 @@
       "types": "./dist/native.d.ts",
       "import": "./dist/native.js",
       "require": "./dist/native.cjs"
+    },
+    "./locales/*": {
+      "types": "./dist/locales/locale.d.ts",
+      "import": "./dist/locales/*.js",
+      "require": "./dist/locales/*.cjs"
     }
   },
   "main": "./dist/index.cjs",
@@ -37,7 +48,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup && tsc -p tsconfig.build.json",
+    "build": "tsup && tsc -p tsconfig.build.json && node tools/locales/build-locale-modules.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:engine-js-temporal": "RADIOCARBON_ENGINE=js-temporal vitest run",

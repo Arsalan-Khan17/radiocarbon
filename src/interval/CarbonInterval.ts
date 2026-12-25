@@ -478,7 +478,7 @@ export class CarbonInterval {
       case 'week': return Math.trunc(this.d / Math.trunc(CarbonInterval.getDaysPerWeek()));
       case 'daysexcludeweek':
       case 'dayzexcludeweek': return this.d % Math.trunc(CarbonInterval.getDaysPerWeek());
-      case 'locale': return this._local.locale ?? 'en';
+      case 'locale': return (this as unknown as { locale(): string }).locale();
       default: throw new UnknownGetterError(`Unknown getter '${key}'`);
     }
   }

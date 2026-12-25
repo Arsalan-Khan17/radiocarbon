@@ -13,3 +13,7 @@ export type { LastErrors } from './parsing/fromFormat.js';
 export { CONSTANTS } from './core/units/index.js';
 export { configureEngine, engineName } from './engine/index.js';
 export * from './errors/index.js';
+export { Translator, MessageCatalogue, normalizeLocale, type MessageValue } from './i18n/Translator.js';
+export { registerLocale, setLocaleLoader, hasLocale, type LocaleData, type Messages } from './i18n/registry.js';
+export { Language } from './i18n/Language.js';
+export type { HumanDiffOptions } from './carbon/methods/localization.js';
