@@ -158,6 +158,8 @@ Equivalent family matrices for CarbonInterval and CarbonPeriod are at the top of
 | 25 | `$this` in a macro called statically | unset | the class | D-24 #10 |
 | 26 | Macro named like a built-in method | accepted, never called | `InvalidArgumentError` | D-24 #11 |
 | 27 | Calling a macro that has no shim (registered only as a generic macro) | `$d->anything()` through `__call` | `d.callMacro('anything')` (JS has no catch-all method hook) | ARCHITECTURE §7 |
+| 33 | `FactoryImmutable::setClassName(Carbon::class)->now()` | `TypeError` (the return type is declared `CarbonImmutable`) | returns a `Carbon` | D-24 #16 |
+| 32 | `CarbonImmutable::setLocalTranslator()` | changes the receiver and returns it | returns a copy with the translator; the receiver is unchanged | D-24 #15 |
 | 31 | `CarbonPeriodImmutable::resetDateInterval()` | keeps the old interval (Carbon bug) | resets to 1 day | D-24 #14 |
 | 30 | `Translator::getMessages()` | nested arrays as in the locale file | flattened dot keys (`months.0`) | D-24 #13 |
 | 29 | `CarbonInterval::toDuration()` with year/month/week/day units | `InvalidIntervalException` | converts to `Temporal.Duration` | D-24 #12 |
@@ -221,6 +223,12 @@ Members still missing from the inventory at the end of M4 (all implemented in M5
 - **Parser:** two new areas, `parse-corpus` (1,223) and `parse-random` (3,000), are both at 100% after 12 fixes in the timelib port. The free-form parser moves from *Partial* to *differentially tested on 4,438 inputs* (D-10).
 - **Every member:** the `members` area (2,581 generated calls) and `members-extra` (56) call every public member with arguments derived from its PHP signature. This found 9 more bugs, all fixed. **95.1% of public API members are tested against PHP** ([docs/coverage.md](docs/coverage.md)).
 - **Packaging:** verified by `arethetypeswrong` (no problems) and a clean-install check of ESM, CommonJS, a minified application bundle, and TypeScript 5/7 consumers.
+
+**Milestone 7 (2026-12-25):** **50,636 cases, 50,494 identical**; the same 142 documented differences.
+
+- **Coverage:** every public member now has a test; 2,713 of 2,854 (95.1%) are compared with PHP and the other 141 are checked by unit tests ([docs/coverage.md](docs/coverage.md)). New §5 rows 32–33 were found while writing those tests.
+- **Parser:** the linter found two timelib rules that were not ported faithfully: `timetiny24` (`"t10"`, `"2026-06-15T10"`) and the seconds/zone part of `dateshortwithtime*`. 16 new corpus cases cover them (4,454 parser inputs in total).
+- **Browsers:** the test suite runs in Chromium, Firefox and WebKit with both native Temporal and the polyfill (126 tests).
 
 ## 6. Locale compatibility matrix
 

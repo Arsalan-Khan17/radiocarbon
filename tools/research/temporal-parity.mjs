@@ -1,7 +1,6 @@
 // Usage: node --harmony-temporal tools/research/temporal-parity.mjs DIR   (DIR as in measure-polyfills.cjs)
 // Without the flag the "native" column is skipped/undefined on Node < 26.
 // Compares a few Carbon-relevant Temporal behaviours across native and both polyfills.
-import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 const dir = process.argv[2];

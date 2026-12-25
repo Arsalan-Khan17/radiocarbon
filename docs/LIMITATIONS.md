@@ -1,8 +1,8 @@
 # Known limitations
 
-The current limits of radiocarbon v0.6.0, collected from the milestone log ([handoff.md](../handoff.md)). Behaviours that differ from PHP Carbon *on purpose* are listed separately in [API-COMPATIBILITY.md §5](../API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Each entry says why the limit exists and whether it is planned to change.
+The current limits of radiocarbon 1.0.0-rc.1, collected from the milestone log ([handoff.md](../handoff.md)). Behaviours that differ from PHP Carbon *on purpose* are listed separately in [API-COMPATIBILITY.md §5](../API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Each entry says why the limit exists and whether it is planned to change.
 
-Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 50,478 of 50,620 fixture cases identical to PHP Carbon 3.16.1. Each of the 142 differences is explained by a rule in `tools/fixtures/classify-divergences.mjs`, which names the decision behind it. 95.1% of the public API members are called by a PHP-checked case; 2.1% by unit tests only; 2.8% (80 members, mostly ones that take callbacks or translator objects) by no test ([coverage.md](coverage.md)).
+Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 50,494 of 50,636 fixture cases identical to PHP Carbon 3.16.1. Each of the 142 differences is explained by a rule in `tools/fixtures/classify-divergences.mjs`, which names the decision behind it. 95.1% of the public API members are called by a PHP-checked case; 2.1% by unit tests only; 2.8% (80 members, mostly ones that take callbacks or translator objects) by no test ([coverage.md](coverage.md)).
 
 ## Language and runtime limits (cannot be removed)
 
@@ -28,18 +28,18 @@ Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 
 
 | Limit | Why | Status |
 |---|---|---|
-| The free-form parser (`parse()`, `modify()`) is a port of PHP's timelib grammar. It passes 4,438 differential cases: 215 hand-picked, 1,223 covering every format family on php.net and their combinations, and 3,000 seeded random combinations. A finite corpus cannot prove a grammar this large equivalent, so inputs outside these families may still differ. | Size of the php.net date grammar (D-10) | Report differences as issues; each becomes a fixture |
+| The free-form parser (`parse()`, `modify()`) is a port of PHP's timelib grammar. It passes 4,454 differential cases: 215 hand-picked, 1,239 covering every format family on php.net and their combinations, and 3,000 seeded random combinations. A finite corpus cannot prove a grammar this large equivalent, so inputs outside these families may still differ. | Size of the php.net date grammar (D-10) | Report differences as issues; each becomes a fixture |
 | In browsers, concurrent async `withTestNow()` scopes share one clock | No `AsyncLocalStorage` in browsers | Use one factory per test (D-15) |
 | `CarbonInterval.setCascadeFactors()` is global, and interval/period macro registries are per class, as in Carbon (static in PHP) | Mirrors Carbon's static state | — |
 | In CommonJS, `index.cjs` and `native.cjs` are separate bundles. Locale and timezone data and the test clock of `radiocarbon/testing` are shared, but other module state (factories, macros) is not. | Two entry bundles | Use one entry per application |
 | An application bundle of the main entry is 101 KiB gzipped without the polyfill (120 KiB with it), measured in [bundle-size.md](bundle-size.md). It always contains English, the 142 locale functions and the language-name list; unused methods cannot be tree-shaken because they live on the class prototypes, as in Carbon. | Carbon's API is instance methods; the language list backs `Language` synchronously | Possible later: lazy language names |
-| Native Temporal on Safari is unverified, and the polyfills have not been run against test262 by this project | Not measured (no Safari in CI) | Open |
+| The polyfills have not been run against test262 by this project. Native Temporal was measured in Chromium 161, Firefox 162 and WebKit 27.2 (Playwright 1.66.1); other browser versions were not tested. | Not measured | Open |
 | Speed: with temporal-polyfill most operations run at 40k–1.4M ops/s on the measured machine; with `@js-temporal/polyfill` they are 10–50× slower | Polyfill cost ([benchmarks.md](benchmarks.md)) | Native Temporal will be faster; not yet measured |
 
 ## Project status
 
 | Item | Status |
 |---|---|
-| npm | Not published yet; install from GitHub (README) |
-| CI | Tests on Node 22/24/26 × two engines, package check, `arethetypeswrong`, examples, bundle size, API reference |
-| ESLint | Not set up (type checking is strict; no linter rules beyond it) |
+| npm | 1.0.0-rc.1 is the first version prepared for npm (`next` dist-tag) |
+| CI | Tests on Node 22/24/26 × two engines, browser tests (Chromium, Firefox, WebKit × native/polyfill), lint, package check, `arethetypeswrong`, examples, bundle size, API reference |
+| Linting | oxlint, zero warnings (`npm run lint`). ESLint with typescript-eslint cannot run: it does not support TypeScript 7 (D-25) |

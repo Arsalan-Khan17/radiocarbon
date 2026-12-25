@@ -109,6 +109,7 @@ function area(name, defaults = {}) {
     '04:08', '04.08', '0408', '04:08:37', '04.08.37', '040837', '04:08:37.81412', '04.08.37.81412', 't0408', 'T04:08:37', 'T040837',
     '24:00', '23:59:59', '23:59:60', '00:00', '4:08 GMT+2', '04:08 +05:30', '04:08:37 -0330', '04:08 CEST', '04:08 Europe/Amsterdam',
     'T04:08:37+0200', '04:08:37Z', '04:08 pst', '13:00 America/New_York', '4pm UTC', '04:08:37.5+01:00',
+    't10', 'T4', 'T23', 't24', '2026-06-15T10', '2026-06-15 t10', '2026-06-15T10Z', '2026-06-15T10+05:00',
   ];
   const dates = [
     '12/22/78', '1/17/2006', '1/17', '2008-06-30', '08-06-30', '2008/06/30', '2008-6-30', '78-12-22', '1978-12-22', '30-6-2008',
@@ -671,7 +672,7 @@ function area(name, defaults = {}) {
     tz({ date: ['2026-07-15 12:00:00', zone], call: ['format', 'T I e P'] });
     tz({ class: 'CarbonTimeZone', receiver: ['create', zone], call: ['getLocation'] });
   }
-  for (const [name, [value]] of Object.entries(data.groups)) tz({ class: 'CarbonTimeZone', static: ['listIdentifiers', value] });
+  for (const [, [value]] of Object.entries(data.groups)) tz({ class: 'CarbonTimeZone', static: ['listIdentifiers', value] });
   tz({ class: 'CarbonTimeZone', static: ['listIdentifiers'] });
   tz({ class: 'CarbonTimeZone', static: ['listIdentifiers', 16 | 1024] });
   tz({ class: 'CarbonTimeZone', static: ['listIdentifiers', 4095] });

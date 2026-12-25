@@ -147,7 +147,7 @@ export function strtr(str: string, pairs: Record<string, string>): string {
   return out;
 }
 
-const INTERVAL_RE = /^(?<interval>(\{\s*(-?\d+(\.\d+)?[\s*,\s*\-?\d+(\.\d+)?]*)\s*\})|(?<left_delimiter>[[\]])\s*(?<left>-Inf|-?\d+(\.\d+)?)\s*,\s*(?<right>\+?Inf|-?\d+(\.\d+)?)\s*(?<right_delimiter>[[\]]))\s*(?<message>.*?)$/s;
+const INTERVAL_RE = /^(?<interval>(\{\s*(-?\d+(\.\d+)?[\s*,\s*\-?\d+(.\d+)?]*)\s*\})|(?<left_delimiter>[[\]])\s*(?<left>-Inf|-?\d+(\.\d+)?)\s*,\s*(?<right>\+?Inf|-?\d+(\.\d+)?)\s*(?<right_delimiter>[[\]]))\s*(?<message>.*?)$/s;
 
 function stringify(v: unknown): string {
   if (v === true) return '1';
@@ -338,9 +338,13 @@ export class Translator {
     return [...this.#fallbacks];
   }
 
+  /**
+   * Symfony Translator::setFallbackLocales(): only records the locales. Their messages are not
+   * loaded (measured: a fallback contributes nothing until its messages are loaded, for example
+   * through setLocale() or setMessages(); Carbon's locale(...fallbacks) and setFallbackLocale() copy them).
+   */
   setFallbackLocales(locales: string[]): void {
     this.#fallbacks = [...locales];
-    for (const l of locales) this.#load(l);
   }
 
   /** Symfony LocaleFallbackProvider::computeFallbackLocales(). */
@@ -360,9 +364,14 @@ export class Translator {
     return out;
   }
 
-  /** Carbon LazyTranslator::getFromCatalogue(): locale messages, then loaded fallback catalogues, else the id. */
-  getFromCatalogue(locale: string | null, id: string): MessageValue | string {
-    const loc = locale ?? this.#locale;
+  /**
+   * Carbon LazyTranslator::getFromCatalogue(catalogue, id, domain): the message in the catalogue, then
+   * in its fallback catalogues, else the id. TS extension: a locale (or null for the current one) in
+   * place of the catalogue reads the live messages with the same fallback chain.
+   */
+  getFromCatalogue(catalogue: MessageCatalogue | string | null, id: string, domain = 'messages'): MessageValue | string {
+    if (catalogue instanceof MessageCatalogue) return catalogue.get(id, domain);
+    const loc = catalogue ?? this.#locale;
     const own = this.#messages.get(loc);
     if (own && Object.prototype.hasOwnProperty.call(own, id)) return own[id] as MessageValue;
     for (const fb of this.computeFallbackLocales(loc)) {
@@ -380,7 +389,7 @@ export class Translator {
     if (typeof format === 'function') {
       // Carbon AbstractTranslator::translate(): values in order, padded with null up to the required count
       const values = Object.values(parameters);
-      return stringify(format(...values, ...new Array(Math.max(0, format.length - values.length)).fill(null)));
+      return stringify(format(...values, ...Array.from({ length: Math.max(0, format.length - values.length) }, () => null)));
     }
     // Symfony Translator::trans(): `$parameters += $globalParameters`
     const merged = { ...parameters };
@@ -421,7 +430,7 @@ export class Translator {
 
   setMessages(locale: string, messages: Messages): this {
     this.#load(locale);
-    this.#messages.set(locale, { ...(this.#messages.get(locale) ?? {}), ...flattenMessages(messages) });
+    this.#messages.set(locale, { ...this.#messages.get(locale), ...flattenMessages(messages) });
     return this;
   }
 

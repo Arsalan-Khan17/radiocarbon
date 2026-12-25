@@ -388,11 +388,31 @@ Each one was found by reading Carbon 3.16.1 source and/or measuring it, and is r
 | 9 | `startOfTime()` / `endOfTime()` use years ±1.1×10¹⁸ | the earliest / latest instant Temporal can represent (-271821-04-20T00:00Z, +275760-09-13T00:00Z); `isStartOfTime()` / `isEndOfTime()` behave as in PHP (only the returned value, cleared by any copy) | Temporal's range is ±271,821 years |
 | 10 | Inside a macro called statically, `$this` is unset (PHP binds the closure to the class scope only) | `this` is the class; `Class.context()` is `null` as in PHP | Closest JS equivalent of PHP's static scope |
 | 11 | A macro named like a built-in method is accepted but can never be called | rejected with `InvalidArgumentError` at registration (ARCHITECTURE §7) | Turns a silent no-op into an explicit error |
+| 16 | `FactoryImmutable::setClassName(Carbon::class)->now()` throws a `TypeError`: `now()` is declared to return `CarbonImmutable` (measured, M7) | returns the configured class, a `Carbon` | A PHP return-type artefact, like #6; the factory does what it was configured to do |
+| 15 | `CarbonImmutable::setLocalTranslator()` changes the receiver and returns it (measured, M7) | returns a copy that has the translator | `CarbonImmutable` never changes (same reason as #7) |
 | 14 | `CarbonPeriodImmutable::resetDateInterval()` keeps the old interval: it calls `setDateInterval()` on its copy and discards the result (measured) | resets the interval to 1 day, as the mutable class does | A Carbon bug: the method does not do what it is named for |
 | 13 | `Translator::getMessages()` returns the nested arrays of the locale file | flattened with dot keys (`months.0`), the form Symfony catalogues use internally; same keys and values | One representation for locale data, custom messages and catalogues (D-13) |
 | 12 | `CarbonInterval::toDuration()` throws `InvalidIntervalException` when the interval has years, months, weeks or days (PHP's `Time\Duration` holds only fixed-length units; measured) | converts to `Temporal.Duration`, which holds date units | The JS target type can represent the value; refusing would discard information for no reason |
 
 Reproduced on purpose (Carbon quirks that are well-defined, not bugs to fix): `addUTC*` drops microseconds (`setTimestamp(int)`); `addUTCMicroseconds(1.5)` throws because Carbon re-parses `@ts.µs.5`; negative timestamps apply the µs fraction backwards in that path; `closest()`/`farthest()` return the argument as given (possibly a string); `createFromTimestamp()` returns a `+00:00` offset zone, not `UTC`.
+
+## D-25 Linting with oxlint (M7)
+
+**Decision:** lint with [oxlint](https://oxc.rs/docs/guide/usage/linter) 1.99.0 (pinned), default `correctness` rules, zero warnings allowed (`npm run lint`, part of `npm run check` and CI).
+
+**Evidence:** typescript-eslint 8.77 supports TypeScript `>=4.8.4 <6.1.0`, and its type-aware rules need the TypeScript compiler API. The project uses TypeScript 7.1.2, whose package has no JS compiler API (`ts.createProgram` is undefined; measured). oxlint has no dependency on the TypeScript package.
+
+**Configuration (`.oxlintrc.json`):** two rules are off because they flag intended patterns:
+- `no-this-alias`: `let current = this` starts loops that walk to new instances;
+- `no-unsafe-declaration-merging`: generated magic methods are declared by interface merging (D-05).
+
+Generated code, locale data and the PHP reference checkout are ignored.
+
+**Findings when introduced:** 49 warnings. Most were unused code and redundant fallbacks. Two were real defects that the test suite had not caught (see handoff M7):
+- the timelib rule `timetiny24` was defined but never registered, so `"t10"` or `"2026-06-15T10"` failed to parse;
+- reading it led to a second fix: `dateshortwithtime*` read seconds after `.`, where timelib reads only after `:`.
+
+**Revisit:** when typescript-eslint supports TypeScript 7.
 
 ## Resolved review questions
 

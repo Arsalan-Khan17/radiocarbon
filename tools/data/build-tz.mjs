@@ -54,4 +54,4 @@ const out = {
 };
 const json = JSON.stringify(out);
 writeFileSync(join(ROOT, 'src/data/tz.json'), json);
-console.log(`src/data/tz.json: ${json.length} bytes, ${ids.length} zones (${[...Object.values(zones)].filter((z) => z.startsWith('=')).length} deduplicated)`);
+console.log(`src/data/tz.json: ${json.length} bytes, ${ids.length} zones (${Object.values(zones).filter((z) => z.startsWith('=')).length} deduplicated)`);

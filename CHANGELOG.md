@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.0-rc.1 — 2026-12-25 (release candidate, npm dist-tag `next`)
+
+The first version prepared for npm. The API is intended to be final for 1.0.0.
+
+- **Compatibility:** 50,636 PHP-generated cases (50,494 identical; 142 documented by rule). Every public API member now has a test: 95.1% are compared with PHP output, and the rest are checked by unit tests.
+- **Browsers:** the test suite runs in Chromium, Firefox and WebKit, on native Temporal and on the polyfill (`npm run test:browser`, in CI).
+- **Linting:** oxlint, zero warnings (`npm run lint`, in CI). See D-25 for why not ESLint.
+- **Parser fixes** (found by the linter, checked against PHP):
+  - `"t10"`, `"T4"` and `"2026-06-15T10"` now parse; timelib's `timetiny24` rule was missing.
+  - `"Sept 22 04.08.37"` now fails as in PHP (".37" is read as a timezone).
+- **Fixes:**
+  - `Translator.setFallbackLocales()` no longer loads the fallback's messages into the translator, matching Symfony.
+  - `getFromCatalogue()` accepts a `MessageCatalogue`.
+  - Type declarations added for 18 `CarbonInterval` and `CarbonPeriod` statics.
+  - Error classes are exported as types too (`e as InvalidFormatError`).
+- **Documented differences:** §5 rows 32–33 (`CarbonImmutable.setLocalTranslator()` returns a copy; `FactoryImmutable.setClassName(Carbon)` is honoured).
+- **Package:** README rewritten for npm, with credits to Carbon; package description and keywords; `publishConfig.access`; a tag-triggered publish workflow using npm trusted publishing (`.github/workflows/release.yml`).
+
 ## v0.6.0 — 2026-12-25 (pre-release, not on npm)
 
 - **Compatibility:** 50,620 PHP-generated cases (50,478 identical; 142 documented by rule); 95.1% of public API members tested against PHP.

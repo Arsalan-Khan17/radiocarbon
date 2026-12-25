@@ -5,6 +5,7 @@ import { activeTranslator } from '../carbon/localeStatics.js';
 import { FactoryImmutable } from '../factory/Factory.js';
 import type { CarbonInterval } from '../interval/CarbonInterval.js';
 import { Translator } from '../i18n/Translator.js';
+import type { Language } from '../i18n/Language.js';
 import { translationMessageWith } from '../carbon/methods/localization.js';
 import { installSharedStatics } from '../i18n/sharedStatics.js';
 import type { CarbonPeriodMacros } from '../macros/core.js';
@@ -34,6 +35,25 @@ declare module './CarbonPeriod.js' {
     function setLocale(locale: string): void;
     function getTranslator(): Translator;
     function setTranslator(translator: Translator): void;
+    // shared statics installed at runtime by installSharedStatics() (Carbon Traits/Options + Localization)
+    function setFallbackLocale(locale: string): void;
+    function getFallbackLocale(): string | null;
+    function executeWithLocale<T>(locale: string, fn: (newLocale: string | false, translator: Translator) => T): T;
+    function localeHasShortUnits(locale: string): boolean;
+    function localeHasDiffSyntax(locale: string): boolean;
+    function localeHasDiffOneDayWords(locale: string): boolean;
+    function localeHasDiffTwoDayWords(locale: string): boolean;
+    function localeHasPeriodSyntax(locale: string): boolean;
+    function getAvailableLocales(): string[];
+    function getAvailableLocalesInfo(): Record<string, Language>;
+    function translateWith(translator: Translator, key: string, parameters?: Params, number?: number | string | null): string;
+    function getTranslationMessageWith(translator: Translator, key: string, locale?: string | null, defaultValue?: unknown): unknown;
+    function translateTimeString(timeString: string, from?: string | null, to?: string | null, mode?: number): string;
+    function isStrictModeEnabled(): boolean;
+    function shouldOverflowMonths(): boolean;
+    function shouldOverflowYears(): boolean;
+    function getHumanDiffOptions(): number;
+    function resetToStringFormat(): void;
   }
 }
 

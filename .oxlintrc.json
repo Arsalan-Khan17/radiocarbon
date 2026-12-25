@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "docs/api/**",
+    "tools/carbon-reference/**",
+    "src/generated/**",
+    "src/locales/data/**"
+  ],
+  "rules": {
+    "typescript/no-this-alias": "off",
+    "typescript/no-unsafe-declaration-merging": "off"
+  }
+}

@@ -128,7 +128,7 @@ const monthtext = alt(monthfull, monthabbr, monthroman);
 const timetiny12 = `${hour12}(?:${space})?${meridian}`;
 const timeshort12 = `${hour12}[:.]${minute}(?:${space})?${meridian}`;
 const timelong12 = `${hour12}[:.]${minute}[:.]${second}(?:${space})?${meridian}`;
-const timetiny24 = `[tT]?${hour24}`;
+const timetiny24 = `[tT]${hour24}`; // timelib: 't' hour24 (the "t" is required)
 const timeshort24 = `[tT]?${hour24}[:.]${minute}`;
 const timelong24 = `[tT]?${hour24}[:.]${minute}[:.]${second}`;
 const iso8601long = `[tT]?${hour24}[:.]${minute}[:.]${second}${frac}`;
@@ -502,24 +502,28 @@ function rule(name: string, pattern: string, action: Action): void {
   rules.push({ name, re: new RegExp(pattern, 'y'), action });
 }
 
-/** Parses time components "h[:.]i[:.]s[.frac]" at the cursor (shared by several actions). */
-function readTime(c: Cursor, t: TimelibTime, withSeconds: boolean, withFrac: boolean): void {
-  t.h = getNr(c, 2);
-  t.i = getNr(c, 2);
-  if (withSeconds) t.s = getNr(c, 2);
-  if (withFrac && c.ch === '.') t.us = getFracMicro(c);
-}
 
 /**
  * A zone inside a time / date-time token (scanner_parse_zone): set without TIMELIB_HAVE_TZ, so it does
  * not count as a zone — a later standalone zone is then read (and looked up) as the first one.
  * Measured: "Jun 15 23:59:59 +500 ms" → "The timezone could not be found in the database" for "ms".
  */
-function trailingZone(c: Cursor, t: TimelibTime, end: number, _pos: number): void {
+function trailingZone(c: Cursor, t: TimelibTime, end: number, pos: number): void {
   eatSpaces(c);
   if (c.p >= end) return;
+  inTokenZone(c, t, pos);
+}
+
+/** scanner_parse_zone inside a token: errors are reported at the token's start, as timelib does. */
+function inTokenZone(c: Cursor, t: TimelibTime, tokenStart: number): void {
+  const before = t.errors.length;
   const z = parseZone(c, t);
   if (z) t.zone = z;
+  for (let i = before; i < t.errors.length; i++) {
+    const e = t.errors[i] as { position: number; char: string };
+    e.position = tokenStart;
+    e.char = c.s[tokenStart] ?? '';
+  }
 }
 
 rule('yesterday', ci('yesterday'), (_c, t) => { haveRelative(t); unhaveTime(t); t.relative.d = -1; });
@@ -615,13 +619,18 @@ const time24Action: Action = (c, t, text, p) => {
   const end = p + text.length;
   haveTime(t, p, c.s[p] ?? '');
   t.h = getNr(c, 2);
-  t.i = getNr(c, 2);
-  if (/^[:.][0-9]/.test(c.s.slice(c.p, c.p + 2))) {
-    t.s = getNr(c, 2);
-    if (c.ch === '.') t.us = getFracMicro(c);
+  // timelib reads the minutes only after ':' or '.' ("t10" = 10:00; HAVE_TIME already set them to 0)
+  if (c.ch === ':' || c.ch === '.') {
+    t.i = getNr(c, 2);
+    if (/^[:.][0-9]/.test(c.s.slice(c.p, c.p + 2))) {
+      t.s = getNr(c, 2);
+      if (c.ch === '.') t.us = getFracMicro(c);
+    }
   }
   trailingZone(c, t, end, p);
 };
+// timetiny24 was defined but never registered (found by the linter in M7): "t10", "2026-06-15T10"
+rule('timetiny24', timetiny24, time24Action);
 rule('timeshort24', timeshort24, time24Action);
 rule('timelong24', timelong24, time24Action);
 rule('iso8601long', iso8601long, time24Action);
@@ -859,12 +868,23 @@ const dateShortWithTime = (meridianTime: boolean, withTz: boolean): Action => (c
   const h = getNr(c, 2);
   t.h = h;
   t.i = getNr(c, 2);
-  if (/^[:.][0-9]/.test(c.s.slice(c.p, c.p + 2))) {
-    t.s = getNr(c, 2);
-    if (c.ch === '.') t.us = getFracMicro(c);
+  if (meridianTime) {
+    // dateshortwithtime*12: seconds after ':' or '.', then the meridian; no zone
+    if (/^[:.][0-9]/.test(c.s.slice(c.p, c.p + 2))) {
+      t.s = getNr(c, 2);
+      if (c.ch === '.') t.us = getFracMicro(c);
+    }
+    t.h += meridianAdjust(c, h);
+    return;
   }
-  if (meridianTime) t.h += meridianAdjust(c, h);
-  if (withTz) trailingZone(c, t, end, p);
+  // dateshortwithtime(short|long|longtz): seconds only after ':', then whatever is left is a zone
+  // (measured: "Sept 22 04.08.37" → ".37" is read as a zone → "The timezone could not be found")
+  if (c.ch === ':') {
+    t.s = getNr(c, 2);
+    if ((c.ch as string) === '.') t.us = getFracMicro(c); // getNr() moved the cursor
+  }
+  void withTz;
+  if (c.p < end) inTokenZone(c, t, p);
 };
 rule('ago', ci('ago'), (c, t) => {
   const r = t.relative;

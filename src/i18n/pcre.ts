@@ -66,6 +66,8 @@ export function pcreToRegExp(pattern: string): RegExp | null {
       let js = '';
       for (const f of flags) if ('imsu'.includes(f) && !js.includes(f)) js += f;
       let src = pcreSourceToJs(body);
+      // \u0000 is a placeholder for escaped '#' while comments are stripped (x flag)
+      // oxlint-disable-next-line no-control-regex
       if (flags.includes('x')) src = src.replace(/\\#/g, '\u0000').replace(/#.*$/gm, '').replace(/\s+/g, '').replace(/\u0000/g, '\\#');
       try {
         result = new RegExp(src, js);

@@ -183,8 +183,6 @@ const isDateClass = (cls) => ['Carbon\\Carbon', 'Carbon\\CarbonImmutable', 'Carb
 
 function classify(cls, m, isMagic) {
   const n = m.name;
-  const ret = (m.return || m.doc_return || '').toLowerCase();
-  const returnsSelf = /(^|\|)(static|self|\$this)(\||$)/.test(ret) || /carboninterface$/.test(ret) && !m.static;
   const r = (o) => o;
 
   // ---- PHP runtime / magic plumbing ------------------------------------------------------
@@ -206,13 +204,13 @@ function classify(cls, m, isMagic) {
   if (/^dateTrait[A-Z]/.test(n) || n === 'resolveCarbon' || n === 'baseDebugInfo' || n === 'baseMixin' || n === 'convertDate' || n === 'calculateEnd' || n === 'handleTestNowClosure')
     return r({ category: 'Internal (public in PHP for technical reasons)', mut: MUT.read, level: LEVEL.OMITTED,
       ts: 'Not part of the public TS API (module-private helper).',
-      notes: /^dateTrait/.test(n) ? 'PHP trait-method alias created by `use Date { add as dateTraitAdd … }` in CarbonImmutable so the class can wrap the trait method; an implementation artefact, not documented API.' : 'Implementation helper reachable from PHP only because of visibility/trait mechanics; not documented as public API. Equivalent logic exists privately in TS.' });
+      notes: n.startsWith('dateTrait') ? 'PHP trait-method alias created by `use Date { add as dateTraitAdd … }` in CarbonImmutable so the class can wrap the trait method; an implementation artefact, not documented API.' : 'Implementation helper reachable from PHP only because of visibility/trait mechanics; not documented as public API. Equivalent logic exists privately in TS.' });
 
   // ---- Date classes ----------------------------------------------------------------------
   if (isDateClass(cls)) {
     let mm;
     if ((mm = n.match(new RegExp(`^(add|sub)(UTC)?(${UNIT_WORDS})s?(NoOverflow|WithNoOverflow|WithoutOverflow|WithOverflow)?$`)))) {
-      const [, op, utc, unit, ovf] = mm;
+      const [, , utc, unit, ovf] = mm;
       const cal = CAL_UNITS.test(unit);
       let notes = '';
       if (utc) notes = 'Elapsed-time arithmetic on the UTC timeline (Temporal.Instant.add for fixed units; calendar units are applied in UTC then converted back).';
@@ -234,7 +232,7 @@ function classify(cls, m, isMagic) {
         notes: mm[1] === 'end' ? 'End boundaries use .999999 µs (PHP precision). TS stores nanoseconds; endOf* sets ns fraction to 999_999_999 only when the precision setting is "nanosecond" (default "microsecond" for PHP parity, D-06).' : (mm[2] === 'Day' ? 'Start of day may not be 00:00 when a DST gap starts at midnight (e.g. America/Sao_Paulo historical); TS uses the first valid instant, as PHP does.' : '') });
     if ((mm = n.match(/^is(Start|End)Of(\w*)$/)))
       return r({ category: 'Predicates (boundaries)', mut: MUT.read, level: LEVEL.EXACT });
-    if ((mm = n.match(/^is(Same|Current|Next|Last)([A-Z][a-z]+)$/)) && !/^isLastOf/.test(n))
+    if ((mm = n.match(/^is(Same|Current|Next|Last)([A-Z][a-z]+)$/)) && !n.startsWith('isLastOf'))
       return r({ category: 'Predicates (unit comparison)', mut: MUT.read, level: LEVEL.EXACT,
         notes: mm[1] === 'Same' ? 'Compares the truncated unit in the receiver\'s timezone after converting the other date to it, like Carbon.' : 'Relative to "now" from the active clock (factory/test clock).' });
     if (/^is(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Weekday|Weekend|DayOfWeek)$/.test(n))
@@ -244,7 +242,7 @@ function classify(cls, m, isMagic) {
     if (/^(eq|ne|gt|gte|lt|lte|equalTo|notEqualTo|greaterThan|greaterThanOrEqualTo|lessThan|lessThanOrEqualTo|isAfter|isBefore|between|betweenIncluded|betweenExcluded|isBetween|closest|farthest|min|max|minimum|maximum|is)$/.test(n))
       return r({ category: 'Comparison', mut: n === 'min' || n === 'max' || n === 'minimum' || n === 'maximum' || n === 'closest' || n === 'farthest' ? 'Read-only; returns one of the compared instances (may be the receiver itself).' : MUT.read, level: LEVEL.EXACT,
         notes: n === 'is' ? 'is(string) accepts Carbon\'s keyword grammar ("Sunday", "June", "2019", "12:00", "2019-06", "June 2019", "2019-06-02 12:23"…); grammar reproduced from Comparison::is source.' : '' });
-    if ((mm = n.match(/^(diffIn|floatDiffIn)(UTC|Real)?(\w+)$/)) && !/Filtered$/.test(n))
+    if ((mm = n.match(/^(diffIn|floatDiffIn)(UTC|Real)?(\w+)$/)) && !n.endsWith('Filtered'))
       return r({ category: 'Difference', mut: MUT.read, level: LEVEL.EXACT,
         notes: 'Carbon 3 semantics: signed (negative when the argument is before the receiver) and fractional (float). Calendar units interpolate the remainder between floor/ceil anchors exactly as Difference.php does. UTC variants force both dates to UTC first.' });
     if (/^diff(Filtered|InDaysFiltered|InHoursFiltered|InWeekdays|InWeekendDays)$/.test(n))
@@ -287,15 +285,14 @@ function classify(cls, m, isMagic) {
   // ---- CarbonInterval ----------------------------------------------------------------------
   if (cls === 'Carbon\\CarbonInterval') {
     const IMUT = 'Mutates the receiver and returns it (CarbonInterval is mutable in Carbon 3 — verified: $i->add(), ->times(), ->hours(5) return the same object). TS keeps this for parity; use copy() first for value semantics.';
-    let mm;
-    if (m.static && (mm = n.match(new RegExp(`^(${UNIT_WORDS})s?(ExcludeWeeks)?$`, 'i'))))
+    if (m.static && new RegExp(`^(${UNIT_WORDS})s?(ExcludeWeeks)?$`, 'i').test(n))
       return r({ category: 'Static constructor', mut: MUT.staticNew, level: LEVEL.EXACT, ts: `static ${n}(value?: number): CarbonInterval`,
         notes: /dayz|ExcludeWeeks/i.test(n) ? 'PHP DateInterval stores days and weeks together ($d); Carbon\'s "dayz"/"daysExcludeWeeks" distinguish total days from days-beyond-weeks. Reproduced with separate weeks/days storage.' : 'Float values cascade into smaller units (e.g. days(1.5) = 1 day 12 hours) when float setters are enabled, as Carbon.' });
     if (m.static && /^(year|month)(NoOverflow|WithAnchorDay)$/.test(n))
       return r({ category: 'Static constructor', mut: MUT.staticNew, level: LEVEL.EXACT, notes: 'Interval that carries an overflow/anchor-day policy applied when added to a date (Carbon 3.x feature).' });
-    if ((mm = n.match(/^(add|sub)([A-Z][a-z]+)$/)))
+    if (/^(add|sub)([A-Z][a-z]+)$/.test(n))
       return r({ category: 'Interval arithmetic', mut: IMUT, level: LEVEL.EXACT });
-    if (!m.static && (mm = n.match(new RegExp(`^(${UNIT_WORDS})s?(ExcludeWeeks)?$`, 'i'))))
+    if (!m.static && new RegExp(`^(${UNIT_WORDS})s?(ExcludeWeeks)?$`, 'i').test(n))
       return r({ category: 'Unit setter', mut: IMUT, level: LEVEL.ADAPTED, notes: 'In PHP the same name is a static constructor when called statically and a setter on an instance; JS allows a static and an instance member with the same name, so both are kept.' });
     if (/^(round|floor|ceil)/.test(n)) return r({ category: 'Rounding', mut: IMUT, level: LEVEL.EXACT });
     if (/^(add|sub|subtract|plus|minus|times|multiply|divide|abs|absolute|invert|cascade|optimize|set|setStep|stepBy|setTimezone|shiftTimezone|settings)$/.test(n))
@@ -315,7 +312,6 @@ function classify(cls, m, isMagic) {
   // ---- CarbonPeriod / CarbonPeriodImmutable -----------------------------------------------
   if (cls === 'Carbon\\CarbonPeriod' || cls === 'Carbon\\CarbonPeriodImmutable') {
     const PMUT = 'CarbonPeriod: mutates the receiver and returns it. CarbonPeriodImmutable: returns a modified copy (verified with Carbon 3.16.1).';
-    let mm;
     if (m.static && /^(between|dates|day|days|dayz|each|end|every|filter|filters|hour|hours|interval|invert|microsecond|microseconds|millisecond|milliseconds|minute|minutes|month|months|options|prepend|push|recurrences|second|seconds|since|sinceNow|start|step|stepBy|times|toggle|until|untilNow|week|weeks|year|years)$/.test(n))
       return r({ category: 'Static builder', mut: MUT.staticNew, level: LEVEL.EXACT, notes: 'PHP __callStatic creates a new period then forwards to the instance method of the same name; TS emits real static methods doing the same.' });
     if (m.static && /^(create|make|instance|createFromArray|createFromIso|createFromISO8601String|monthly|quarterly|yearly)$/.test(n))
@@ -335,7 +331,7 @@ function classify(cls, m, isMagic) {
     return r({ category: 'Macros', mut: /^(has|get)/.test(n) ? MUT.staticRead : MUT.staticConfig, level: LEVEL.ADAPTED });
   if (/TestNow|^sleep$|^getClock$|CurrentClock$/.test(n))
     return r({ category: 'Testing / clock', mut: /^(get|has)/.test(n) ? MUT.staticRead : MUT.staticConfig, level: LEVEL.ADAPTED });
-  if (/^(locale|translate|translateNumber|translateTimeStringTo)$/.test(n) || /^(getLocale|setLocale|getFallbackLocale|setFallbackLocale|getAvailableLocales|getAvailableLocalesInfo|translateTimeString|translateWith|getTranslationMessageWith|executeWithLocale)$/.test(n) || /^localeHas/.test(n) || /^(getTranslationMessage|getLocalTranslator|setLocalTranslator|hasLocalTranslator|getTranslator|setTranslator)$/.test(n))
+  if (/^(locale|translate|translateNumber|translateTimeStringTo)$/.test(n) || /^(getLocale|setLocale|getFallbackLocale|setFallbackLocale|getAvailableLocales|getAvailableLocalesInfo|translateTimeString|translateWith|getTranslationMessageWith|executeWithLocale)$/.test(n) || n.startsWith('localeHas') || /^(getTranslationMessage|getLocalTranslator|setLocalTranslator|hasLocalTranslator|getTranslator|setTranslator)$/.test(n))
     return r({ category: 'Localization', mut: n === 'locale' ? 'No argument: getter. With argument: sets the instance locale (date/period mutable classes mutate; immutable classes return a copy).' : (m.static && /^(set)/.test(n) ? MUT.staticConfig : MUT.read), level: LEVEL.EXACT });
   if (/^(use|reset|should|enable|disable|is|get|set)(StrictMode|StrictModeEnabled|MonthsOverflow|YearsOverflow|OverflowMonths|OverflowYears|ToStringFormat|HumanDiffOption|HumanDiffOptions|FloatSetters|WeekendDays|MidDayAt|Settings|CascadeFactors)$/.test(n) || /^(mergeSettings|settings|serializeUsing)$/.test(n))
     return r({ category: 'Settings', mut: /^(get|is|should)/.test(n) ? MUT.read : (m.static ? MUT.staticConfig : 'Changes the settings of this object/factory and returns it.'), level: LEVEL.EXACT });
@@ -354,12 +350,12 @@ function classify(cls, m, isMagic) {
   // ---- CarbonTimeZone ----------------------------------------------------------------------
   if (cls === 'Carbon\\CarbonTimeZone' || cls === 'DateTimeZone') {
     if (m.static) return r({ category: 'Timezone creation / listing', mut: MUT.staticNew, level: LEVEL.EXACT });
-    if (/^to(Offset|Region)(Name|TimeZone)$/.test(n)) return r({ category: 'Timezone conversion', mut: /TimeZone$/.test(n) ? MUT.newInstance : MUT.read, level: LEVEL.EXACT });
+    if (/^to(Offset|Region)(Name|TimeZone)$/.test(n)) return r({ category: 'Timezone conversion', mut: n.endsWith('TimeZone') ? MUT.newInstance : MUT.read, level: LEVEL.EXACT });
     return r({ category: 'Timezone query', mut: MUT.read, level: LEVEL.EXACT });
   }
 
   // ---- Language / Translator / enums ------------------------------------------------------
-  if (cls === 'Carbon\\Language') return r({ category: 'Language metadata', mut: /^set/.test(n) ? 'Mutates the Language object and returns it.' : (m.static ? MUT.staticRead : MUT.read), level: LEVEL.EXACT, notes: 'Data ported from Carbon\'s List/languages.php and List/regions.php (ISO 639 / ISO 3166 names).' });
+  if (cls === 'Carbon\\Language') return r({ category: 'Language metadata', mut: n.startsWith('set') ? 'Mutates the Language object and returns it.' : (m.static ? MUT.staticRead : MUT.read), level: LEVEL.EXACT, notes: 'Data ported from Carbon\'s List/languages.php and List/regions.php (ISO 639 / ISO 3166 names).' });
   if (cls === 'Carbon\\Translator') return r({ category: 'Translator', mut: /^(set|add|remove|reset)/.test(n) ? 'Mutates the translator.' : MUT.read, level: LEVEL.EXACT });
   if (/^Carbon\\(WeekDay|Month|Unit)$/.test(cls)) {
     if (/^(cases|from|tryFrom)$/.test(n)) return r({ category: 'Enum (PHP built-in)', mut: MUT.staticRead, level: LEVEL.ADAPTED, notes: 'PHP backed-enum API. TS: frozen enum objects with the same static helpers; values identical.' });
@@ -378,7 +374,7 @@ function fallback(cls, m) {
   let mut = MUT.read;
   if (m.static) mut = returnsSelf ? MUT.staticNew : (/^(set|use|reset|enable|disable|macro|mixin)/.test(n) ? MUT.staticConfig : MUT.staticRead);
   else if (returnsSelf && /^(get|is|has|to|copy|clone|cast)/.test(n) === false) {
-    mut = /Immutable$/.test(cls) ? 'Returns a new instance; receiver unchanged.' :
+    mut = cls.endsWith('Immutable') ? 'Returns a new instance; receiver unchanged.' :
       (/Interval|Period$/.test(cls) ? 'Mutates the receiver and returns it (CarbonPeriodImmutable/immutable usage returns a copy).' : 'Mutates the receiver and returns it.');
   }
   return { category: 'General', mut, level: LEVEL.EXACT };
@@ -387,7 +383,7 @@ function fallback(cls, m) {
 // ---------------------------------------------------------------------------------------------
 // Build rows
 // ---------------------------------------------------------------------------------------------
-function buildRows(clsName, { includePhpInternal = true } = {}) {
+function buildRows(clsName) {
   const c = dump.classes[clsName];
   const rows = [];
   for (const m of c.methods) {
@@ -419,7 +415,7 @@ const DEPRECATED_REPLACEMENT = {
 function finish(clsName, m, baseIn, isMagic) {
   let base = baseIn;
   const shortCls = clsName.replace(/^Carbon\\/, '');
-  const ov = { ...(OVERRIDES['*']?.[m.name] || {}), ...(OVERRIDES[shortCls]?.[m.name] || {}), ...(m.static ? OVERRIDES[shortCls]?.['::' + m.name] || {} : {}) };
+  const ov = { ...OVERRIDES['*']?.[m.name], ...OVERRIDES[shortCls]?.[m.name], ...(m.static ? OVERRIDES[shortCls]?.['::' + m.name] || {} : {}) };
   const params = typeof m.params === 'string' ? parseTagParams(m.params) : m.params;
   const phpReturn = m.return || m.doc_return || (isMagic ? 'mixed' : 'mixed');
   let tsSig = `${m.static ? 'static ' : ''}${m.name}(${tsParams(params)}): ${phpTypeToTs(phpReturn)}`;

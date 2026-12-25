@@ -246,8 +246,8 @@ for (const cls of ['DateTime', 'DateTimeImmutable', 'DateTimeInterface', 'DateTi
   OVERRIDES[cls] = new Proxy({}, {
     get: (_t, key) => {
       if (typeof key !== 'string') return undefined;
-      if (/^\$/.test(key)) return { level: 'Adapted', notes: 'Native PHP property; exposed on the Carbon* class as a getter (see Carbon* inventory).' };
-      if (/^__/.test(key)) return { level: 'Replaced', notes: 'PHP runtime hook (serialization/state); replaced by toJSON/fromJSON/serialize (D-14).' };
+      if (key.startsWith('$')) return { level: 'Adapted', notes: 'Native PHP property; exposed on the Carbon* class as a getter (see Carbon* inventory).' };
+      if (key.startsWith('__')) return { level: 'Replaced', notes: 'PHP runtime hook (serialization/state); replaced by toJSON/fromJSON/serialize (D-14).' };
       return { notes: NATIVE_NOTE };
     },
   });

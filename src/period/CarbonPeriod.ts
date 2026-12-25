@@ -24,7 +24,7 @@ import type { LocalSettings, Settings } from '../context/settings.js';
 import { EMPTY_LOCAL } from '../context/settings.js';
 import { isDateObject } from '../parsing/construct.js';
 
-type DateClass = { make(v: unknown, tz?: unknown): CarbonBase | null; parse(v: unknown, tz?: unknown): CarbonBase; now(tz?: unknown): CarbonBase; isMutable(): boolean; prototype: CarbonBase; new (...a: unknown[]): CarbonBase };
+type DateClass = { make(v: unknown, tz?: unknown): CarbonBase | null; parse(v: unknown, tz?: unknown): CarbonBase; now(tz?: unknown): CarbonBase; isMutable(): boolean; prototype: CarbonBase; new (...a: never[]): CarbonBase };
 
 /** Return value of a filter that stops the iteration (Carbon CarbonPeriod::END_ITERATION). */
 export const END_ITERATION: unique symbol = Symbol('CarbonPeriod.END_ITERATION');
@@ -797,7 +797,8 @@ export class CarbonPeriod implements Iterable<CarbonBase> {
 
   // --- internals ----------------------------------------------------------------------------------------
 
-  private _createFilterTuple(callback: PeriodFilter | string, name: string | null): FilterTuple {
+  /** @internal also used by src/serialization */
+  _createFilterTuple(callback: PeriodFilter | string, name: string | null): FilterTuple {
     if (typeof callback === 'string' && callback.startsWith('is')) {
       const method = callback;
       const fn = (date: CarbonBase) => (date as unknown as Record<string, () => unknown>)[method]!();
@@ -808,7 +809,8 @@ export class CarbonPeriod implements Iterable<CarbonBase> {
     return [callback as PeriodFilter, name];
   }
 
-  private _updateInternalState(): void {
+  /** @internal */
+  _updateInternalState(): void {
     if (!this.hasFilter(END_DATE_FILTER)) this._end = null;
     if (!this.hasFilter(RECURRENCES_FILTER)) this._recurrences = null;
   }
@@ -866,7 +868,7 @@ export class CarbonPeriod implements Iterable<CarbonBase> {
   _makeDateTime(value: unknown): CarbonBase | null {
     if (value instanceof CarbonBase) return value;
     if (value !== null && typeof value === 'object' && isDateObject(value)) return this._dateClass.make(value);
-    if (value instanceof WeekDay || value instanceof Month) return new this._dateClass(value, this._tzSetting);
+    if (value instanceof WeekDay || value instanceof Month) return new (this._dateClass as unknown as new (...a: unknown[]) => CarbonBase)(value, this._tzSetting);
     if (typeof value === 'string') {
       const v = value.trim();
       if (!/^P[\dT]/.test(v) && !/^R\d/.test(v) && /[a-z\d]/i.test(v)) return this._dateClass.parse(v, this._tzSetting);

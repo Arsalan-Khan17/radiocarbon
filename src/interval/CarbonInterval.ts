@@ -22,7 +22,7 @@ import {
 } from '../errors/index.js';
 import { Unit } from '../enums/index.js';
 import { CONSTANTS, singularUnit, pluralUnit } from '../core/units/index.js';
-import { fromStringFields, isoDurationFields } from '../core/intervalFields.js';
+import { fromStringFields } from '../core/intervalFields.js';
 import { timelibDiff } from '../core/timelibDiff.js';
 import type { WallInterval } from '../core/wall.js';
 import { scan } from '../parsing/timelib/scanner.js';
@@ -80,7 +80,8 @@ function fractionForMicroseconds(micro: number): number {
   return fraction;
 }
 
-const MAX_INT = 0x7fffffffffffffff;
+// PHP_INT_MAX as PHP compares it with a float (int → float): exactly 2^63
+const MAX_INT = 2 ** 63;
 function assertSafeForInteger(name: string, value: number): void {
   if (value && !Number.isInteger(value) && (value >= MAX_INT || value <= -MAX_INT)) {
     throw new OutOfRangeError(`${name} must be between ${-MAX_INT} and ${MAX_INT}, ${value} given`);
@@ -328,7 +329,7 @@ export class CarbonInterval {
       parts[last] = (parts[last] as string).padEnd(pad[2] === 'v' ? 3 : 6, '0');
       rest = parts.join(pad[1] as string);
     }
-    for (const expected of [...format]) {
+    for (const expected of format) {
       const next = [...rest][0] ?? '';
       const unit = formats[expected];
       if (unit) {

@@ -34,7 +34,7 @@ export function setFallbackLocale(locale: string): void {
     if (m && preferred[m[1] as string] !== undefined) continue;
     fallbackMessages[key] = value;
   }
-  t.setMessages(preferredLocale, { ...(t.getMessages(locale) ?? {}), ...fallbackMessages, ...preferred } as never);
+  t.setMessages(preferredLocale, { ...t.getMessages(locale), ...fallbackMessages, ...preferred } as never);
 }
 
 export function getFallbackLocale(): string | null {

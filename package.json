@@ -1,7 +1,8 @@
 {
   "name": "radiocarbon",
-  "version": "0.6.0",
-  "description": "A TypeScript port of Laravel Carbon 3.x, built on the Temporal API",
+  "version": "1.0.0-rc.1",
+  "description": "Carbon, the PHP date library used by Laravel, ported to TypeScript and built on the Temporal API",
+  "keywords": ["carbon", "laravel", "php", "date", "time", "datetime", "timezone", "temporal", "i18n", "diffForHumans", "moment", "typescript"],
   "license": "MIT",
   "type": "module",
   "sideEffects": [
@@ -96,7 +97,9 @@
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json && node tools/locales/build-locale-modules.mjs",
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src tools tests examples",
     "test": "vitest run",
+    "test:browser": "vitest run -c vitest.browser.config.ts",
     "test:engine-js-temporal": "RADIOCARBON_ENGINE=js-temporal vitest run",
     "codegen": "node tools/codegen/generate.mjs",
     "codegen:check": "node tools/codegen/generate.mjs --check",
@@ -104,7 +107,7 @@
     "inventory": "php tools/carbon-reference/dump-api.php > tools/carbon-reference/api-dump.json && node tools/inventory/generate-inventory.mjs",
     "fixtures:cases": "node tools/fixtures/build-cases.mjs",
     "fixtures:classify": "vitest run tests/compatibility/runner.test.ts; node tools/fixtures/prune-members.mjs && node tools/fixtures/classify-divergences.mjs",
-    "check": "tsc --noEmit -p . && node tools/codegen/generate.mjs --check && vitest run",
+    "check": "tsc --noEmit -p . && oxlint --deny-warnings src tools tests examples && node tools/codegen/generate.mjs --check && vitest run",
     "prepare": "npm run build",
     "examples": "node tools/release/run-examples.mjs",
     "check:package": "node tools/release/check-package.mjs",
@@ -118,6 +121,9 @@
   "devDependencies": {
     "@js-temporal/polyfill": "0.5.1",
     "@types/node": "26.6.12",
+    "@vitest/browser-playwright": "5.1.2",
+    "oxlint": "1.99.0",
+    "playwright": "1.66.1",
     "tsup": "9.0.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
@@ -127,6 +133,9 @@
     "url": "git+https://github.com/Arsalan-Khan17/radiocarbon.git"
   },
   "homepage": "https://github.com/Arsalan-Khan17/radiocarbon#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "bugs": {
     "url": "https://github.com/Arsalan-Khan17/radiocarbon/issues"
   },

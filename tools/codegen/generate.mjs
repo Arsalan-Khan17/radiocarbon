@@ -17,7 +17,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const dump = JSON.parse(readFileSync(join(ROOT, 'tools/carbon-reference/api-dump.json'), 'utf8'));
 const cls = dump.classes['Carbon\\CarbonImmutable'];
-const realNames = new Set(cls.methods.map((m) => m.name));
 const magic = cls.magic_methods.filter((m) => !m.shadowed_by_real_method && !m.static);
 
 // Names implemented by hand-written method groups (not generated)

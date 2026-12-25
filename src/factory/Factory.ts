@@ -172,7 +172,7 @@ export class Factory {
 
   macro(name: string, macro: MacroFunction | null): void {
     if (macro !== null) macroHooks.installDateMacro?.(name);
-    const macros = { ...(this._settings.macros ?? {}) };
+    const macros = { ...this._settings.macros };
     macros[name] = macro;
     this.mergeSettings({ macros });
   }
@@ -188,7 +188,7 @@ export class Factory {
 
   /** Generic macros run in descending priority order (Carbon krsort), then registration order. */
   genericMacro(macro: MacroFunction, priority = 0): void {
-    const generic: Record<number, MacroFunction[]> = { ...((this._settings.genericMacros as Record<number, MacroFunction[]> | null) ?? {}) };
+    const generic: Record<number, MacroFunction[]> = { ...(this._settings.genericMacros as Record<number, MacroFunction[]> | null) };
     generic[priority] = [...(generic[priority] ?? []), macro];
     this.mergeSettings({ genericMacros: generic });
   }

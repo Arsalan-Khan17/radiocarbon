@@ -2,7 +2,7 @@
 
 The running record of the project, one entry per milestone, newest first. Anyone picking up the work (human or agent) should be able to continue from this file alone. Each entry states what was done, what was verified and how, what was **not** done, open decisions, and exact next steps.
 
-Project: TypeScript port of Laravel Carbon 3.x. Specification: [`plan.md`](plan.md).
+Project: TypeScript port of Carbon 3.x (the PHP date library Laravel uses). Specification: [`plan.md`](plan.md).
 Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.lock`).
 
 ---
@@ -17,6 +17,72 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M4 Localization | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
 | M5 Advanced Carbon features | **Complete — approved 2026-12-25, released as v0.5.0** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
 | M6 Compatibility and release | **Complete — approved 2026-12-25, released as v0.6.0** | 2026-12-25 | [below](#m6--compatibility-and-release-2026-12-25) |
+| M7 Hardening and 1.0.0-rc.1 | **Complete — awaiting review** (not merged, not tagged, not published) | 2026-12-25 | [below](#m7--hardening-and-100-rc1-2026-12-25) |
+
+---
+
+## M7 — Hardening and 1.0.0-rc.1 (2026-12-25)
+
+Branch `m7-hardening` (from `main` at `v0.6.0`). Covers the three open items from the v0.6.0 review (untested members, browser and Safari testing, linting) and the release-candidate preparation the owner asked for. Work items 1 and 2 were done by two parallel subagents; I re-ran and checked their results before accepting them.
+
+### What was built
+
+| Area | Files |
+|---|---|
+| Tests for the 80 untested members | `tests/unit/untested-members.test.ts` (33 tests), expected values measured with `tools/research/probe-untested.php` → `probe-untested.out.json` |
+| Browser tests | `vitest.browser.config.ts` (Playwright: Chromium, Firefox, WebKit), `tests/browser/*` (native and polyfill suites, engine probe), CI job `browser` |
+| Linting | `oxlint` 1.99.0, `.oxlintrc.json`, `npm run lint` (also in `npm run check` and CI); decision D-25 |
+| Release | `version` 1.0.0-rc.1, description and keywords, `publishConfig.access`, `.github/workflows/release.yml` (tag-triggered, npm trusted publishing, prereleases to `next`) |
+| README | Rewritten for npm, using `Carbon`: credits to Carbon (Brian Nesbitt, kylekatarnls), Laravel's use of it, absolute links; every output is checked by `tests/unit/readme-examples.test.ts` (20 tests) |
+
+### Verification (measured on this machine)
+
+- **Type check:** `tsc` passes.
+- **Lint:** `oxlint` reports 0 warnings.
+- **Generated code:** codegen check up to date.
+- **Unit and fixture tests:** 14 files / 178 tests passing on the default engine and on `@js-temporal/polyfill`.
+- **Browsers:** 9 files / 126 tests passing in Chromium 161, Firefox 162 and WebKit 27.2. All three have a native Temporal that passes the probe (`engineName()` = `native`).
+- **Fixtures:** 50,636 cases; **50,494 identical**. The classifier accounts for all 142 differences.
+- **Coverage:** 2,854 members. 2,713 (95.1%) are PHP-checked, 141 are checked by unit tests only, and **0 are untested** (`tools/release/coverage.mjs`).
+- **Package check:** ESM, CJS, bundle, and TypeScript 5/7 consumers pass; `arethetypeswrong` finds no problems; the examples run.
+
+### Bugs found and fixed
+
+- **Translator** (found by the coverage work):
+  - `setFallbackLocales()` loaded the fallback's messages into the translator; Symfony does not.
+  - `getFromCatalogue()` rejected a `MessageCatalogue`.
+  - 18 statics lacked type declarations.
+- **Parser** (found by the linter):
+  - timelib's `timetiny24` (`'t' hour24`) was defined but never registered, so `"t10"` and `"2026-06-15T10"` threw. They are now parsed as in PHP.
+  - The shared `time24` action now reads minutes only after `:` or `.`, as timelib does.
+  - `dateshortwithtime(short|long)` read seconds after `.` and ignored a trailing zone. timelib reads seconds only after `:` and parses the rest as a zone, so `"Sept 22 04.08.37"` fails in PHP. Zone errors inside a token are now reported at the token's start.
+  - 16 new corpus cases cover these.
+- **Types:** error classes were values only, so `catch (e) { e as InvalidFormatError }` did not type-check. Type aliases were added.
+- **README examples** (found by `tsc` on the README test):
+  - `nthOfMonth()` returns `false` when there is no such day; the examples now show both cases.
+  - The `catch` example narrows with `instanceof` before reading `code`.
+
+### Documented differences added
+
+- §5 row 32 / D-24 #15: `CarbonImmutable::setLocalTranslator()` changes the receiver in PHP. It returns a copy here.
+- §5 row 33 / D-24 #16: `FactoryImmutable::setClassName(Carbon::class)->now()` throws a `TypeError` in PHP. It returns a `Carbon` here.
+
+Both were measured by me in PHP 8.5.13 and in the TS build.
+
+### Not done
+
+- Nothing is merged to `main`, tagged or published.
+- The polyfills are still not run against test262.
+- Browser versions other than the three measured above are untested.
+
+### Next steps (owner)
+
+1. Review, then merge `m7-hardening` to `main` and tag `v1.0.0-rc.1`.
+2. **First publish (by hand).** npm can only configure a trusted publisher for a package that already exists, so the first version cannot come from CI. From a clean checkout of the tag:
+   `npm ci && npm run build && npm login && npm publish --tag next --access public`
+   This version will have no provenance attestation.
+3. **Connect the workflow.** On npmjs.com, open package settings → Trusted publisher → GitHub Actions, and enter owner `Arsalan-Khan17`, repository `radiocarbon`, workflow `release.yml`. From then on, pushing a `v*` tag publishes from CI with provenance, and no token is stored anywhere.
+4. Collect feedback on rc.1, then release `1.0.0` (same workflow; versions without a `-` go to `latest`).
 
 ---
 

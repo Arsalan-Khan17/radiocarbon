@@ -10,7 +10,7 @@ import { CarbonBase } from '../CarbonBase.js';
 import { InvalidArgumentError, InvalidIntervalError, UnitError, UnsupportedUnitError, InvalidFormatError } from '../../errors/index.js';
 import { OverflowMode, Unit } from '../../enums/index.js';
 import { getOverflowMode } from './units.js';
-import { addWall, subWall, fromEpochNs, type WallInterval } from '../../core/wall.js';
+import { addWall, subWall, type WallInterval } from '../../core/wall.js';
 import { fromStringFields, getNumberAsString, isoDurationFields, toWallInterval, type IntervalFields } from '../../core/intervalFields.js';
 import { singularUnit } from '../../core/units/index.js';
 import { T } from '../../engine/index.js';

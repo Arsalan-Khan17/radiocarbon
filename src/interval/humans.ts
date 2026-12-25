@@ -4,6 +4,7 @@
  */
 import { CarbonInterval } from './CarbonInterval.js';
 import { Translator } from '../i18n/Translator.js';
+import type { Language } from '../i18n/Language.js';
 import { translateWith, translationMessageWith, factoryTranslator } from '../carbon/methods/localization.js';
 import { FactoryImmutable } from '../factory/Factory.js';
 import { CONSTANTS } from '../core/units/index.js';
@@ -36,6 +37,25 @@ declare module './CarbonInterval.js' {
     function setLocale(locale: string): void;
     function getTranslator(): Translator;
     function setTranslator(translator: Translator): void;
+    // shared statics installed at runtime by installSharedStatics() (Carbon Traits/Options + Localization)
+    function setFallbackLocale(locale: string): void;
+    function getFallbackLocale(): string | null;
+    function executeWithLocale<T>(locale: string, fn: (newLocale: string | false, translator: Translator) => T): T;
+    function localeHasShortUnits(locale: string): boolean;
+    function localeHasDiffSyntax(locale: string): boolean;
+    function localeHasDiffOneDayWords(locale: string): boolean;
+    function localeHasDiffTwoDayWords(locale: string): boolean;
+    function localeHasPeriodSyntax(locale: string): boolean;
+    function getAvailableLocales(): string[];
+    function getAvailableLocalesInfo(): Record<string, Language>;
+    function translateWith(translator: Translator, key: string, parameters?: Params, number?: number | string | null): string;
+    function getTranslationMessageWith(translator: Translator, key: string, locale?: string | null, defaultValue?: unknown): unknown;
+    function translateTimeString(timeString: string, from?: string | null, to?: string | null, mode?: number): string;
+    function isStrictModeEnabled(): boolean;
+    function shouldOverflowMonths(): boolean;
+    function shouldOverflowYears(): boolean;
+    function getHumanDiffOptions(): number;
+    function resetToStringFormat(): void;
     /** Interval from a localized string (units translated to English first). */
     function parseFromLocale(interval: string, locale?: string | null): CarbonInterval;
   }

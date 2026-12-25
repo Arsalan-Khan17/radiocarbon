@@ -1,0 +1,447 @@
+{
+    "diffAsDuration": {
+        "negative": false,
+        "seconds": 191229,
+        "nanoseconds": 250000000
+    },
+    "diffAsDurationNeg": {
+        "negative": true,
+        "seconds": 191229,
+        "nanoseconds": 250000000
+    },
+    "diffAsDurationAbs": {
+        "negative": false,
+        "seconds": 191229,
+        "nanoseconds": 250000000
+    },
+    "diffAsDurationTz": {
+        "negative": false,
+        "seconds": 25200,
+        "nanoseconds": 0
+    },
+    "diffFilteredQuarterHours": 5,
+    "diffFilteredNeg": -5,
+    "diffFilteredAbs": 5,
+    "diffFilteredDays": 2,
+    "diffInDaysFiltered": 4,
+    "diffInDaysFilteredNeg": -2,
+    "diffInDaysFilteredAbs": 2,
+    "diffInHoursFiltered": 16,
+    "diffInHoursFilteredNow": 6,
+    "toDateTime": [
+        "DateTime",
+        "2026-06-15 10:20:30.123456 Asia/Karachi +05:00"
+    ],
+    "toDateTimeImmutable": [
+        "DateTimeImmutable",
+        "2026-06-15 10:20:30.123456 Asia/Karachi +05:00"
+    ],
+    "cleanupDumpProperties": [
+        "Carbon\\CarbonImmutable",
+        true
+    ],
+    "executeWithLocale": [
+        "fr",
+        "2 ans",
+        "fr",
+        "lundi"
+    ],
+    "executeWithLocaleAfter": "en",
+    "executeWithLocaleUnknown": false,
+    "executeWithLocaleEnGb": "en_GB",
+    "executeWithLocaleInterval": [
+        "de",
+        "3 Stunden"
+    ],
+    "executeWithLocalePeriod": "es",
+    "getTranslationMessageWith": [
+        "février",
+        null,
+        null,
+        "dflt",
+        ":count an|:count ans"
+    ],
+    "translateWith": [
+        "3 ans",
+        "1 an",
+        "il y a 2 jours",
+        "nope",
+        "3 أيام"
+    ],
+    "translateWithInterval": "2 Stunden",
+    "translateWithPeriod": "2 mal",
+    "getTranslationMessageWithInterval": ":count Stunde|:count Stunden",
+    "resetToStringFormat": [
+        "15/06/2026",
+        "2026-06-15 10:20:30"
+    ],
+    "resetToStringFormatInterval": "2026-06-15 10:20:30",
+    "frOnlyKeys": [
+        "millennium",
+        "a_millennium",
+        "century",
+        "a_century",
+        "decade",
+        "a_decade"
+    ],
+    "setFallbackLocale": [
+        null,
+        "en"
+    ],
+    "setFallbackLocale2": [
+        "fr",
+        [
+            "fr"
+        ],
+        "ein Tag|1 Tage",
+        "einmal|2 mal"
+    ],
+    "setFallbackLocaleFresh": [
+        null,
+        "millennium",
+        false,
+        "fr",
+        [
+            "fr"
+        ],
+        "2 millénaires",
+        ":count millénaire|:count millénaires",
+        ":count Jahr|:count Jahre",
+        false,
+        "2000 Jahre zuvor",
+        "2000 Jahre"
+    ],
+    "setLocalTranslator": [
+        "lundi",
+        "fr",
+        true,
+        true,
+        true
+    ],
+    "setLocalTranslatorMutable": [
+        "Montag",
+        true,
+        "de"
+    ],
+    "setLocalTranslatorInterval": [
+        "2 heures",
+        true,
+        true
+    ],
+    "setLocalTranslatorPeriod": [
+        "Every 1 day from 2026-01-01 to 2026-01-03",
+        true
+    ],
+    "setLocalTranslatorPeriodImmutable": [
+        "Every 1 day from 2026-01-01 to 2026-01-03",
+        true,
+        "Every 1 day from 2026-01-01 to 2026-01-03"
+    ],
+    "setTranslator": [
+        true,
+        true,
+        "Montag",
+        "Montag",
+        true,
+        "de"
+    ],
+    "setTranslatorInterval": [
+        true,
+        "2 jours"
+    ],
+    "setTranslatorPeriod": [
+        true,
+        "Tous les 1 jour de 2026-01-01 à 2026-01-03"
+    ],
+    "setCascadeFactors": [
+        "2 days 1 hour",
+        "2 days 4 hours",
+        5,
+        2.4
+    ],
+    "cascadeDefaults": [
+        {
+            "milliseconds": [
+                1000,
+                "microseconds"
+            ],
+            "seconds": [
+                1000,
+                "milliseconds"
+            ],
+            "minutes": [
+                60,
+                "seconds"
+            ],
+            "hours": [
+                60,
+                "minutes"
+            ],
+            "dayz": [
+                24,
+                "hours"
+            ],
+            "weeks": [
+                7,
+                "dayz"
+            ],
+            "months": [
+                4,
+                "weeks"
+            ],
+            "years": [
+                12,
+                "months"
+            ]
+        },
+        "1 day 9 hours"
+    ],
+    "enableFloatSetters": [
+        [
+            2,
+            0
+        ],
+        [
+            2,
+            30,
+            0
+        ],
+        [
+            1,
+            6,
+            0
+        ],
+        [
+            1,
+            0,
+            0
+        ],
+        [
+            2,
+            0
+        ]
+    ],
+    "setStep": [
+        true,
+        "Mon 2026-06-22 08:00",
+        "Thu 2026-06-18 08:00",
+        "Fri 2026-06-19",
+        "Sat 2026-06-20",
+        null
+    ],
+    "setStepPeriod": [
+        "Thu 18",
+        "Fri 19",
+        "Mon 22",
+        "Tue 23",
+        "Wed 24"
+    ],
+    "forEach": [
+        "2026-01-30:Carbon\\Carbon",
+        "2026-01-31:Carbon\\Carbon",
+        "2026-02-01:Carbon\\Carbon",
+        "2026-02-02:Carbon\\Carbon"
+    ],
+    "forEachImmutable": [
+        "2026-01-30:Carbon\\CarbonImmutable",
+        "2026-02-01:Carbon\\CarbonImmutable",
+        "2026-02-03:Carbon\\CarbonImmutable"
+    ],
+    "filters": [
+        [
+            [
+                [
+                    "Carbon\\CarbonPeriod",
+                    "filterEndDate"
+                ],
+                null
+            ]
+        ],
+        [
+            [
+                true,
+                "wd"
+            ]
+        ],
+        true,
+        [
+            "06-12",
+            "06-15",
+            "06-16",
+            "06-17",
+            "06-18",
+            "06-19"
+        ],
+        true,
+        false
+    ],
+    "filtersImmutable": [
+        1,
+        1,
+        [
+            "06-12",
+            "06-14",
+            "06-16",
+            "06-18"
+        ],
+        false,
+        [
+            "06-12",
+            "06-13",
+            "06-14",
+            "06-15",
+            "06-16"
+        ]
+    ],
+    "getIterator": [
+        "Generator",
+        "0=01-01",
+        "1=01-02",
+        "2=01-03"
+    ],
+    "setDateClass": [
+        [
+            "Carbon\\Carbon",
+            "Carbon\\Carbon",
+            false
+        ],
+        true,
+        "Carbon\\CarbonImmutable",
+        "Carbon\\CarbonImmutable",
+        true
+    ],
+    "setDateClassImmutable": [
+        false,
+        "Carbon\\CarbonImmutable",
+        "Carbon\\Carbon",
+        "Carbon\\Carbon",
+        false,
+        "Carbon\\CarbonImmutable"
+    ],
+    "setDateClassBad": {
+        "error": "NotACarbonClassException",
+        "message": "Given class does not implement Carbon\\CarbonInterface: DateTime\nBehavior can be unpredictable and unsecure (in particular if you are unserializing data from a source you can't fully trust)\nBut if you're sure you want to allow it use $result = NotACarbonClassException::allow(static fn () => ...)"
+    },
+    "toDatePeriod": [
+        "DatePeriod",
+        [
+            "DateTime 2026-01-01 10:00",
+            "DateTime 2026-01-02 10:00",
+            "DateTime 2026-01-03 10:00"
+        ],
+        "1"
+    ],
+    "humanDiffOptions": [
+        0,
+        1,
+        "1 second before",
+        3,
+        "1 second before",
+        2,
+        0,
+        "0 seconds before",
+        0
+    ],
+    "settings": [
+        {
+            "locale": "fr"
+        },
+        {
+            "locale": "de",
+            "timezone": "Asia/Karachi"
+        },
+        [
+            "Asia/Karachi",
+            "de",
+            "Montag"
+        ],
+        true,
+        {
+            "strictMode": false
+        },
+        [
+            "UTC",
+            "en"
+        ],
+        true,
+        {
+            "strictMode": false,
+            "monthOverflow": false
+        },
+        "2026-02-28"
+    ],
+    "setClassName": [
+        "Carbon\\CarbonImmutable",
+        true,
+        "Carbon\\Carbon",
+        "make:Carbon\\Carbon",
+        "parse:Carbon\\Carbon",
+        "create:Carbon\\Carbon",
+        "now:TypeError"
+    ],
+    "setCurrentClock": [
+        true,
+        true,
+        true,
+        "2000-01-02 03:04:05",
+        true,
+        "2026-06-15 10:20:30"
+    ],
+    "factorySetTranslator": [
+        true,
+        "lundi",
+        "Monday",
+        "fr",
+        "2 ans",
+        "janvier",
+        [
+            "de",
+            "Montag"
+        ],
+        "fr",
+        "en"
+    ],
+    "setWeekendDays": [
+        [
+            5,
+            6
+        ],
+        true,
+        false,
+        false,
+        [
+            6,
+            0
+        ],
+        "2026-06-21"
+    ],
+    "getFromCatalogue": [
+        "janvier",
+        ":count an|:count ans",
+        "nope",
+        "nope"
+    ],
+    "setFallbackLocales": [
+        [],
+        "year",
+        [
+            "de"
+        ],
+        "year",
+        "Hi"
+    ],
+    "setTranslations": [
+        true,
+        "Custom !",
+        "3 yrs",
+        "3 months",
+        "3 yrs"
+    ],
+    "setDirectories": [
+        1,
+        true,
+        [],
+        null,
+        "en"
+    ]
+}
