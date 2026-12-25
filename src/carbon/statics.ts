@@ -20,6 +20,7 @@ import * as L from './localeStatics.js';
 import { mixinMacros, macroContext, type MacroFunction } from '../macros/core.js';
 import { callStaticMacro } from './methods/macros.js';
 import { dateFromSerialized } from '../serialization/index.js';
+import { getTimeFormatByPrecision } from './methods/format.js';
 import { Translator } from '../i18n/Translator.js';
 import { Language } from '../i18n/Language.js';
 
@@ -413,6 +414,23 @@ export abstract class CarbonStatics extends CarbonBaseWithConstants {
     }
   }
 
+  /** Carbon getTimeFormatByPrecision(): 'H:i', 'H:i:s', 'H:i:s.v' or 'H:i:s.u'. */
+  static getTimeFormatByPrecision(unitPrecision: string): string {
+    return getTimeFormatByPrecision(unitPrecision);
+  }
+
+  /** First day of the week (0 = Sunday) of the locale (default: the current one). */
+  static getWeekStartsAt(locale: string | null = null): number {
+    const translator = locale ? Translator.get(locale) : L.activeTranslator();
+    return Math.trunc(Number(L.translationMessageWith(translator, 'first_day_of_week')));
+  }
+
+  /** Last day of the week (0 = Sunday) of the locale. */
+  static getWeekEndsAt(locale: string | null = null): number {
+    const start = (this as unknown as typeof CarbonStatics).getWeekStartsAt(locale);
+    return (7 + (-1 % 7) + start) % 7;
+  }
+
   // --- serialization (D-14) ----------------------------------------------------------------
 
   /** Restores a value from serialize() (JSON envelope) or from PHP serialize() of a Carbon object. */
@@ -483,6 +501,14 @@ export abstract class CarbonStatics extends CarbonBaseWithConstants {
   /** Run callback with a temporary test now (restored afterwards, also on throw/reject). */
   static withTestNow<T>(testNow: TestNowInput, callback: () => T): T {
     return FactoryImmutable.getDefaultInstance().withTestNow(testNow, callback);
+  }
+
+  /**
+   * Sets a test now and makes its timezone the default one (Carbon setTestNowAndTimezone); null
+   * restores the default timezone that was in place before.
+   */
+  static setTestNowAndTimezone(...args: [testNow?: TestNowInput, timezone?: TimeZoneInput | null]): void {
+    FactoryImmutable.getDefaultInstance().setTestNowAndTimezone(...args);
   }
 
   /** Async in JS (D-15): advances the test clock when one is set, else waits. */

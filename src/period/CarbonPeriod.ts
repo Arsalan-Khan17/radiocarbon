@@ -11,6 +11,7 @@
 import { CarbonBase } from '../carbon/CarbonBase.js';
 import { assertMacroName, bindMacroContext, installShim, mixinMacros, type MacroFunction } from '../macros/core.js';
 import { registry } from '../carbon/registry.js';
+import { currentClock } from '../context/clock.js';
 import { CarbonInterval, type IntervalStepFn } from '../interval/CarbonInterval.js';
 import {
   EndlessPeriodError, InvalidCastError, InvalidIntervalError, InvalidPeriodDateError, InvalidPeriodParameterError,
@@ -63,6 +64,8 @@ export class CarbonPeriod implements Iterable<CarbonBase> {
   /** @internal */ _timezone: CarbonTimeZone | null = null;
   /** @internal */ _validation: boolean | typeof END_ITERATION | null = null;
   /** @internal */ _tzSetting: TimeZoneInput | null = null;
+  /** @internal Carbon LocalFactory: the factory active when this object was created. */
+  _clock: unknown = currentClock();
   /** @internal */ _local: LocalSettings = EMPTY_LOCAL;
 
   protected static _defaultDateClass(): DateClass {
@@ -694,6 +697,11 @@ export class CarbonPeriod implements Iterable<CarbonBase> {
   }
 
   toDatePeriod(): this { return this.copy(); }
+
+  /** The factory this object was created through (Carbon getClock()), or null. */
+  getClock(): unknown {
+    return this._clock;
+  }
 
   cast<C>(ctor: { instance(p: CarbonPeriod): C }): C {
     if (typeof ctor?.instance !== 'function') throw new InvalidCastError('The given class has not the instance() method needed to cast the period.');

@@ -23,7 +23,10 @@
     "./dist/locales/*.js",
     "./dist/locales/*.cjs",
     "./dist/data/tz.js",
-    "./dist/data/tz.cjs"
+    "./dist/data/tz.cjs",
+    "./src/testing.ts",
+    "./dist/testing.js",
+    "./dist/testing.cjs"
   ],
   "engines": {
     "node": ">=20"
@@ -48,6 +51,11 @@
       "types": "./dist/data/tz.d.ts",
       "import": "./dist/data/tz.js",
       "require": "./dist/data/tz.cjs"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "require": "./dist/testing.cjs"
     }
   },
   "main": "./dist/index.cjs",

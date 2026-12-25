@@ -12,6 +12,7 @@
  */
 import { getLocaleMessages, availableLocales, isShippedLocale, type Messages } from './registry.js';
 import parentsData from '../data/locale-parents.json' with { type: 'json' };
+import { InvalidArgumentError, UnsupportedOperationError } from '../errors/index.js';
 
 const PARENTS = parentsData as unknown as Record<string, string>;
 const ALIASES: Record<string, string> = { me: 'sr_Latn_ME', scr: 'sh' };
@@ -25,6 +26,34 @@ export function normalizeLocale(locale: string): string {
     if (upper === 'YUE' || upper === 'ISO' || upper.length <= REGION_CODE_LENGTH) return `_${upper}`;
     return `_${part[0]?.toUpperCase()}${part.slice(1)}`;
   });
+}
+
+export const BUILTIN_DIRECTORY = 'radiocarbon:builtin';
+
+type NodeFs = { readFileSync(p: string, e: string): string; existsSync(p: string): boolean; readdirSync(p: string): string[]; statSync(p: string): { isDirectory(): boolean } };
+function nodeFs(): NodeFs | null {
+  const proc = (globalThis as { process?: { getBuiltinModule?: (m: string) => unknown } }).process;
+  return (proc?.getBuiltinModule?.('node:fs') as NodeFs | undefined) ?? null;
+}
+function assertDirectory(dir: string): void {
+  const fs = nodeFs();
+  if (!fs) throw new UnsupportedOperationError('Locale directories are read from the file system (Node only); use registerLocale() or setLocaleLoader() instead.');
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) throw new InvalidArgumentError(`Locale directory not found: ${dir}`);
+}
+/** `<dir>/<locale>.json`: either {locale, messages} (radiocarbon locale data) or a messages object. */
+function readLocaleFile(dir: string, locale: string): Messages | null {
+  const fs = nodeFs();
+  const file = `${dir.replace(/[\\/]+$/, '')}/${locale}.json`;
+  if (!fs || !/^[A-Za-z0-9_@-]+$/.test(locale) || !fs.existsSync(file)) return null;
+  const parsed = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>;
+  const messages = parsed.messages && typeof parsed.messages === 'object' ? (parsed.messages as Record<string, unknown>) : parsed;
+  return flattenMessages(messages);
+}
+function listLocaleFiles(dir: string, prefix: string): string[] {
+  const fs = nodeFs();
+  if (!fs || !fs.existsSync(dir)) return [];
+  const base = dir.replace(/[\\/]+$/, '');
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f.startsWith(prefix)).sort().map((f) => `${base}/${f}`);
 }
 
 /** Carbon setLocale('auto'): the runtime's default locale (PHP: setlocale(LC_TIME)), best Carbon match. */
@@ -227,12 +256,59 @@ export class Translator {
     return t;
   }
 
+  /** Locale sources in search order (Carbon "directories"): the built-in data, then JSON folders. */
+  #directories: string[] = [BUILTIN_DIRECTORY];
+
   #load(locale: string): boolean {
     if (this.#messages.has(locale)) return true;
-    const data = getLocaleMessages(locale);
-    if (!data) return false;
-    this.#messages.set(locale, { ...data });
-    return true;
+    for (const dir of this.#directories) {
+      const data = dir === BUILTIN_DIRECTORY ? getLocaleMessages(locale) : readLocaleFile(dir, locale);
+      if (data) {
+        this.#messages.set(locale, { ...data });
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Carbon getDirectories(): where locales are looked up, in order. `radiocarbon:builtin` is the
+   * package's own data; other entries are folders of `<locale>.json` files (Node only).
+   */
+  getDirectories(): string[] {
+    return [...this.#directories];
+  }
+
+  setDirectories(directories: string[]): this {
+    for (const d of directories) if (d !== BUILTIN_DIRECTORY) assertDirectory(d);
+    this.#directories = [...directories];
+    return this;
+  }
+
+  addDirectory(directory: string): this {
+    if (directory !== BUILTIN_DIRECTORY) assertDirectory(directory);
+    this.#directories.push(directory);
+    return this;
+  }
+
+  removeDirectory(directory: string): this {
+    this.#directories = this.#directories.filter((d) => d !== directory);
+    return this;
+  }
+
+  /** Carbon getLocalesFiles(): the locale files of the directories (built-in ids as `radiocarbon:builtin/<id>`). */
+  getLocalesFiles(prefix = ''): string[] {
+    const out: string[] = [];
+    for (const dir of this.#directories) {
+      if (dir === BUILTIN_DIRECTORY) out.push(...availableLocales(prefix).map((id) => `${BUILTIN_DIRECTORY}/${id}`));
+      else out.push(...listLocaleFiles(dir, prefix));
+    }
+    return out;
+  }
+
+  /** Symfony addResource('array', messages, locale): merges messages into a locale. */
+  addResource(locale: string, messages: Record<string, unknown>): void {
+    this.setMessages(locale, messages as Messages);
   }
 
   getLocale(): string {
@@ -362,7 +438,8 @@ export class Translator {
   }
 
   getAvailableLocales(prefix = ''): string[] {
-    return [...new Set([...availableLocales(prefix), ...[...this.#messages.keys()].filter((l) => l.startsWith(prefix))])];
+    const fromFiles = this.getLocalesFiles(prefix).map((f) => f.slice(f.lastIndexOf('/') + 1).replace(/\.json$/, ''));
+    return [...new Set([...fromFiles, ...[...this.#messages.keys()].filter((l) => l.startsWith(prefix))])];
   }
 }
 

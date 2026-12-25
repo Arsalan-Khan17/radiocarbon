@@ -327,8 +327,7 @@ P.is = function (testerInput) {
   return current.eq(other);
 };
 
-P.isStartOfTime = function () { return false; };
-P.isEndOfTime = function () { return false; };
+// isStartOfTime / isEndOfTime: src/carbon/methods/helpers.ts (flag set by CarbonImmutable.startOfTime()/endOfTime())
 
 P.min = function (date) {
   const other = this._resolveCarbon(date);

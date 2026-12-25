@@ -14,9 +14,75 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M1 Research and specification | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m1--research-and-specification-2026-12-25) |
 | M2 Core date engine | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m2--core-date-engine-2026-12-25) |
 | M3 Advanced date functionality | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m3--advanced-date-functionality-2026-12-25) |
-| M4 Localization | **Complete — awaiting review** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
-| M5 Advanced Carbon features | Not started | — | — |
+| M4 Localization | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
+| M5 Advanced Carbon features | **Complete — awaiting review** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
 | M6 Compatibility and release | Not started | — | — |
+
+---
+
+## M5 — Advanced Carbon features (2026-12-25)
+
+Branch: `m2-core-engine`, pushed to `origin` (https://github.com/Arsalan-Khan17/radiocarbon). `main` still holds M1 only. Commits: `f20e2c5` (macros, serialization, README), `36b3389` (README note), `4dded22` (timezone datasets), and the final M5 commit.
+
+### Requests handled in this session
+
+- The local repository already existed (created in M1). The remote `origin` was added, and `main` and `m2-core-engine` were pushed after a secret scan of the tracked files (none found).
+- `README.md` was rewritten as an installation and usage guide. Every example is executed and type-checked by `tests/unit/readme-examples.test.ts`, and the outputs were cross-checked against PHP when written. Installing from GitHub (`npm install github:Arsalan-Khan17/radiocarbon#m2-core-engine`) was tested in a clean project. The npm section is ready for when the package is published.
+
+### What was built
+
+| Area | Files | Notes |
+|---|---|---|
+| Macros (WP15) | `src/macros/core.ts`, `src/carbon/methods/macros.ts`, statics, interval/period sections | shims on registration, resolved at call time (local → factory → generic); measured on PHP (`tools/research/probe-macros.php`) |
+| Serialization (WP16) | `src/serialization/index.ts` | JSON envelope with `epochNs`; reads PHP `serialize()` of Carbon objects |
+| Test clocks (WP17) | `src/factory/Factory.ts`, `src/testing.ts`, `src/context/clock.ts` | AsyncLocalStorage scopes, `setTestNowAndTimezone`, `handleTestNowClosure`, `radiocarbon/testing` |
+| Timezone datasets (WP18) | `tools/data/extract-tz.php`, `tools/data/build-tz.mjs`, `src/data/tz.json`, `src/timezone/tzdata.ts`, `CarbonTimeZone.ts`, `src/format/php.ts` | `T`/`I` from PHP data; list, location and region methods; `radiocarbon/data/tz` |
+| Remaining members | `src/carbon/methods/helpers.ts`, `CarbonImmutable.ts`, `Translator.ts` | carbonize, cast, getPaddedUnit, time bounds, getClock, week statics, translator directories, debugInfo |
+| Packaging | `package.json` (exports `./testing`, `./data/tz`; `prepare`; repository), `tsconfig.build.json` (`types: []`), `tools/locales/build-locale-modules.mjs` | `.d.ts` no longer needs `@types/node`; the testing wrappers load the main entry |
+
+### Verification (measured on this machine)
+
+- **Fixtures:** 43,760 cases, **43,646 identical**. 114 documented differences: 2 PHP `TypeError` artefacts and 112 timezone-database cases. The database cases break down as:
+  - 98 pre-1970 history of linked zones;
+  - 4 rule changes newer than Node's tzdata 2026c;
+  - 10 for the `Factory` pseudo-zone.
+
+  Every case has its own entry with a reason in `tests/compatibility/known-divergences.json`.
+- **Unit tests:** 133 pass. New files: `macros`, `serialization`, `helpers-clock`, `clock-async`, `readme-examples`.
+- Same results with `RADIOCARBON_ENGINE=js-temporal`. `npm run check` passes.
+- **Clean-project install of the packed tarball:** ESM, CJS, `radiocarbon/testing` sharing the main entry's clock in both formats, `radiocarbon/data/tz`, and TypeScript consumer types (macro augmentation, `Carbon.FRIDAY`) without `@types/node`.
+- **Inventory check:** 2,949 of 2,951 members present. The 2 remaining are `cleanupDumpProperties`, replaced by `debugInfo()` and the inspect hook.
+- **Bugs found and fixed:**
+  - `isStartOfTime()`/`isEndOfTime()` returned a hardcoded `false` (a spec rule 2 violation left from M2).
+  - `timestamp()` with no argument crashed.
+  - `age()` and `weekNumberInMonth()` were missing.
+  - Carbon constants were untyped.
+  - `.d.ts` files leaked Node types.
+  - `getTransitions()` returned empty abbreviations.
+  - `GMT+0` was treated as an identifier.
+  - A CJS testing entry would have had its own factory.
+- **Sizes:**
+  - `src/data/tz.json` 314,373 B (48 KB gzipped);
+  - packed tarball 2.0 MB (15.2 MB unpacked).
+
+### Deviations decided in M5 (TECHNICAL-DECISIONS D-24 #8–#11)
+
+- `fromSerialized()` restores the exact instant; PHP is one hour off for ambiguous wall times.
+- `startOfTime()`/`endOfTime()` use Temporal's limits.
+- `this` in a static macro call is the class.
+- Macros named like built-ins are rejected (as planned in ARCHITECTURE §7).
+
+### Not done / limitations
+
+- **Generic macros:** they cannot run for arbitrary method names without a shim (`d.anything()`), because JS has no catch-all method hook. They run through `callMacro()` and for registered names.
+- **AsyncLocalStorage:** browsers have none, so concurrent async `withTestNow()` scopes there still share one clock (D-15 documents per-test factories for that case).
+- **Timezone offsets:** they come from the Temporal engine. When its tz database differs from PHP's, offsets differ; on Node 24 this affects 112 cases.
+- **`main` branch:** it still holds M1. Merging `m2-core-engine` into `main` is an owner decision. Until then the README's GitHub install line names the branch.
+- **License:** there is no `LICENSE` file, although `package.json` says MIT. Adding one is left to the owner.
+
+### Next (after review)
+
+M6: compatibility suite expansion (edge cases per inventory family, coverage report), benchmarks, API reference and guides, examples, `d.ts` validation (`attw`/`tsd`), CI, bundle-size report, npm release preparation.
 
 ---
 

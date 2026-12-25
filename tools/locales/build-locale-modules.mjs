@@ -40,3 +40,14 @@ writeFileSync(join(DATA, 'tz.js'), `${tzBody}export {};\n`);
 writeFileSync(join(DATA, 'tz.cjs'), `'use strict';\n${tzBody}`);
 writeFileSync(join(DATA, 'tz.d.ts'), '// Registers the PHP timezone dataset (abbreviations, locations, identifier lists) as a side effect.\nexport {};\n');
 console.log('timezone dataset: dist/data/tz.{json,js,cjs}');
+
+// radiocarbon/testing: wrappers over the main entry, so they share its default factory in ESM and CJS
+// (the same functions as src/testing.ts, whose declarations tsc emits as dist/testing.d.ts)
+const testingBody = (factory) => `
+function travelTo(date) { ${factory}.getDefaultInstance().setTestNow(date); }
+function travelBack() { ${factory}.getDefaultInstance().setTestNow(null); }
+function withTestNow(date, callback) { return ${factory}.getDefaultInstance().withTestNow(date, callback); }
+`;
+writeFileSync(join(ROOT, 'dist/testing.js'), `import { FactoryImmutable } from './index.js';\n${testingBody('FactoryImmutable')}export { travelTo, travelBack, withTestNow };\n`);
+writeFileSync(join(ROOT, 'dist/testing.cjs'), `'use strict';\nconst { FactoryImmutable } = require('./index.cjs');\n${testingBody('FactoryImmutable')}module.exports = { travelTo, travelBack, withTestNow };\n`);
+console.log('testing entry: dist/testing.{js,cjs}');

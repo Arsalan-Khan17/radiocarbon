@@ -122,7 +122,7 @@ Each WP is done only when: code is in place; unit tests cover every public metho
 
 **Milestone 4 exit:** priority locales (en, fr, de, ar, ur, es) at 100% fixture pass. The matrix is published and claims support only where 100% is reached.
 
-### Milestone 5 — Advanced Carbon features
+### Milestone 5 — Advanced Carbon features — **complete 2026-12-25** (see handoff.md)
 
 | WP | Content | Depends on | Size |
 |---|---|---|---|

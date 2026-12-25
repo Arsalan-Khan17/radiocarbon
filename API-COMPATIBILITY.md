@@ -153,6 +153,12 @@ Equivalent family matrices for CarbonInterval and CarbonPeriod are at the top of
 | 20 | Timezone abbreviations with sub-minute offsets (e.g. `AMT` −03:50:40) | supported as fixed offsets | `UnsupportedOperationError` | Temporal offset zones have minute precision |
 | 21 | `locale()` on CarbonImmutable / CarbonPeriodImmutable | mutates the receiver's translator and returns `$this` (measured) | returns a new instance; the receiver keeps its locale | D-24 #7 (immutability) |
 | 22 | Enum `from()` with an unknown value | PHP native `ValueError` | `ValueError`, a subclass of `InvalidArgumentError` | no native equivalent in JS |
+| 23 | Ambiguous wall time restored by `fromSerialized()` | one hour off (measured) | exact (`epochNs`) | D-24 #8 |
+| 24 | `startOfTime()` / `endOfTime()` | years ±1.1×10¹⁸ | Temporal's limits (±271,821 years) | D-24 #9 |
+| 25 | `$this` in a macro called statically | unset | the class | D-24 #10 |
+| 26 | Macro named like a built-in method | accepted, never called | `InvalidArgumentError` | D-24 #11 |
+| 27 | Calling a macro that has no shim (registered only as a generic macro) | `$d->anything()` through `__call` | `d.callMacro('anything')` (JS has no catch-all method hook) | ARCHITECTURE §7 |
+| 28 | UTC offsets where the engine's tz database differs from PHP's (pre-1970 history of linked zones; rule changes newer than the engine's tzdata) | PHP's bundled timezonedb | the Temporal engine's database; abbreviations still match PHP | D-12, D-17; 112 documented fixture cases |
 
 ---
 
@@ -195,7 +201,17 @@ Equivalent family matrices for CarbonInterval and CarbonPeriod are at the top of
 | `translateTimeString`, `parseFromLocale`, `createFromIsoFormat`, `createFromLocaleFormat`, `createFromLocaleIsoFormat`, `CarbonInterval::parseFromLocale` | Implemented, every locale with string names | — |
 | Static localization/options members on CarbonInterval, CarbonPeriod, Factory; `Language`; locale-aware enum `fromName`/`locale`/`singular`/`plural` | Implemented | — |
 
-Members still missing from the inventory (measured with an inventory-vs-prototype check, all outside M4): `mixin`, `hasLocalMacro`, `getLocalMacro` (WP15, M5); `getClock`; `carbonize`, `cast`, `getPaddedUnit`, `getTimeFormatByPrecision`, `getWeekStartsAt`, `getWeekEndsAt`, `startOfTime`, `endOfTime`, `setTestNowAndTimezone`, `handleTestNowClosure`; CarbonTimeZone `getAbbr`, `getAbbreviatedName`, `getLocation`, `listAbbreviations`, `listIdentifiers`, `toRegionTimeZone` (WP18).
+Members still missing from the inventory at the end of M4 (all implemented in M5): `mixin`, `hasLocalMacro`, `getLocalMacro`, `getClock`, `carbonize`, `cast`, `getPaddedUnit`, `getTimeFormatByPrecision`, `getWeekStartsAt`, `getWeekEndsAt`, `startOfTime`, `endOfTime`, `setTestNowAndTimezone`, `handleTestNowClosure`, and CarbonTimeZone `getAbbr`, `getAbbreviatedName`, `getLocation`, `listAbbreviations`, `listIdentifiers`, `toRegionTimeZone`.
+
+**Milestone 5 (2026-12-25):** fixture corpus at **43,760 cases**, of which **43,646 are identical** to PHP Carbon 3.16.1. The 114 documented differences are 2 PHP `TypeError` artefacts (D-24 #6) and 112 timezone-database cases (row 28). The two `T` = `PKT` divergences from M2–M4 are fixed. The new area `timezone` covers 6,310 cases over every zone. The inventory check (every non-omitted member present at runtime) reports **2,949 of 2,951**; the remaining 2 are `cleanupDumpProperties`, replaced as planned by `debugInfo()` and Node's inspect hook.
+
+| Area | Status (M5) | Not yet |
+|---|---|---|
+| Macros: `macro`, `mixin`, `genericMacro`, `hasMacro`, `getMacro`, `resetMacros`, local macros, `callMacro`, `context()`/`this()`, interval and period registries, typing through `CarbonMacros` | Implemented; behaviour measured on PHP | — |
+| Serialization: envelope `serialize()`/`fromSerialized()` (dates, intervals, periods, timezones), PHP `serialize()` input, `toJSON`/`serializeUsing` | Implemented | — |
+| Test clocks: `setTestNow`, `withTestNow` (async-scoped), `setTestNowAndTimezone`, `handleTestNowClosure`, `sleep`, `radiocarbon/testing` | Implemented | — |
+| Timezone datasets: `T`/`I`, `getAbbr`, `getLocation`, `listIdentifiers`, `listAbbreviations`, `toRegionName`/`toRegionTimeZone`, `getTransitions` abbreviations | Implemented, 6,198/6,310 (112 documented database differences) | — |
+| Remaining statics/helpers: `carbonize`, `cast`, `getPaddedUnit`, `getTimeFormatByPrecision`, `getWeekStartsAt`/`EndsAt`, `startOfTime`/`endOfTime`, `getClock`, translator directories, `addResource` | Implemented | — |
 
 ## 6. Locale compatibility matrix
 

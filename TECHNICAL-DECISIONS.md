@@ -208,7 +208,9 @@ Covered by D-03. `endOf*` returns `.999999` in microsecond mode (default) and `.
 
 **Context.** Carbon formats `T` as **`PKT`** for Asia/Karachi. **[measured]** `Intl.DateTimeFormat` short names give **`GMT+5`** for Karachi but **`BST`** for London. **[measured]** Temporal exposes no abbreviations. `listAbbreviations()`, `getLocation()` and `listIdentifiers(PER_COUNTRY)` need tzdata tables that JS hosts do not expose.
 
-**Decision.**
+**As implemented (Milestone 5).** `tools/data/extract-tz.php` (PHP 8.5.13, timezonedb 2026.6) → `tools/data/tz-raw.json` (not committed, 1.1 MB) → `tools/data/build-tz.mjs` → `src/data/tz.json` (314 KB measured, 48 KB gzipped). It holds abbreviation + DST flag by instant for 598 zones (148 aliases deduplicated), the repeating rule after 2037 keyed by offset, PHP's abbreviation list, locations, identifier groups and the `timezone_name_from_abbr('', offset, dst)` table. Node loads it on first use (`dist/data/tz.json`). Other runtimes use `import 'radiocarbon/data/tz'`, which writes to a `globalThis` registry. Without it, `T` falls back to Intl and the list/location methods throw `UnsupportedOperationError`. Offsets always come from the Temporal engine; when the engine's tz database differs from PHP's (Node 24: tzdata 2026c vs 2026.6; backzone history), offsets differ while abbreviations match. These cases are documented one by one in the `timezone` fixture area.
+
+**Original decision.**
 - `tools/data/extract-tz.php` generates `data/tz-abbreviations.json`: zone → list of (from-instant, abbr, offset, isDst), from PHP `getTransitions()`, compacted. It also generates `data/tz-locations.json` from `getLocation()` and `listIdentifiers(PER_COUNTRY)`.
 - These ship as **separate optional entry points** (`radiocarbon/data/tz-abbreviations`, `radiocarbon/data/tz-locations`). Without them, `format('T')` falls back to Intl short names, and the docs list the divergence. `getLocation()`/`listAbbreviations()` throw `UnsupportedOperationError`. They never return fabricated data.
 - Dataset sizes are to be measured in M2. They are not estimated here.
@@ -238,6 +240,10 @@ Covered by D-03. `endOf*` returns `.999999` in microsecond mode (default) and `.
 
 ## D-14 Serialization
 
+**As implemented (Milestone 5).** The envelope keeps what Carbon's `__serialize()` keeps: the wall date with µs, timezone type and name, and the locale only with a local translator. It adds `epochNs` (exact restore, D-24 #8) and the class name. Settings are not serialized, matching Carbon. Values that are functions (a closure filter on a period, a stepped interval) make `serialize()` throw instead of being dropped. `fromSerialized()` also reads PHP `serialize()` strings of `Carbon\Carbon` / `Carbon\CarbonImmutable`, as PHP does: it refuses another class. Intervals, periods and timezones get the same envelope (PHP only has its native `serialize()` for them).
+
+**Original decision.**
+
 - `toJSON()` follows Carbon: by default the ISO 8601 UTC string with microseconds, e.g. **[measured]** `"2026-01-01T10:00:00.123456Z"`. It is overridable per factory/instance (`toJsonFormat`/`serializeUsing`).
 - `serialize()` / `Carbon.fromSerialized()` (TS format): a versioned JSON envelope `{ "$carbon": 1, "epochNs": "…", "tz": "Asia/Karachi", "locale": "en", "class": "Carbon" | "CarbonImmutable", "settings": {...} }`. It is lossless for the instant (ns), tz id and locale.
 - PHP `serialize()` byte strings and `__set_state` are not supported (Replaced; see inventory).
@@ -246,6 +252,10 @@ Covered by D-03. `endOf*` returns `.999999` in microsecond mode (default) and `.
 ---
 
 ## D-15 Test clocks: scoped, async-aware
+
+**As implemented (Milestone 5).** `withTestNow()` runs the callback in an `AsyncLocalStorage` scope when the runtime has one (Node, Bun, Deno; `process.getBuiltinModule('node:async_hooks')`). Concurrent async callbacks keep their own clock, and a `setTestNow()` inside a scope changes that scope only. Elsewhere the value is set and restored. `setTestNowAndTimezone()` ports Carbon's default-timezone switching, measured in §7 of measured-behaviours. `sleep()` is async and advances a frozen clock. `radiocarbon/testing` is a thin wrapper over the main entry (`travelTo`, `travelBack`, `withTestNow`), so it shares the default factory in both ESM and CJS.
+
+**Original decision.**
 
 - The clock abstraction is `interface Clock { now(): Temporal.Instant }`. Factories hold a clock. `setTestNow` sets a frozen or callback clock on the active factory.
 - `withTestNow(date, fn)` / `factory.withTestNow` scope the change and restore it in `finally`. When `fn` returns a promise, the scope lasts until it settles.
@@ -364,6 +374,10 @@ Each one was found by reading Carbon 3.16.1 source and/or measuring it, and is r
 
 | 6 | `CarbonPeriod::equalTo()` against a period without an end date raises a PHP `TypeError` (`Carbon::eq(null)`) | returns `false` | PHP type-system artefact |
 | 7 | `locale()` on `CarbonImmutable` and `CarbonPeriodImmutable` assigns the translator on the receiver and returns `$this` (measured: `$d === $d->locale('fr')`, and `$d->dayName` becomes French) | returns a copy; the receiver is unchanged. `Carbon` and `CarbonInterval` change in place, as in PHP | Immutability guarantee (spec §3.2), as #4 |
+| 8 | `fromSerialized()` re-parses the wall time, so the second 01:30 of a DST fall-back day comes back one hour early (measured, §6 of measured-behaviours) | the envelope also stores `epochNs`; the instant is restored exactly. PHP-format input is still read like PHP (wall time + zone) | Restoring a different instant is a PHP bug, not Carbon semantics |
+| 9 | `startOfTime()` / `endOfTime()` use years ±1.1×10¹⁸ | the earliest / latest instant Temporal can represent (-271821-04-20T00:00Z, +275760-09-13T00:00Z); `isStartOfTime()` / `isEndOfTime()` behave as in PHP (only the returned value, cleared by any copy) | Temporal's range is ±271,821 years |
+| 10 | Inside a macro called statically, `$this` is unset (PHP binds the closure to the class scope only) | `this` is the class; `Class.context()` is `null` as in PHP | Closest JS equivalent of PHP's static scope |
+| 11 | A macro named like a built-in method is accepted but can never be called | rejected with `InvalidArgumentError` at registration (ARCHITECTURE §7) | Turns a silent no-op into an explicit error |
 
 Reproduced on purpose (Carbon quirks that are well-defined, not bugs to fix): `addUTC*` drops microseconds (`setTimestamp(int)`); `addUTCMicroseconds(1.5)` throws because Carbon re-parses `@ts.µs.5`; negative timestamps apply the µs fraction backwards in that path; `closest()`/`farthest()` return the argument as given (possibly a string); `createFromTimestamp()` returns a `+00:00` offset zone, not `UTC`.
 

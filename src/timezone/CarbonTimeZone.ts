@@ -12,6 +12,7 @@ import { T, type Temporal } from '../engine/index.js';
 import { InvalidArgumentError, InvalidCastError, InvalidTimeZoneError, UnsupportedOperationError } from '../errors/index.js';
 import { canonicalZoneId, requireTzData, zoneStateAt } from './tzdata.js';
 import { registry } from '../carbon/registry.js';
+import { currentClock } from '../context/clock.js';
 
 /** PHP sorts identifiers case-insensitively (Australia/North before Australia/NSW). */
 const strcasecmp = (a: string, b: string): number => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0);
@@ -94,6 +95,14 @@ export class CarbonTimeZone {
   static readonly ALL = 2047;
   static readonly ALL_WITH_BC = 4095;
   static readonly PER_COUNTRY = 4096;
+
+  /** @internal Carbon LocalFactory: the factory active when this timezone was created. */
+  _clock: unknown = currentClock();
+
+  /** The factory this timezone was created through (Carbon getClock()), or null. */
+  getClock(): unknown {
+    return this._clock;
+  }
 
   constructor(timezone: string | number) {
     let input: string;

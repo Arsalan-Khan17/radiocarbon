@@ -92,3 +92,55 @@ Measured with `grep` over `vendor/nesbot/carbon/src/Carbon/Lang`:
 | Files that `require` a parent locale | 702 |
 | Files containing PHP closures (`function (` / `fn (`) | 76 |
 | Closure count in priority locales | en 1, fr 1, de 1, es 5, tr 1, ru 9, pl 3, pt 1, it 2, nl 2, ja 3, hi 1, bn 2, id 1; ar 0, ur 0, zh 0, fa 0 |
+
+## 5. Macros (Milestone 5)
+
+Measured on PHP Carbon 3.16.1 with `tools/research/probe-macros.php` (test clock 2026-06-15 10:20:30 UTC). The expected values in `tests/unit/macros.test.ts` come from this run.
+
+| Case | PHP result |
+|---|---|
+| `CarbonImmutable::macro()`, then call on `Carbon` | shared registry (default factory): works on both classes |
+| `self::context()` in an instance call / static call | the instance / `null`; `$this` unset in a static call |
+| Unknown macro, strict | `UnknownMethodException`: "Method noSuchMacro does not exist."; static: "Method Carbon\CarbonImmutable::noSuchMacro does not exist." |
+| Unknown macro, `strictMode => false` | `null` |
+| Generic macros | priority order, highest first; `BadMethodCallException` passes to the next one; also used for static calls |
+| Local `macros` / `genericMacros` settings | override the registry; local generic macros are a flat list |
+| Macro on a custom factory | visible to its dates only; dates of the default factory do not see it, and its dates do not see default macros |
+| `mixin($object)` | registers the callables returned by its methods; non-callable results are ignored |
+| `macro('addDay', …)` | registered (`hasMacro` true) but never called: the real method runs |
+| `CarbonInterval::twice()` (static) | runs on a zero interval ("0 seconds") |
+| Unknown interval macro | `BadFluentSetterException` "Unknown fluent setter 'x'"; static: `BadFluentConstructorException` "Unknown fluent constructor 'x'." |
+| `CarbonPeriod` macros | registry shared with `CarbonPeriodImmutable`; unknown: `UnknownMethodException` |
+
+## 6. Serialization (Milestone 5)
+
+Measured with `tools/research/probe-serialization.php`.
+
+| Case | PHP result |
+|---|---|
+| `serialize(CarbonImmutable)` | `O:22:"Carbon\CarbonImmutable":3:{date, timezone_type, timezone}`; `dumpLocale` added only with a local translator |
+| Offset zone | `timezone_type` 1, `timezone` "+05:30"; round-trips |
+| `CarbonImmutable::fromSerialized(serialize(Carbon))` and the reverse | `InvalidFormatException` "Invalid serialized value: …" |
+| Second 01:30 of 2026-11-01 in America/New_York (EST, ts 1793514600) | restored as 01:30 EDT (ts 1793511000): PHP re-parses the wall time and loses one hour |
+| `CarbonInterval` / `CarbonPeriod` `serialize()` / `fromSerialized()` | do not exist (only PHP's native `serialize()`); `CarbonInterval::fromSerialized` → `BadFluentConstructorException` |
+
+## 7. Test clock, time bounds and timezone data (Milestone 5)
+
+| Case | PHP result |
+|---|---|
+| `setTestNowAndTimezone('2026-06-15 10:00')` | default timezone unchanged (UTC); now 10:00+00:00 |
+| `setTestNowAndTimezone('2026-06-15 10:00', 'Asia/Tokyo')` | default timezone Asia/Tokyo; now 19:00+09:00 (parsed in UTC, then converted) |
+| `setTestNowAndTimezone(Carbon in America/New_York)` | default timezone America/New_York |
+| `setTestNowAndTimezone(null)` | default timezone restored (UTC) |
+| `setTestNowAndTimezone(closure)` | default timezone unchanged |
+| `getWeekStartsAt()` / `('ar_EG')` / `getWeekEndsAt('fr')` | 1 / 6 / 0 |
+| `getPaddedUnit('day')`, `('year', 6)`, `('hour', 3, 'x', STR_PAD_RIGHT)` on 2026-06-05 07:00 | "05", "002026", "7xx" |
+| `CarbonImmutable::startOfTime()` / `endOfTime()` | years -1118290769066898816 / 1118290769066902787; the flag is cleared by any copy (`__clone`); `Carbon` has neither method |
+| `CarbonImmutable::next(WeekDay::Friday)` | `TypeError` (only int or string modifiers are accepted) |
+| Timezone database | PHP 8.5.13 bundles timezonedb **2026.6**; Node 24.21's ICU 78.3 uses tzdata **2026c** |
+| Africa/Accra, Africa/Bamako, Africa/Addis_Ababa at 1900-07-01 | PHP -00:00 / -00:32 / +02:35 (own history, tzdb backzone); engine -00:16 / -00:16 / +02:27 (the linked zones Abidjan, Abidjan, Nairobi) |
+| America/Winnipeg 2040-01-15 | PHP EST -05:00 (2026.6 rules); engine -06:00 (2026c) |
+| `new DateTimeZone('GMT+0')` / `'GMT-0'` | type 1, `+00:00` (not the Etc identifiers) |
+| `getTransitions()` with no arguments | explicit transitions up to 2037; 598 zones, 40,028 transitions; 11 legacy zones (CET, EST, …) return none |
+| `listIdentifiers(PER_COUNTRY, 'pk')` | `[]` (country codes are uppercase); `'??'` includes the legacy zones |
+| `listIdentifiers()` ordering | case-insensitive (`Australia/North` before `Australia/NSW`) |

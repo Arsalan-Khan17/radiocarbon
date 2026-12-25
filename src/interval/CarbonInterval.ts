@@ -13,6 +13,7 @@
 import { CarbonBase } from '../carbon/CarbonBase.js';
 import { assertMacroName, bindMacroContext, installShim, mixinMacros, type MacroFunction } from '../macros/core.js';
 import { registry } from '../carbon/registry.js';
+import { currentClock } from '../context/clock.js';
 import {
   BadFluentConstructorError, BadFluentSetterError, BadMethodCallError, InvalidArgumentError, InvalidCastError, InvalidFormatError,
   InvalidIntervalError, OutOfRangeError, ParseError, RuntimeError, UnitNotConfiguredError, UnknownGetterError,
@@ -102,6 +103,8 @@ export class CarbonInterval {
   daysTotal: number | false = false;
 
   /** @internal */ _step: IntervalStepFn | null = null;
+  /** @internal Carbon LocalFactory: the factory active when this object was created. */
+  _clock: unknown = currentClock();
   /** @internal */ _start: CarbonBase | null = null;
   /** @internal */ _end: CarbonBase | null = null;
   /** @internal */ _absolute = false;
@@ -1134,6 +1137,11 @@ export class CarbonInterval {
 
   stepBy(interval: unknown, unit: Unit | string | null = null): unknown {
     return (CarbonInterval as unknown as { _stepBy(i: CarbonInterval, iv: unknown, u: unknown): unknown })._stepBy(this, interval, unit);
+  }
+
+  /** The factory this object was created through (Carbon getClock()), or null. */
+  getClock(): unknown {
+    return this._clock;
   }
 
   cast<C>(ctor: { instance(i: CarbonInterval): C }): C {

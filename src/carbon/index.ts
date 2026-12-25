@@ -17,6 +17,7 @@ import './methods/periods.js';
 import '../enums/helpers.js';
 import './methods/localization.js';
 import './methods/macros.js';
+import './methods/helpers.js';
 import '../interval/humans.js';
 import '../period/humans.js';
 import '../serialization/index.js';

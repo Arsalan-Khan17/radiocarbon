@@ -11,6 +11,10 @@
  * method's timezone parameter, then apply the remaining settings to the result.
  */
 import { macroHooks } from '../macros/core.js';
+import { clockHook } from '../context/clock.js';
+import { getDefaultTimezone, setDefaultTimezone } from '../context/runtime.js';
+import { RuntimeError } from '../errors/index.js';
+import { T } from '../engine/index.js';
 import { registry } from '../carbon/registry.js';
 import type { MacroFunction, Settings } from '../context/settings.js';
 import { CONSTANTS } from '../core/units/index.js';
@@ -21,6 +25,17 @@ type DateClass = any;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type DateLike = any;
 export type TestNowInput = DateLike | ((now: DateLike) => DateLike) | string | null | undefined;
+
+/** Per-async-context test-now overrides (Factory → value), when AsyncLocalStorage exists (D-15). */
+interface ScopeStore {
+  getStore(): Map<Factory, TestNowInput> | undefined;
+  run<R>(store: Map<Factory, TestNowInput>, fn: () => R): R;
+}
+const testNowScopes: ScopeStore | null = (() => {
+  const proc = (globalThis as { process?: { getBuiltinModule?: (m: string) => unknown } }).process;
+  const hooks = proc?.getBuiltinModule?.('node:async_hooks') as { AsyncLocalStorage?: new () => ScopeStore } | undefined;
+  return hooks?.AsyncLocalStorage ? new hooks.AsyncLocalStorage() : null;
+})();
 
 /** Index of the timezone parameter of each creation method (from the Reflection dump). */
 const TZ_PARAM_INDEX: Record<string, number> = {
@@ -197,24 +212,93 @@ export class Factory {
   // --- test clock -----------------------------------------------------------------------------
 
   setTestNow(testNow: TestNowInput = null): void {
-    this._testNow = typeof testNow === 'function' || testNow == null ? testNow ?? null : this.make(testNow);
+    const value = typeof testNow === 'function' || testNow == null ? testNow ?? null : this.make(testNow);
+    // inside a withTestNow() scope of this factory, the change belongs to that scope (D-15)
+    const scope = testNowScopes?.getStore();
+    if (scope?.has(this)) scope.set(this, value);
+    else this._testNow = value;
+  }
+
+  /** @internal the test now of this factory, from the innermost withTestNow() scope or its own setting. */
+  protected _ownTestNow(): TestNowInput {
+    const scope = testNowScopes?.getStore();
+    return scope?.has(this) ? scope.get(this) ?? null : this._testNow;
   }
 
   /** Carbon getTestNow(): falls back to the default factory's test now. */
   getTestNow(): TestNowInput {
-    if (this._testNow == null) {
+    const own = this._ownTestNow();
+    if (own == null) {
       const def = FactoryImmutable.getDefaultInstance();
       if (def !== this) return def.getTestNow();
     }
-    return this._testNow ?? null;
+    return own ?? null;
   }
 
   hasTestNow(): boolean {
     return this.getTestNow() != null;
   }
 
-  /** Runs `callback` with a temporary test now; restores the previous one even on throw. */
+  protected _testDefaultTimezone: string | null = null;
+  protected _useTimezoneFromTestNow = false;
+
+  /** Carbon Factory::setTestNowAndTimezone(): also switches the default timezone (restored by null). */
+  setTestNowAndTimezone(...args: [testNow?: TestNowInput, timezone?: TimeZoneInput | null]): void {
+    const [testNow = null, timezone = null] = args;
+    if (testNow) this._testDefaultTimezone ??= getDefaultTimezone();
+    const hasOwnTimezone = testNow instanceof registry.CarbonImmutable || testNow instanceof registry.Carbon || (testNow !== null && typeof testNow === 'object' && 'timeZoneId' in (testNow as object));
+    if (hasOwnTimezone) {
+      const tz = testNow instanceof registry.CarbonImmutable || testNow instanceof registry.Carbon ? (testNow as { tzName(): string }).tzName() : (testNow as { timeZoneId: string }).timeZoneId;
+      setDefaultTimezone(tz);
+    }
+    this.setTestNow(testNow);
+    this._useTimezoneFromTestNow = timezone === null && typeof testNow === 'function';
+    if (!hasOwnTimezone) {
+      const now = this._getMockedTestNow(args.length <= 1 ? null : timezone);
+      setDefaultTimezone(now ? (now as { tzName(): string }).tzName() : this._testDefaultTimezone ?? 'UTC');
+    }
+    if (!testNow) this._testDefaultTimezone = null;
+  }
+
+  /**
+   * Carbon Factory::handleTestNowClosure(): calls a closure test now with the real current time (in
+   * `timezone`, else the default one) and returns a date, or the value itself when it is not a closure.
+   */
+  handleTestNowClosure(testNow: TestNowInput, timezone: TimeZoneInput | null = null): DateLike | null {
+    if (typeof testNow !== 'function') return testNow ?? null;
+    const realNow = T().Now.zonedDateTimeISO(getDefaultTimezone());
+    const base = this.parse(realNow.toPlainDateTime().toString({ smallestUnit: 'microsecond' }), timezone ?? realNow.timeZoneId);
+    const result = (testNow as (now: DateLike) => unknown)(base);
+    if (result === null || result === undefined) return null;
+    if (!(result instanceof registry.CarbonImmutable || result instanceof registry.Carbon || result instanceof Date || (typeof result === 'object' && 'epochNanoseconds' in (result as object)))) {
+      throw new RuntimeError(`The test closure returned ${typeof result}; expected a date or null`);
+    }
+    if (result instanceof registry.CarbonImmutable || result instanceof registry.Carbon) return result;
+    return this.instance(result);
+  }
+
+  /** @internal Carbon getMockedTestNow(). */
+  protected _getMockedTestNow(timezone: TimeZoneInput | null): DateLike | null {
+    const now = this.handleTestNowClosure(this.getTestNow());
+    if (now === null) return null;
+    const copy = (now as { copy(): DateLike }).copy();
+    return timezone !== null ? copy.setTimezone(timezone) : copy;
+  }
+
+  /**
+   * Runs `callback` with a temporary test now, restored afterwards (also on throw / rejection).
+   * On runtimes with AsyncLocalStorage (Node, Bun, Deno) the change is scoped to the callback's async
+   * context, so concurrent async callbacks keep their own clock (D-15); elsewhere it is set and restored.
+   */
   withTestNow<R>(testNow: TestNowInput, callback: () => R): R {
+    if (testNowScopes) {
+      const scope = new Map(testNowScopes.getStore() ?? []);
+      scope.set(this, null);
+      return testNowScopes.run(scope, () => {
+        this.setTestNow(testNow);
+        return callback();
+      });
+    }
     const previous = this._testNow;
     this.setTestNow(testNow);
     let isAsync = false;
@@ -331,7 +415,11 @@ export class Factory {
   isModifiableUnit(unit: string): boolean { return this._call('isModifiableUnit', [unit]); }
   pluralUnit(unit: string): string { return this._call('pluralUnit', [unit]); }
   singularUnit(unit: string): string { return this._call('singularUnit', [unit]); }
-  sleep(seconds: number): void { this._call('sleep', [seconds]); }
+  sleep(seconds: number): Promise<void> { return this._call('sleep', [seconds]); }
+  fromSerialized(value: string): DateLike { return this._call('fromSerialized', [value]); }
+  getTimeFormatByPrecision(unitPrecision: string): string { return this._call('getTimeFormatByPrecision', [unitPrecision]); }
+  getWeekStartsAt(locale: string | null = null): number { return this._call('getWeekStartsAt', [locale]); }
+  getWeekEndsAt(locale: string | null = null): number { return this._call('getWeekEndsAt', [locale]); }
 }
 
 export class FactoryImmutable extends Factory {
@@ -381,3 +469,5 @@ export class FactoryImmutable extends Factory {
     FactoryImmutable.#defaultInstance = factory;
   }
 }
+
+clockHook.current = () => FactoryImmutable.getCurrentClock();

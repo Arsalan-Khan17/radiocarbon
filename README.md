@@ -10,7 +10,7 @@ CarbonImmutable.parse('2026-06-14 10:20:30').diffForHumans();           // '1 da
 CarbonImmutable.parse('2026-06-15 14:05').locale('fr').isoFormat('LLLL'); // 'lundi 15 juin 2026 14:05'
 ```
 
-> **Status: pre-release.** radiocarbon is not on npm yet; install it from GitHub (see below). Progress is recorded milestone by milestone in [handoff.md](handoff.md). The API follows Carbon 3.16.1, and every behaviour that differs from PHP is listed in [API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Of 37,450 test cases whose expected output comes from real PHP Carbon, 37,446 match.
+> **Status: pre-release.** radiocarbon is not on npm yet; install it from GitHub (see below). Progress is recorded milestone by milestone in [handoff.md](handoff.md). The API follows Carbon 3.16.1, and every behaviour that differs from PHP is listed in [API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Of 43,760 test cases whose expected output comes from real PHP Carbon, 43,646 match. The other 114 are documented: 112 come from differences between PHP's timezone database and the one the JavaScript engine uses.
 
 The example outputs below are checked by `tests/unit/readme-examples.test.ts`. Unless stated otherwise, "now" is frozen at `2026-06-15 10:20:30` UTC.
 
@@ -330,7 +330,18 @@ CarbonImmutable.withTestNow('2000-01-01 00:00:00', () => CarbonImmutable.now().t
 // '2000-01-01 00:00:00'
 ```
 
-`withTestNow()` restores the previous clock afterwards, also when the callback throws or its promise rejects. To keep tests independent, give each test its own factory (see the next section) instead of the global test clock.
+`withTestNow()` restores the previous clock afterwards, also when the callback throws or its promise rejects. On Node, Bun and Deno each async callback keeps its own clock, even when several run at the same time.
+
+Laravel-style helpers are available from `radiocarbon/testing`:
+
+```ts
+import { travelTo, travelBack } from 'radiocarbon/testing';
+
+travelTo('2026-06-15 10:20:30'); // same as CarbonImmutable.setTestNow(...)
+travelBack();                    // same as CarbonImmutable.setTestNow(null)
+```
+
+`CarbonImmutable.setTestNowAndTimezone(date, 'Asia/Tokyo')` also switches the default time zone, as in Carbon. In browsers, concurrent async callbacks share one clock; give each test its own factory (see the next section) to keep tests independent.
 
 ## Factories and settings
 
