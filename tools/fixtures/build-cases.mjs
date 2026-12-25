@@ -180,6 +180,38 @@ function area(name, defaults = {}) {
   }
 }
 
+// ---------------------------------------------------------------- random parse combinations (M6): seeded, PHP is the oracle
+{
+  const pr = area('parse-random');
+  let seed = 0x5eed2026;
+  // exact 32-bit LCG (Math.imul): a float multiplication would lose precision and cycle
+  const rnd = (n) => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return (seed >>> 8) % n; };
+  const pick = (xs) => xs[rnd(xs.length)];
+  const D = ['2026-06-15', '15 June 2026', 'June 15 2026', 'Jun 15', '15.06.2026', '6/15/2026', '2026/06/15', '20260615', 'Monday', 'mon', 'next monday',
+    'first day of next month', 'last day of march', 'tomorrow', 'yesterday', 'today', 'noon', 'midnight', '2024-02-29', 'Feb 29', 'Dec 31 1999',
+    '1999-12-31', '2026-W25', '2026-W25-1', '2026.166', 'saturday this week', 'third friday of may', 'last sunday of october', 'June', '2026'];
+  const Tm = ['10:20', '10:20:30', '10:20:30.5', '10.20', '1020', '10am', '10 pm', '12:00am', '00:00', '23:59:59', 't1020', 'T10:20:30', 'noon', 'midnight', 'back of 10', 'front of 9'];
+  const R = ['+1 day', '-2 days', '+1 week', '+3 hours', '-90 minutes', '+1 month', '-1 year', '+2 weekdays', '3 days ago', 'next week', 'last month',
+    '+1 fortnight', '+45 seconds', '+500 ms', 'this week', 'next year', '+1 day +2 hours', '-1 week 2 days'];
+  const Z = ['UTC', 'GMT', 'Z', '+02:00', '-0500', '+5', 'EST', 'PDT', 'CET', 'Asia/Karachi', 'America/Los_Angeles', 'Europe/London', 'GMT+1', 'GMT-03:30'];
+  const shapes = [
+    () => `${pick(D)} ${pick(Tm)}`, () => `${pick(Tm)} ${pick(D)}`, () => `${pick(D)} ${pick(R)}`, () => `${pick(R)} ${pick(D)}`,
+    () => `${pick(D)} ${pick(Tm)} ${pick(Z)}`, () => `${pick(D)} ${pick(Tm)} ${pick(R)}`, () => `${pick(R)} ${pick(R)}`, () => `${pick(D)}, ${pick(Tm)}`,
+    () => `${pick(D)}T${pick(['10:20', '10:20:30', '102030'])}${pick(['', 'Z', '+05:00', '-0330'])}`, () => `${pick(Tm)} ${pick(Z)} ${pick(R)}`,
+  ];
+  const nows = ['2026-06-15 10:20:30.123456', '2024-02-29 23:59:59', '2026-03-29 00:30:00', '2026-12-31 23:00:00'];
+  const seen = new Set();
+  for (let guard = 0; seen.size < 3000 && guard < 100000; guard++) {
+    const s = pick(shapes)();
+    const tz = pick([null, null, 'UTC', 'America/New_York', 'Asia/Karachi', 'Europe/London']);
+    const now = pick(nows);
+    const key = `${s}|${tz}|${now}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    pr({ testNow: now, date: [s, tz], call: ['format', 'Y-m-d H:i:s.u e'] });
+  }
+}
+
 // ---------------------------------------------------------------- creation / fromFormat
 {
   const c = area('creation');

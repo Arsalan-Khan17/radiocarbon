@@ -510,9 +510,16 @@ function readTime(c: Cursor, t: TimelibTime, withSeconds: boolean, withFrac: boo
   if (withFrac && c.ch === '.') t.us = getFracMicro(c);
 }
 
-function trailingZone(c: Cursor, t: TimelibTime, end: number, pos: number): void {
+/**
+ * A zone inside a time / date-time token (scanner_parse_zone): set without TIMELIB_HAVE_TZ, so it does
+ * not count as a zone — a later standalone zone is then read (and looked up) as the first one.
+ * Measured: "Jun 15 23:59:59 +500 ms" → "The timezone could not be found in the database" for "ms".
+ */
+function trailingZone(c: Cursor, t: TimelibTime, end: number, _pos: number): void {
   eatSpaces(c);
-  if (c.p < end) zoneAction(c, t, pos);
+  if (c.p >= end) return;
+  const z = parseZone(c, t);
+  if (z) t.zone = z;
 }
 
 rule('yesterday', ci('yesterday'), (_c, t) => { haveRelative(t); unhaveTime(t); t.relative.d = -1; });
@@ -861,7 +868,8 @@ const dateShortWithTime = (meridianTime: boolean, withTz: boolean): Action => (c
 };
 rule('ago', ci('ago'), (c, t) => {
   const r = t.relative;
-  r.y = -r.y; r.m = -r.m; r.d = -r.d; r.h = -r.h; r.i = -r.i; r.s = -r.s; r.us = -r.us;
+  // timelib negates y…s and the weekday, not the microseconds (measured: "+500 ms 3 days ago")
+  r.y = -r.y; r.m = -r.m; r.d = -r.d; r.h = -r.h; r.i = -r.i; r.s = -r.s;
   r.weekday = -r.weekday;
   if (r.weekday === 0) r.weekday = -7;
   if (r.haveSpecialRelative && r.specialType === SPECIAL_WEEKDAY) r.specialAmount = -r.specialAmount;
