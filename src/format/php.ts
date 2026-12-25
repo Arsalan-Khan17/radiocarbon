@@ -13,6 +13,7 @@ import { microOf } from '../core/wall.js';
 import { dayOfWeek, dayOfYear0, daysInMonth, isLeapYear, isoWeek } from '../core/calendar.js';
 import { DAY_NAMES, MONTH_NAMES } from '../core/units/index.js';
 import type { CarbonTimeZone } from '../timezone/CarbonTimeZone.js';
+import { abbreviationAt, zoneStateAt } from '../timezone/tzdata.js';
 
 const pad = (n: number, len: number): string => {
   const s = String(Math.abs(n)).padStart(len, '0');
@@ -70,9 +71,13 @@ export function timezoneAbbreviation(z: Zdt, tz: CarbonTimeZone): string {
       return `GMT${formatOffset(offsetSeconds(z), false)}`;
     case 2:
       return tz.getName().toUpperCase();
-    default:
+    default: {
+      // PHP's own abbreviation from the extracted dataset (D-12); Intl only when the data is unavailable
+      const fromData = abbreviationAt(tz.getName(), Number(floorDiv(z.epochNanoseconds, 1_000_000_000n)), offsetSeconds(z));
+      if (fromData !== null) return fromData;
       if (tz.getName().toUpperCase() === 'UTC') return 'UTC';
       return intlAbbreviation(z);
+    }
   }
 }
 
@@ -80,6 +85,8 @@ export function timezoneAbbreviation(z: Zdt, tz: CarbonTimeZone): string {
 export function isDst(z: Zdt, tz: CarbonTimeZone): boolean {
   if (tz.getType() === 2) return tz.abbreviationIsDst;
   if (tz.getType() === 1) return false;
+  const fromData = zoneStateAt(tz.getName(), Number(floorDiv(z.epochNanoseconds, 1_000_000_000n)), offsetSeconds(z));
+  if (fromData !== null) return fromData[1];
   const jan = z.with({ month: 1, day: 1 }).offsetNanoseconds;
   const jul = z.with({ month: 7, day: 1 }).offsetNanoseconds;
   if (jan === jul) return false;

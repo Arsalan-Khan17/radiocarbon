@@ -20,7 +20,7 @@ const known: Record<string, string> = existsSync(join(__dirname, 'known-divergen
   : {};
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
-const CLASSES: Record<string, unknown> = { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, WeekDay, Month, Unit };
+const CLASSES: Record<string, unknown> = { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, CarbonTimeZone, WeekDay, Month, Unit };
 
 function decodeArg(arg: Json, dateClass: string): unknown {
   if (arg !== null && typeof arg === 'object' && !Array.isArray(arg)) {

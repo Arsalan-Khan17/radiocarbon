@@ -9,7 +9,13 @@
  * abbreviation table (generated from PHP, src/data/tz-abbr.json); identifier via the engine.
  */
 import { T, type Temporal } from '../engine/index.js';
-import { InvalidCastError, InvalidTimeZoneError, UnsupportedOperationError } from '../errors/index.js';
+import { InvalidArgumentError, InvalidCastError, InvalidTimeZoneError, UnsupportedOperationError } from '../errors/index.js';
+import { canonicalZoneId, requireTzData, zoneStateAt } from './tzdata.js';
+import { registry } from '../carbon/registry.js';
+
+/** PHP sorts identifiers case-insensitively (Australia/North before Australia/NSW). */
+const strcasecmp = (a: string, b: string): number => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0);
+const strictModeEnabled = (): boolean => (registry.Carbon as { isStrictModeEnabled?(): boolean } | null)?.isStrictModeEnabled?.() ?? true;
 import abbrData from '../data/tz-abbr.json' with { type: 'json' };
 
 export type TimeZoneType = 1 | 2 | 3;
@@ -117,6 +123,8 @@ export class CarbonTimeZone {
 
   static #resolve(input: string): [string, TimeZoneType, string, boolean] | null {
     if (input === 'UTC') return ['UTC', 3, 'UTC', false];
+    // PHP (timelib) reads "GMT+0" / "GMT-0" as a +00:00 offset, not as the Etc identifiers (measured)
+    if (/^GMT[+-]0$/i.test(input)) return ['+00:00', 1, '+00:00', false];
     if (/^[+-]/.test(input.trim())) {
       const name = parseOffsetName(input);
       return name === null ? null : [name, 1, name, false];
@@ -198,8 +206,8 @@ export class CarbonTimeZone {
   }
 
   /**
-   * PHP DateTimeZone::getTransitions(). Enumerated with Temporal transitions; `abbr` is not yet
-   * available (needs the abbreviation dataset, WP18) and is reported as an empty string.
+   * PHP DateTimeZone::getTransitions(). Instants and offsets come from the Temporal engine's tz database;
+   * `abbr` and `isdst` from PHP's dataset (D-12). Without the dataset this throws instead of guessing.
    */
   getTransitions(timestampBegin = Number.MIN_SAFE_INTEGER, timestampEnd = Number.MAX_SAFE_INTEGER): Array<{ ts: number; time: string; offset: number; isdst: boolean; abbr: string }> {
     if (this.#type !== 3) return [];
@@ -208,9 +216,12 @@ export class CarbonTimeZone {
     let zdt = Tp.Instant.fromEpochMilliseconds(clampSeconds(timestampBegin) * 1000).toZonedDateTimeISO(this.#temporalId);
     const end = clampSeconds(timestampEnd);
     const out: Array<{ ts: number; time: string; offset: number; isdst: boolean; abbr: string }> = [];
+    requireTzData('CarbonTimeZone.getTransitions()');
     const push = (z: Temporal.ZonedDateTime) => {
       const ts = Math.floor(Number(z.epochMilliseconds) / 1000);
-      out.push({ ts, time: z.toInstant().toString({ smallestUnit: 'second' }).replace('Z', '+0000'), offset: Math.round(z.offsetNanoseconds / 1e9), isdst: false, abbr: '' });
+      const offset = Math.round(z.offsetNanoseconds / 1e9);
+      const [abbr, isdst] = zoneStateAt(this.#name, ts, offset) ?? ['', false];
+      out.push({ ts, time: z.toInstant().toString({ smallestUnit: 'second' }).replace('Z', '+00:00'), offset, isdst, abbr });
     };
     push(zdt);
     for (let guard = 0; guard < 100000; guard++) {
@@ -222,11 +233,95 @@ export class CarbonTimeZone {
     return out;
   }
 
-  /** Carbon toRegionName(): identifiers are returned as-is; offset zones need the dataset. */
-  toRegionName(): string | null {
+  /**
+   * Carbon toRegionName(): identifiers are returned as they are; for an offset zone, PHP's
+   * timezone_name_from_abbr('', offset, isDST) table, else the first identifier with that offset at `date`.
+   */
+  toRegionName(date: { toInstant(): Temporal.Instant } | Temporal.Instant | null = null, isDST = 1): string | null {
     const first = this.#name[0];
     if (first !== '+' && first !== '-') return this.#name;
-    throw new UnsupportedOperationError('toRegionName() for offset timezones requires the tz abbreviation dataset (not yet available).');
+    const d = requireTzData('CarbonTimeZone.toRegionName() for offset timezones');
+    const instant = date === null ? T().Now.instant() : 'toInstant' in date ? date.toInstant() : date;
+    const offset = this.getOffset(instant);
+    const fromTable = d.fallback[`${offset}:${isDST ? 1 : 0}`];
+    if (fromTable) return fromTable;
+    for (const id of CarbonTimeZone.listIdentifiers()) {
+      if (Math.round(instant.toZonedDateTimeISO(id).offsetNanoseconds / 1e9) === offset) return id;
+    }
+    return null;
+  }
+
+  /** Carbon toRegionTimeZone(). */
+  toRegionTimeZone(date: { toInstant(): Temporal.Instant } | Temporal.Instant | null = null): CarbonTimeZone | null {
+    const name = this.toRegionName(date);
+    if (name !== null) return new CarbonTimeZone(name);
+    if (strictModeEnabled()) {
+      const instant = date === null ? T().Now.instant() : 'toInstant' in date ? date.toInstant() : date;
+      throw new InvalidTimeZoneError(`Unknown timezone for offset ${this.getOffset(instant)} seconds.`);
+    }
+    return null;
+  }
+
+  /** Carbon getAbbreviatedName(): the zone's January (or July, with dst) abbreviation, checked against PHP's list. */
+  getAbbreviatedName(dst = false): string {
+    const name = this.#name;
+    const instant = T().Now.plainDateISO(this.#temporalId).with({ month: dst ? 7 : 1, day: 1 }).toZonedDateTime(this.#temporalId);
+    const abbr = zoneStateAt(name, Math.floor(Number(instant.epochMilliseconds) / 1000), Math.round(instant.offsetNanoseconds / 1e9))?.[0]
+      ?? (this.#type === 2 ? name.toUpperCase() : null);
+    const list = CarbonTimeZone.listAbbreviations();
+    if (abbr !== null) {
+      const matching = [...(list[abbr] ?? []), ...(list[abbr.toLowerCase()] ?? [])];
+      if (matching.some((z) => z.timezone_id === name && z.dst === dst)) return abbr;
+    }
+    for (const [key, zones] of Object.entries(list)) {
+      if (zones.some((z) => z.timezone_id === name && z.dst === dst)) return key.toUpperCase();
+    }
+    return 'unknown';
+  }
+
+  /** Alias of getAbbreviatedName() (Carbon). */
+  getAbbr(dst = false): string {
+    return this.getAbbreviatedName(dst);
+  }
+
+  /** PHP DateTimeZone::getLocation(): location of an identifier zone, false otherwise. */
+  getLocation(): { country_code: string; latitude: number; longitude: number; comments: string } | false {
+    const d = requireTzData('CarbonTimeZone.getLocation()');
+    const id = this.#type === 3 ? canonicalZoneId(this.#name) : null;
+    const loc = id === null ? undefined : d.loc[String(d.ids.indexOf(id))];
+    return loc ? { country_code: loc[0], latitude: loc[1], longitude: loc[2], comments: loc[3] } : false;
+  }
+
+  /** PHP timezone_abbreviations_list(). */
+  static listAbbreviations(): Record<string, Array<{ dst: boolean; offset: number; timezone_id: string | null }>> {
+    const d = requireTzData('CarbonTimeZone.listAbbreviations()');
+    const out: Record<string, Array<{ dst: boolean; offset: number; timezone_id: string | null }>> = {};
+    for (const [abbr, list] of Object.entries(d.abbreviations)) {
+      out[abbr] = list.map(([dst, offset, zone]) => ({ dst: dst === 1, offset, timezone_id: zone === -1 ? null : typeof zone === 'number' ? (d.ids[zone] as string) : zone }));
+    }
+    return out;
+  }
+
+  /** PHP DateTimeZone::listIdentifiers(group, country). */
+  static listIdentifiers(timezoneGroup: number = CarbonTimeZone.ALL, countryCode: string | null = null): string[] {
+    const d = requireTzData('CarbonTimeZone.listIdentifiers()');
+    if (timezoneGroup === CarbonTimeZone.PER_COUNTRY) {
+      if (countryCode === null || countryCode.length !== 2) {
+        throw new InvalidArgumentError('A two-letter ISO 3166-1 compatible country code is expected');
+      }
+      // zones without a location entry (CET, EST, … legacy zones) are listed under "??", as in PHP
+      return d.ids.filter((id, i) => (d.loc[String(i)]?.[0] ?? '??') === countryCode).sort(strcasecmp);
+    }
+    const exact = Object.values(d.groups).find(([value]) => value === timezoneGroup);
+    if (exact) return exact[1].map((z) => (typeof z === 'number' ? (d.ids[z] as string) : z));
+    // a combination of group flags (e.g. ASIA | UTC): union of the single groups, in PHP's order
+    const bc = new Set(d.bc);
+    const wanted = new Set<string>();
+    for (const [, [value, list]] of Object.entries(d.groups)) {
+      if (value !== CarbonTimeZone.ALL && (timezoneGroup & value) === value) for (const z of list) wanted.add(typeof z === 'number' ? (d.ids[z] as string) : z);
+    }
+    if ((timezoneGroup & CarbonTimeZone.ALL_WITH_BC) === CarbonTimeZone.ALL_WITH_BC) d.bc.forEach((i) => wanted.add(d.ids[i] as string));
+    return d.ids.filter((id, i) => wanted.has(id) && (!bc.has(i) || (timezoneGroup & 2048) !== 0)).sort(strcasecmp);
   }
 
   cast<C>(ctor: { instance(tz: CarbonTimeZone): C }): C {

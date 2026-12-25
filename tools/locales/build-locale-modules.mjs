@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Post-build step: ships locale data with the package (TECHNICAL-DECISIONS D-13).
+ * Post-build step: ships locale data (TECHNICAL-DECISIONS D-13) and the timezone dataset (D-12).
  * - dist/locales/data/<id>.json — read synchronously by the Node loader on first use of a locale
  * - dist/locales/<id>.js / .cjs — `import 'radiocarbon/locales/<id>'` registers the locale
  *   (bundlers, browsers, runtimes without node:fs); data is inlined into a globalThis store shared by
@@ -28,3 +28,15 @@ for (const file of readdirSync(SRC).filter((f) => f.endsWith('.json'))) {
 }
 writeFileSync(join(OUT, 'locale.d.ts'), '// Registers a locale as a side effect.\nexport {};\n');
 console.log(`locales: ${n} modules + data files`);
+
+// timezone dataset (D-12): dist/data/tz.json for the Node loader, radiocarbon/data/tz for other runtimes
+const DATA = join(ROOT, 'dist/data');
+mkdirSync(DATA, { recursive: true });
+const tzJson = readFileSync(join(ROOT, 'src/data/tz.json'), 'utf8');
+JSON.parse(tzJson);
+copyFileSync(join(ROOT, 'src/data/tz.json'), join(DATA, 'tz.json'));
+const tzBody = `const k = Symbol.for('radiocarbon.tzData');\n(globalThis[k] ??= {}).data = ${tzJson};\n`;
+writeFileSync(join(DATA, 'tz.js'), `${tzBody}export {};\n`);
+writeFileSync(join(DATA, 'tz.cjs'), `'use strict';\n${tzBody}`);
+writeFileSync(join(DATA, 'tz.d.ts'), '// Registers the PHP timezone dataset (abbreviations, locations, identifier lists) as a side effect.\nexport {};\n');
+console.log('timezone dataset: dist/data/tz.{json,js,cjs}');

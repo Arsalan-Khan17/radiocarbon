@@ -21,7 +21,9 @@
     "./src/serialization/index.ts",
     "./src/carbon/methods/macros.ts",
     "./dist/locales/*.js",
-    "./dist/locales/*.cjs"
+    "./dist/locales/*.cjs",
+    "./dist/data/tz.js",
+    "./dist/data/tz.cjs"
   ],
   "engines": {
     "node": ">=20"
@@ -41,6 +43,11 @@
       "types": "./dist/locales/locale.d.ts",
       "import": "./dist/locales/*.js",
       "require": "./dist/locales/*.cjs"
+    },
+    "./data/tz": {
+      "types": "./dist/data/tz.d.ts",
+      "import": "./dist/data/tz.js",
+      "require": "./dist/data/tz.cjs"
     }
   },
   "main": "./dist/index.cjs",

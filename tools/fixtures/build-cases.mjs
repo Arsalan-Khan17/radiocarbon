@@ -547,6 +547,38 @@ function area(name, defaults = {}) {
   lm({ date: [base, 'UTC'], chain: [['locale', 'ja'], ['isoFormat', 'OD OM OY OH Om Os']] });
 }
 
+// ---------------------------------------------------------------- timezone datasets (M5, WP18)
+{
+  const tz = area('timezone');
+  const data = JSON.parse(readFileSync(join(ROOT, 'src/data/tz.json'), 'utf8'));
+  const dates = ['1900-07-01 12:00:00', '1950-01-15 12:00:00', '1975-07-01 12:00:00', '2000-01-15 12:00:00', '2026-01-15 12:00:00', '2026-07-15 12:00:00', '2040-01-15 12:00:00', '2040-07-15 12:00:00', '2090-07-15 12:00:00'];
+  for (const zone of data.ids) {
+    for (const date of dates) tz({ date: [date, zone], call: ['format', 'T I e P'] });
+    tz({ class: 'CarbonTimeZone', receiver: ['create', zone], call: ['getLocation'] });
+  }
+  for (const zone of ['+05:30', '-03:00', 'EST', 'pkt', 'UTC', 'utc', 'asia/karachi', 'GMT']) {
+    tz({ date: ['2026-07-15 12:00:00', zone], call: ['format', 'T I e P'] });
+    tz({ class: 'CarbonTimeZone', receiver: ['create', zone], call: ['getLocation'] });
+  }
+  for (const [name, [value]] of Object.entries(data.groups)) tz({ class: 'CarbonTimeZone', static: ['listIdentifiers', value] });
+  tz({ class: 'CarbonTimeZone', static: ['listIdentifiers'] });
+  tz({ class: 'CarbonTimeZone', static: ['listIdentifiers', 16 | 1024] });
+  tz({ class: 'CarbonTimeZone', static: ['listIdentifiers', 4095] });
+  const countries = [...new Set(Object.values(data.loc).map((l) => l[0]))].sort();
+  for (const cc of countries) tz({ class: 'CarbonTimeZone', static: ['listIdentifiers', 4096, cc] });
+  tz({ class: 'CarbonTimeZone', static: ['listIdentifiers', 4096, 'pk'] });
+  tz({ class: 'CarbonTimeZone', static: ['listAbbreviations'] });
+  for (const off of ['+05:00', '+05:30', '-03:30', '+13:45', '+00:00', '-12:00', '+14:00', '+04:00', '-09:30', '+08:45', '+03:07']) {
+    for (const dst of [0, 1]) tz({ class: 'CarbonTimeZone', receiver: ['create', off], call: ['toRegionName', { $date: '2026-01-15 12:00:00', tz: 'UTC' }, dst] });
+    tz({ class: 'CarbonTimeZone', receiver: ['create', off], chain: [['toRegionTimeZone', { $date: '2026-07-15 12:00:00', tz: 'UTC' }], ['getName']] });
+  }
+  for (const zone of ['Europe/London', 'Asia/Karachi', 'America/New_York', 'Australia/Lord_Howe', 'Pacific/Chatham']) {
+    tz({ class: 'CarbonTimeZone', receiver: ['create', zone], call: ['getTransitions', 1767225600, 1798761600] });
+    tz({ class: 'CarbonTimeZone', receiver: ['create', zone], call: ['getAbbreviatedName'] });
+    tz({ class: 'CarbonTimeZone', receiver: ['create', zone], call: ['getAbbr', true] });
+  }
+}
+
 for (const [name, spec] of Object.entries(files)) {
   writeFileSync(join(OUT, `${name}.json`), JSON.stringify(spec, null, 1) + '\n');
   console.log(`${name.padEnd(14)} ${spec.cases.length} cases`);

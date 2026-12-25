@@ -224,6 +224,8 @@ new CarbonTimeZone('America/New_York').toOffsetName(CarbonImmutable.parse('2026-
 
 `setDefaultTimezone('Asia/Karachi')` sets the process-wide default time zone, like PHP's `date_default_timezone_set()`.
 
+Timezone abbreviations (`format('T')`, for example `PKT` or `CEST`), `getLocation()`, `listIdentifiers()` and `listAbbreviations()` use a dataset extracted from PHP, about 300 KB. Node loads it automatically. In browsers and bundlers, add `import 'radiocarbon/data/tz'` if you need these features. Without the dataset, `T` falls back to the browser's short names (`GMT+5`, shown as `+05`), and the list and location methods throw an `UnsupportedOperationError`.
+
 ## Localization
 
 All 824 Carbon locales are included. English is bundled; other locales load the first time they are used.

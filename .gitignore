@@ -5,3 +5,4 @@ tools/carbon-reference/vendor/
 *.log
 .DS_Store
 tests/compatibility/.report/
+tools/data/tz-raw.json
