@@ -10,7 +10,7 @@ CarbonImmutable.parse('2026-06-14 10:20:30').diffForHumans();           // '1 da
 CarbonImmutable.parse('2026-06-15 14:05').locale('fr').isoFormat('LLLL'); // 'lundi 15 juin 2026 14:05'
 ```
 
-> **Status: pre-release.** radiocarbon is not on npm yet; install it from GitHub (see below). Progress is recorded milestone by milestone in [handoff.md](handoff.md). The API follows Carbon 3.16.1, and every behaviour that differs from PHP is listed in [API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Of 43,760 test cases whose expected output comes from real PHP Carbon, 43,646 match. The other 114 are documented: 112 come from differences between PHP's timezone database and the one the JavaScript engine uses.
+> **Status: v0.5.0, pre-release.** radiocarbon is not on npm yet; install it from GitHub (see below). Progress is recorded milestone by milestone in [handoff.md](handoff.md). The API follows Carbon 3.16.1, and every behaviour that differs from PHP is listed in [API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Of 43,760 test cases whose expected output comes from real PHP Carbon, 43,646 match. The other 114 are documented: 112 come from differences between PHP's timezone database and the one the JavaScript engine uses.
 
 The example outputs below are checked by `tests/unit/readme-examples.test.ts`. Unless stated otherwise, "now" is frozen at `2026-06-15 10:20:30` UTC.
 
@@ -44,10 +44,10 @@ radiocarbon needs Node.js 20 or later, or a modern browser or bundler. Its only 
 ### From GitHub (until the npm release)
 
 ```sh
-npm install github:Arsalan-Khan17/radiocarbon#m2-core-engine
+npm install github:Arsalan-Khan17/radiocarbon#v0.5.0
 ```
 
-The package builds itself during installation (through its `prepare` script), so the first install takes a little longer. If your npm version blocks install scripts and `node_modules/radiocarbon/dist` is missing, run `npm install-scripts approve radiocarbon` (the command npm suggests), then install again. Once the work is merged into `main`, the `#m2-core-engine` suffix will no longer be needed.
+The package builds itself during installation (through its `prepare` script), so the first install takes a little longer. If your npm version blocks install scripts and `node_modules/radiocarbon/dist` is missing, run `npm install-scripts approve radiocarbon` (the command npm suggests), then install again. `#v0.5.0` pins the tagged release; use `#main` for the latest development version.
 
 ### From npm (after release)
 
@@ -391,7 +391,7 @@ Most code translates line by line: `$date->addDays(3)` becomes `date.addDays(3)`
 - **Comparison:** use `eq()`, `gt()` and the other comparison methods, because `==` compares object identity in JavaScript. `<` and `>` work, through `valueOf()`.
 - **Immutability:** `CarbonImmutable` never changes the original instance. In PHP Carbon, `locale()` and `settings()` change the receiver even on immutable instances.
 
-[API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated) lists every difference with its reason.
+[API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated) lists every difference with its reason, and [docs/LIMITATIONS.md](docs/LIMITATIONS.md) lists the current limitations.
 
 ## Development
 
@@ -410,6 +410,7 @@ Regenerating the PHP reference data (`npm run fixtures`) needs PHP 8.2 or later 
 |---|---|
 | [handoff.md](handoff.md) | Milestone log: status, verification, limitations, next steps |
 | [API-COMPATIBILITY.md](API-COMPATIBILITY.md) | Carbon API compatibility, known differences and implementation status |
+| [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Known limitations and why they exist |
 | [docs/locales.md](docs/locales.md) | Generated locale compatibility matrix |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture |
 | [TECHNICAL-DECISIONS.md](TECHNICAL-DECISIONS.md) | Decisions and the evidence behind them |
@@ -419,4 +420,4 @@ Regenerating the PHP reference data (`npm run fixtures`) needs PHP 8.2 or later 
 
 ## License
 
-MIT, as declared in `package.json`. A `LICENSE` file has not been added yet.
+[MIT](LICENSE). Locale data comes from Carbon and parent-locale data from Symfony, both MIT; timezone data comes from the IANA tz database (public domain). See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

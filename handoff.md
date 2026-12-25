@@ -15,8 +15,8 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M2 Core date engine | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m2--core-date-engine-2026-12-25) |
 | M3 Advanced date functionality | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m3--advanced-date-functionality-2026-12-25) |
 | M4 Localization | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
-| M5 Advanced Carbon features | **Complete — awaiting review** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
-| M6 Compatibility and release | Not started | — | — |
+| M5 Advanced Carbon features | **Complete — approved 2026-12-25, released as v0.5.0** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
+| M6 Compatibility and release | In progress | — | — |
 
 ---
 
