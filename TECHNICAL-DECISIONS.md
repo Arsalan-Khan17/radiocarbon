@@ -178,6 +178,8 @@ Covered by D-03. `endOf*` returns `.999999` in microsecond mode (default) and `.
 
 ## D-10 Free-form parsing: port PHP's documented grammar; strict and lenient modes ⚑ REVIEW (scope)
 
+**Status (Milestone 6).** Differentially tested on 4,438 inputs with PHP as the oracle: `parse` (215), `parse-corpus` (1,223, every php.net format family and their combinations), and `parse-random` (3,000 seeded combinations). All are identical. The corpus found 10 porting errors, fixed against timelib's own sources (`parse_date.re`, `tm2unixtime.c`); see handoff.md M6. Carbon's test-clock path (`mockConstructorParameters`, two-base `hasRelativeKeywords`) is ported exactly.
+
 **Context.** `parse()`, `make()`, `modify()`, `new Carbon(string)` and `CarbonInterval::createFromDateString()` rely on PHP's **timelib** parser (strtotime grammar). JS has no equivalent. `Date.parse` is implementation-defined and must not be used. **[measured]** `parse('last day of next month')` with now = 2026-01-15 10:00 → `2026-02-28 10:00:00`.
 
 **Decision.**
@@ -284,6 +286,12 @@ Covered by D-03. `endOf*` returns `.999999` in microsecond mode (default) and `.
 
 ## D-18 Packaging
 
+**As implemented (Milestone 6).**
+- Each entry has separate ESM (`.js` + `.d.ts`) and CommonJS (`.cjs` + `.d.cts`) conditions. The `.d.cts` files are generated from the `.d.ts` files with relative specifiers, including `declare module` augmentations, rewritten to `.cjs`. `typesVersions` covers `moduleResolution: node`. `arethetypeswrong` reports no problems.
+- Public class names are pinned (`src/core/classNames.ts`), and the build keeps names: `serialize()` and error messages use them, and application minifiers would otherwise rename them.
+- `radiocarbon/testing` is a thin wrapper over the main entry, so it shares the default factory in both module systems.
+- `tools/release/check-package.mjs` installs the packed tarball in a clean project. It runs ESM and CJS smoke tests, a minified application bundle, and TypeScript 5 and 7 consumers.
+
 - Language: TypeScript 5.x, `strict: true`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`. No `any` in public types except macro argument bags, where it is documented.
 - Output: ESM (primary) and CJS (via dual build), `.d.ts`, `sideEffects: false` except locale registration modules.
 - Entry points: `radiocarbon` (default, polyfill-capable), `radiocarbon/native`, `radiocarbon/locales/<id>`, `radiocarbon/testing`, `radiocarbon/data/*`.
@@ -332,6 +340,8 @@ Carbon 3.16.1 defines 31 exception classes in `src/Carbon/Exceptions` **[source]
 
 ## D-21 Testing and compatibility strategy
 
+**As implemented (Milestone 6).** 47,983 PHP-generated fixture cases in 15 areas, 135 unit tests, closure parity for 142 locale functions, release checks (package, types, examples, bundle size). No property-based testing library is used: the seeded `parse-random` area plays that role, with PHP as the oracle.
+
 1. **Unit tests** (Vitest) per core module and per public method, covering the edge cases in spec §19.
 2. **Compatibility fixtures** (spec §20). `tools/fixtures/generate.php` runs operation specs through PHP Carbon 3.16.1 and writes JSON `{operation, receiver, args, settings, expected | expectedError, carbon_version, tzdb_version}`. A TS runner replays them. **Expected values are only ever produced by PHP**: none are hand-written.
 3. **Property tests** (fast-check): invariants such as mutable/immutable equivalence, `add(n).sub(n)` round-trips where Carbon guarantees them, and comparison transitivity.
@@ -378,6 +388,9 @@ Each one was found by reading Carbon 3.16.1 source and/or measuring it, and is r
 | 9 | `startOfTime()` / `endOfTime()` use years ±1.1×10¹⁸ | the earliest / latest instant Temporal can represent (-271821-04-20T00:00Z, +275760-09-13T00:00Z); `isStartOfTime()` / `isEndOfTime()` behave as in PHP (only the returned value, cleared by any copy) | Temporal's range is ±271,821 years |
 | 10 | Inside a macro called statically, `$this` is unset (PHP binds the closure to the class scope only) | `this` is the class; `Class.context()` is `null` as in PHP | Closest JS equivalent of PHP's static scope |
 | 11 | A macro named like a built-in method is accepted but can never be called | rejected with `InvalidArgumentError` at registration (ARCHITECTURE §7) | Turns a silent no-op into an explicit error |
+| 14 | `CarbonPeriodImmutable::resetDateInterval()` keeps the old interval: it calls `setDateInterval()` on its copy and discards the result (measured) | resets the interval to 1 day, as the mutable class does | A Carbon bug: the method does not do what it is named for |
+| 13 | `Translator::getMessages()` returns the nested arrays of the locale file | flattened with dot keys (`months.0`), the form Symfony catalogues use internally; same keys and values | One representation for locale data, custom messages and catalogues (D-13) |
+| 12 | `CarbonInterval::toDuration()` throws `InvalidIntervalException` when the interval has years, months, weeks or days (PHP's `Time\Duration` holds only fixed-length units; measured) | converts to `Temporal.Duration`, which holds date units | The JS target type can represent the value; refusing would discard information for no reason |
 
 Reproduced on purpose (Carbon quirks that are well-defined, not bugs to fix): `addUTC*` drops microseconds (`setTimestamp(int)`); `addUTCMicroseconds(1.5)` throws because Carbon re-parses `@ts.µs.5`; negative timestamps apply the µs fraction backwards in that path; `closest()`/`farthest()` return the argument as given (possibly a string); `createFromTimestamp()` returns a `+00:00` offset zone, not `UTC`.
 

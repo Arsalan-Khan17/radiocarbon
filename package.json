@@ -29,34 +29,60 @@
     "./dist/testing.cjs"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./native": {
-      "types": "./dist/native.d.ts",
-      "import": "./dist/native.js",
-      "require": "./dist/native.cjs"
-    },
-    "./locales/*": {
-      "types": "./dist/locales/locale.d.ts",
-      "import": "./dist/locales/*.js",
-      "require": "./dist/locales/*.cjs"
-    },
-    "./data/tz": {
-      "types": "./dist/data/tz.d.ts",
-      "import": "./dist/data/tz.js",
-      "require": "./dist/data/tz.cjs"
+      "import": {
+        "types": "./dist/native.d.ts",
+        "default": "./dist/native.js"
+      },
+      "require": {
+        "types": "./dist/native.d.cts",
+        "default": "./dist/native.cjs"
+      }
     },
     "./testing": {
-      "types": "./dist/testing.d.ts",
-      "import": "./dist/testing.js",
-      "require": "./dist/testing.cjs"
-    }
+      "import": {
+        "types": "./dist/testing.d.ts",
+        "default": "./dist/testing.js"
+      },
+      "require": {
+        "types": "./dist/testing.d.cts",
+        "default": "./dist/testing.cjs"
+      }
+    },
+    "./data/tz": {
+      "import": {
+        "types": "./dist/data/tz.d.ts",
+        "default": "./dist/data/tz.js"
+      },
+      "require": {
+        "types": "./dist/data/tz.d.cts",
+        "default": "./dist/data/tz.cjs"
+      }
+    },
+    "./locales/*": {
+      "import": {
+        "types": "./dist/locales/locale.d.ts",
+        "default": "./dist/locales/*.js"
+      },
+      "require": {
+        "types": "./dist/locales/locale.d.cts",
+        "default": "./dist/locales/*.cjs"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -77,8 +103,14 @@
     "fixtures": "php -d date.timezone=UTC -d serialize_precision=-1 tools/fixtures/generate.php",
     "inventory": "php tools/carbon-reference/dump-api.php > tools/carbon-reference/api-dump.json && node tools/inventory/generate-inventory.mjs",
     "fixtures:cases": "node tools/fixtures/build-cases.mjs",
+    "fixtures:classify": "vitest run tests/compatibility/runner.test.ts; node tools/fixtures/prune-members.mjs && node tools/fixtures/classify-divergences.mjs",
     "check": "tsc --noEmit -p . && node tools/codegen/generate.mjs --check && vitest run",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "examples": "node tools/release/run-examples.mjs",
+    "check:package": "node tools/release/check-package.mjs",
+    "size": "node tools/release/bundle-size.mjs",
+    "bench": "node tools/release/bench.mjs",
+    "docs:api": "npx --yes -p typescript@5.9 -p typedoc@0.28 typedoc"
   },
   "dependencies": {
     "temporal-polyfill": "1.0.9"
@@ -97,5 +129,21 @@
   "homepage": "https://github.com/Arsalan-Khan17/radiocarbon#readme",
   "bugs": {
     "url": "https://github.com/Arsalan-Khan17/radiocarbon/issues"
+  },
+  "typesVersions": {
+    "*": {
+      "native": [
+        "dist/native.d.ts"
+      ],
+      "testing": [
+        "dist/testing.d.ts"
+      ],
+      "data/tz": [
+        "dist/data/tz.d.ts"
+      ],
+      "locales/*": [
+        "dist/locales/locale.d.ts"
+      ]
+    }
   }
 }

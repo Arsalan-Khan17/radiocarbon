@@ -2,6 +2,7 @@
  * Carbon — the mutable date class (spec §3.1). Mutating operations modify the instance and
  * return it for chaining.
  */
+import { pinClassName } from '../core/classNames.js';
 import { CarbonStatics } from './statics.js';
 import { registry } from './registry.js';
 import { CarbonTimeZone } from '../timezone/CarbonTimeZone.js';
@@ -31,3 +32,5 @@ export class Carbon extends CarbonStatics {
 }
 
 registry.Carbon = Carbon;
+
+pinClassName(Carbon, 'Carbon');

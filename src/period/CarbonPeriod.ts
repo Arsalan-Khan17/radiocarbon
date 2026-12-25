@@ -8,6 +8,7 @@
  *
  * Deprecated public properties ($start, $end, …) are not provided (D-23): use the getters.
  */
+import { pinClassName } from '../core/classNames.js';
 import { CarbonBase } from '../carbon/CarbonBase.js';
 import { assertMacroName, bindMacroContext, installShim, mixinMacros, type MacroFunction } from '../macros/core.js';
 import { registry } from '../carbon/registry.js';
@@ -1037,3 +1038,6 @@ function installPeriodMacro(name: string): void {
     return (this as unknown as { callMacro(n: string, ...a: unknown[]): unknown }).callMacro(name, ...args);
   });
 }
+
+pinClassName(CarbonPeriod, 'CarbonPeriod');
+pinClassName(CarbonPeriodImmutable, 'CarbonPeriodImmutable');

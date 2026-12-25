@@ -1,4 +1,4 @@
-# CI skeleton (WP0). Fixtures are committed: PHP is only needed to regenerate them
+# CI. Fixtures are committed: PHP is only needed to regenerate them
 # (`npm run fixtures:cases && npm run fixtures`), not to run the suite.
 name: ci
 on:
@@ -24,3 +24,36 @@ jobs:
         env:
           RADIOCARBON_ENGINE: ${{ matrix.engine == 'js-temporal' && 'js-temporal' || '' }}
       - run: npm run build
+
+  # What users install: packed tarball in a clean project, type declarations, examples, bundle size
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:package
+      - run: npx --yes @arethetypeswrong/cli@0.18 --pack .
+      - run: npm run examples
+      - run: npm run size
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-size
+          path: docs/bundle-size.md
+
+  api-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run docs:api
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api-reference
+          path: docs/api

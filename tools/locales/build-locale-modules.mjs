@@ -51,3 +51,22 @@ function withTestNow(date, callback) { return ${factory}.getDefaultInstance().wi
 writeFileSync(join(ROOT, 'dist/testing.js'), `import { FactoryImmutable } from './index.js';\n${testingBody('FactoryImmutable')}export { travelTo, travelBack, withTestNow };\n`);
 writeFileSync(join(ROOT, 'dist/testing.cjs'), `'use strict';\nconst { FactoryImmutable } = require('./index.cjs');\n${testingBody('FactoryImmutable')}module.exports = { travelTo, travelBack, withTestNow };\n`);
 console.log('testing entry: dist/testing.{js,cjs}');
+
+// CommonJS type declarations: every .d.ts gets a .d.cts twin whose relative imports point at .cjs
+// (TypeScript reads .d.ts as ESM in a "type": "module" package, which misleads require() users)
+import { readdirSync as listDir, statSync as statOf } from 'node:fs';
+let dcts = 0;
+const walkTypes = (dir) => {
+  for (const name of listDir(dir)) {
+    const full = join(dir, name);
+    if (statOf(full).isDirectory()) walkTypes(full);
+    else if (name.endsWith('.d.ts')) {
+      // relative specifiers in imports, re-exports, import() types and `declare module` augmentations
+      const src = readFileSync(full, 'utf8').replace(/((?:from|import|declare module)\s*\(?\s*['"])(\.{1,2}\/[^'"]+?)\.js(['"])/g, '$1$2.cjs$3');
+      writeFileSync(full.replace(/\.d\.ts$/, '.d.cts'), src);
+      dcts++;
+    }
+  }
+};
+walkTypes(join(ROOT, 'dist'));
+console.log(`CommonJS declarations: ${dcts} .d.cts files`);

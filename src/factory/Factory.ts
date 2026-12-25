@@ -10,7 +10,9 @@
  * class's static method with this factory active, inject the factory timezone setting into the
  * method's timezone parameter, then apply the remaining settings to the result.
  */
+import { pinClassName } from '../core/classNames.js';
 import { macroHooks } from '../macros/core.js';
+import { Translator } from '../i18n/Translator.js';
 import { clockHook } from '../context/clock.js';
 import { getDefaultTimezone, setDefaultTimezone } from '../context/runtime.js';
 import { RuntimeError } from '../errors/index.js';
@@ -40,7 +42,7 @@ const testNowScopes: ScopeStore | null = (() => {
 /** Index of the timezone parameter of each creation method (from the Reflection dump). */
 const TZ_PARAM_INDEX: Record<string, number> = {
   now: 0, today: 0, tomorrow: 0, yesterday: 0,
-  parse: 1, rawParse: 1, parseFromLocale: 2,
+  parse: 1, rawParse: 1, parseFromLocale: 2, make: 1,
   create: 6, createSafe: 6, createStrict: 6,
   createFromDate: 3, createMidnightDate: 3, createFromTime: 3, createFromTimeString: 1,
   createFromFormat: 2, rawCreateFromFormat: 2, createFromIsoFormat: 2,
@@ -205,7 +207,9 @@ export class Factory {
     this._translator = translator;
   }
 
+  /** Carbon Factory::getTranslator(): `$this->translator ??= Translator::get()`. */
   getTranslator(): unknown {
+    this._translator ??= Translator.get();
     return this._translator;
   }
 
@@ -357,7 +361,7 @@ export class Factory {
   yesterday(timezone?: TimeZoneInput | null): DateLike { return this._create('yesterday', [timezone]); }
   parse(time?: unknown, timezone?: TimeZoneInput | null): DateLike { return this._create('parse', [time, timezone]); }
   rawParse(time?: unknown, timezone?: TimeZoneInput | null): DateLike { return this._create('rawParse', [time, timezone]); }
-  make(value: unknown): DateLike { return this._create('make', [value]); }
+  make(value: unknown, timezone?: TimeZoneInput | null): DateLike { return this._create('make', [value, timezone]); }
   instance(date: unknown): DateLike { return this._create('instance', [date]); }
   create(...args: unknown[]): DateLike { return this._create('create', args); }
   createSafe(...args: unknown[]): DateLike { return this._create('createSafe', args); }
@@ -471,3 +475,6 @@ export class FactoryImmutable extends Factory {
 }
 
 clockHook.current = () => FactoryImmutable.getCurrentClock();
+
+pinClassName(Factory, 'Factory');
+pinClassName(FactoryImmutable, 'FactoryImmutable');

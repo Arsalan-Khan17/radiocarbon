@@ -13,6 +13,7 @@ import { InvalidArgumentError, UnitError } from '../../errors/index.js';
 import { OverflowMode } from '../../enums/index.js';
 import { phpRound } from './rounding.js';
 import { ARITH, ROUND, COMPARE, WEEKDAY_IS, DIFF_UTC, OF_IN } from '../../generated/magic.js';
+import { SIMPLE_GET } from './units.js';
 
 type Fn = (this: CarbonBase, ...args: unknown[]) => unknown;
 const proto = CarbonBase.prototype as unknown as Record<string, Fn>;
@@ -97,6 +98,10 @@ function ofValue(self: CarbonBase, first: string, second: string): number {
 for (const [name, first, op, second] of OF_IN) {
   if (op === 'Of') {
     install(name, function (value?: unknown) {
+      // Carbon callGetOrSet(): no value → get(name), where a real property (weekOfYear = ISO week,
+      // weekOfMonth…) wins over the generic unit-of-unit computation
+      const property = SIMPLE_GET[name];
+      if ((value === undefined || value === null) && property) return property(this);
       const current = ofValue(this, first, second);
       if (value === undefined || value === null) return current;
       if (!Number.isInteger(value)) throw new UnitError(`->${name} expects integer value`);
@@ -104,6 +109,8 @@ for (const [name, first, op, second] of OF_IN) {
     });
   } else {
     install(name, function () {
+      const property = SIMPLE_GET[name];
+      if (property) return property(this);
       const start = this.copy().startOf(second);
       return phpRound(start.diffInUnit(first, start.copy().add(second, 1)));
     });

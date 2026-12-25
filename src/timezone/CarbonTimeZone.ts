@@ -8,6 +8,7 @@
  * Resolution order reproduced from observed behaviour: exact "UTC" → identifier; offset forms;
  * abbreviation table (generated from PHP, src/data/tz-abbr.json); identifier via the engine.
  */
+import { pinClassName } from '../core/classNames.js';
 import { T, type Temporal } from '../engine/index.js';
 import { InvalidArgumentError, InvalidCastError, InvalidTimeZoneError, UnsupportedOperationError } from '../errors/index.js';
 import { canonicalZoneId, requireTzData, zoneStateAt } from './tzdata.js';
@@ -16,6 +17,8 @@ import { currentClock } from '../context/clock.js';
 
 /** PHP sorts identifiers case-insensitively (Australia/North before Australia/NSW). */
 const strcasecmp = (a: string, b: string): number => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0);
+/** Carbon resolveCarbon(null): now from the active clock (test clock included), as an instant. */
+const nowInstant = (): Temporal.Instant => ((registry.CarbonImmutable as { now(): { toInstant(): Temporal.Instant } } | null)?.now().toInstant() ?? T().Now.instant());
 const strictModeEnabled = (): boolean => (registry.Carbon as { isStrictModeEnabled?(): boolean } | null)?.isStrictModeEnabled?.() ?? true;
 import abbrData from '../data/tz-abbr.json' with { type: 'json' };
 
@@ -201,7 +204,7 @@ export class CarbonTimeZone {
 
   /** PHP DateTimeZone::getOffset(): seconds east of UTC at the given instant (default now). */
   getOffset(date?: { toInstant(): Temporal.Instant } | Temporal.Instant | null): number {
-    const instant = date == null ? T().Now.instant() : 'toInstant' in date ? date.toInstant() : date;
+    const instant = date == null ? nowInstant() : 'toInstant' in date ? date.toInstant() : date;
     return Math.round(instant.toZonedDateTimeISO(this.#temporalId).offsetNanoseconds / 1e9);
   }
 
@@ -250,7 +253,7 @@ export class CarbonTimeZone {
     const first = this.#name[0];
     if (first !== '+' && first !== '-') return this.#name;
     const d = requireTzData('CarbonTimeZone.toRegionName() for offset timezones');
-    const instant = date === null ? T().Now.instant() : 'toInstant' in date ? date.toInstant() : date;
+    const instant = date === null ? nowInstant() : 'toInstant' in date ? date.toInstant() : date;
     const offset = this.getOffset(instant);
     const fromTable = d.fallback[`${offset}:${isDST ? 1 : 0}`];
     if (fromTable) return fromTable;
@@ -265,7 +268,7 @@ export class CarbonTimeZone {
     const name = this.toRegionName(date);
     if (name !== null) return new CarbonTimeZone(name);
     if (strictModeEnabled()) {
-      const instant = date === null ? T().Now.instant() : 'toInstant' in date ? date.toInstant() : date;
+      const instant = date === null ? nowInstant() : 'toInstant' in date ? date.toInstant() : date;
       throw new InvalidTimeZoneError(`Unknown timezone for offset ${this.getOffset(instant)} seconds.`);
     }
     return null;
@@ -348,3 +351,5 @@ export class CarbonTimeZone {
     return this.#name;
   }
 }
+
+pinClassName(CarbonTimeZone, 'CarbonTimeZone');

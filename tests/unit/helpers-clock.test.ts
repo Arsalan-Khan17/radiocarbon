@@ -46,7 +46,7 @@ describe('remaining statics and helpers (measured)', () => {
   });
   it('getPaddedUnit, carbonize, cast', () => {
     const d = CarbonImmutable.parse('2026-06-05 07:00');
-    expect([d.getPaddedUnit('day'), d.getPaddedUnit('year', 6), d.getPaddedUnit('hour', 3, 'x', 0)]).toEqual(['05', '002026', '7xx']);
+    expect([d.getPaddedUnit('day'), d.getPaddedUnit('year', 6), d.getPaddedUnit('hour', 3, 'x', 1)]).toEqual(['05', '002026', '7xx']);
     expect(d.carbonize('2026-01-01 10:00').toDateTimeString()).toBe('2026-01-01 10:00:00');
     expect(d.carbonize(CarbonInterval.days(3)).toDateString()).toBe('2026-06-08');
     expect(d.carbonize(CarbonPeriod.create('2026-02-01', '2026-02-03')).toDateString()).toBe('2026-02-01');

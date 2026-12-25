@@ -244,9 +244,15 @@ function addOrSub(self: CarbonBase, sign: 1 | -1, args: unknown[]): CarbonBase {
   let [unit, value = 1, overflow = null, anchorDay = null] = args as [unknown, unknown, OverflowArg, number | null];
   unit = Unit.toNameIfUnit(unit);
   value = Unit.toNameIfUnit(value);
+  // Carbon: a lone string goes through CarbonInterval::make($unit, [], true) ("day" → 1 day), and the
+  // interval is then applied as a converter (below)
   if (typeof unit === 'string' && args.length === 1) {
-    const iv = toInterval(unit);
-    return sign === 1 ? rawAdd(self, iv) : rawSub(self, iv);
+    const made = CarbonInterval.make(unit, null, true);
+    if (made === null) {
+      const iv = toInterval(unit);
+      return sign === 1 ? rawAdd(self, iv) : rawSub(self, iv);
+    }
+    unit = made;
   }
   // Carbon: a CarbonConverterInterface (CarbonInterval) is applied `value` times through convertDate()
   if (unit instanceof CarbonInterval) {

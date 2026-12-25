@@ -10,6 +10,7 @@
  * - Locale names are normalised like Carbon (fr-ca → fr_CA, zh-hant → zh_Hant); unknown regional
  *   variants fall back to their language when that exists, as Carbon's setLocale() does.
  */
+import { pinClassName } from '../core/classNames.js';
 import { getLocaleMessages, availableLocales, isShippedLocale, type Messages } from './registry.js';
 import parentsData from '../data/locale-parents.json' with { type: 'json' };
 import { InvalidArgumentError, UnsupportedOperationError } from '../errors/index.js';
@@ -453,3 +454,6 @@ export function flattenMessages(messages: Record<string, unknown>, prefix = ''):
   }
   return out;
 }
+
+pinClassName(Translator, 'Translator');
+pinClassName(MessageCatalogue, 'MessageCatalogue');

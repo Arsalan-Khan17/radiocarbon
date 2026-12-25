@@ -9,4 +9,6 @@ export default defineConfig({
   treeshake: true,
   target: 'es2022',
   shims: true, // import.meta.url in the CJS build (locale data loader)
+  // class names are part of behaviour (serialize() "class", error messages, inspect): keep them
+  keepNames: true,
 });

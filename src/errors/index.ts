@@ -57,6 +57,9 @@ export const UnknownGetterError = define('UnknownGetterError', 'UNKNOWN_GETTER',
 export const UnknownMethodError = define('UnknownMethodError', 'UNKNOWN_METHOD', 'UnknownMethodException', BadMethodCallError);
 export const UnknownSetterError = define('UnknownSetterError', 'UNKNOWN_SETTER', 'UnknownSetterException', InvalidArgumentError);
 export const UnknownUnitError = define('UnknownUnitError', 'UNKNOWN_UNIT', 'UnknownUnitException', InvalidArgumentError);
+// PHP's native DateMalformedIntervalStringException (new DateInterval() with a bad spec, PHP ≥ 8.3)
+export const DateMalformedIntervalStringError = define('DateMalformedIntervalStringError', 'DATE_MALFORMED_INTERVAL', 'DateMalformedIntervalStringException', InvalidIntervalError);
+export type DateMalformedIntervalStringError = InstanceType<typeof DateMalformedIntervalStringError>;
 // PHP's native ValueError (BackedEnum::from() with an unknown value); an InvalidArgumentError here
 export const ValueError = define('ValueError', 'VALUE', 'ValueError', InvalidArgumentError);
 export type ValueError = InstanceType<typeof ValueError>;

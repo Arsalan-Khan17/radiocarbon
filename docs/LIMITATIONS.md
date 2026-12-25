@@ -2,7 +2,7 @@
 
 The current limits of radiocarbon v0.5.0, collected from the milestone log ([handoff.md](../handoff.md)). Behaviours that differ from PHP Carbon *on purpose* are listed separately in [API-COMPATIBILITY.md §5](../API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Each entry says why the limit exists and whether it is planned to change.
 
-Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 43,646 of 43,760 fixture cases identical to PHP Carbon 3.16.1. Each of the 114 differences is documented in `tests/compatibility/known-divergences.json`.
+Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 47,869 of 47,983 fixture cases identical to PHP Carbon 3.16.1. Each of the 114 differences is documented in `tests/compatibility/known-divergences.json`.
 
 ## Language and runtime limits (cannot be removed)
 
@@ -28,16 +28,18 @@ Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 
 
 | Limit | Why | Status |
 |---|---|---|
-| The free-form parser (`parse()`, `modify()`) is a port of PHP's timelib grammar and passes 215 parse cases plus the modify/change cases. The grammar is large, so the parser is rated **Partial** until a wider differential corpus has run. | Size of the php.net date grammar (D-10) | Corpus expansion in Milestone 6 |
+| The free-form parser (`parse()`, `modify()`) is a port of PHP's timelib grammar. It passes 4,438 differential cases: 215 hand-picked, 1,223 covering every format family on php.net and their combinations, and 3,000 seeded random combinations. A finite corpus cannot prove a grammar this large equivalent, so inputs outside these families may still differ. | Size of the php.net date grammar (D-10) | Report differences as issues; each becomes a fixture |
 | In browsers, concurrent async `withTestNow()` scopes share one clock | No `AsyncLocalStorage` in browsers | Use one factory per test (D-15) |
 | `CarbonInterval.setCascadeFactors()` is global, and interval/period macro registries are per class, as in Carbon (static in PHP) | Mirrors Carbon's static state | — |
 | In CommonJS, `index.cjs` and `native.cjs` are separate bundles. Locale and timezone data and the test clock of `radiocarbon/testing` are shared, but other module state (factories, macros) is not. | Two entry bundles | Use one entry per application |
-| The main bundle always contains English and all 142 locale functions (496 KB unminified, 120 KB gzipped, temporal-polyfill excluded) | Not optimised yet | Bundle-size work in Milestone 6 |
-| Native Temporal on Safari is unverified; the polyfills have not been run against test262 | Not measured yet | Milestone 6 |
+| An application bundle of the main entry is 101 KiB gzipped without the polyfill (120 KiB with it), measured in [bundle-size.md](bundle-size.md). It always contains English, the 142 locale functions and the language-name list; unused methods cannot be tree-shaken because they live on the class prototypes, as in Carbon. | Carbon's API is instance methods; the language list backs `Language` synchronously | Possible later: lazy language names |
+| Native Temporal on Safari is unverified, and the polyfills have not been run against test262 by this project | Not measured (no Safari in CI) | Open |
+| Speed: with temporal-polyfill most operations run at 40k–1.4M ops/s on the measured machine; with `@js-temporal/polyfill` they are 10–50× slower | Polyfill cost ([benchmarks.md](benchmarks.md)) | Native Temporal will be faster; not yet measured |
 
 ## Project status
 
 | Item | Status |
 |---|---|
 | npm | Not published yet; install from GitHub (README) |
-| CI, ESLint, property-based tests, API reference | Milestone 6 |
+| CI | Tests on Node 22/24/26 × two engines, package check, `arethetypeswrong`, examples, bundle size, API reference |
+| ESLint | Not set up (type checking is strict; no linter rules beyond it) |

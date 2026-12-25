@@ -158,6 +158,9 @@ Equivalent family matrices for CarbonInterval and CarbonPeriod are at the top of
 | 25 | `$this` in a macro called statically | unset | the class | D-24 #10 |
 | 26 | Macro named like a built-in method | accepted, never called | `InvalidArgumentError` | D-24 #11 |
 | 27 | Calling a macro that has no shim (registered only as a generic macro) | `$d->anything()` through `__call` | `d.callMacro('anything')` (JS has no catch-all method hook) | ARCHITECTURE §7 |
+| 31 | `CarbonPeriodImmutable::resetDateInterval()` | keeps the old interval (Carbon bug) | resets to 1 day | D-24 #14 |
+| 30 | `Translator::getMessages()` | nested arrays as in the locale file | flattened dot keys (`months.0`) | D-24 #13 |
+| 29 | `CarbonInterval::toDuration()` with year/month/week/day units | `InvalidIntervalException` | converts to `Temporal.Duration` | D-24 #12 |
 | 28 | UTC offsets where the engine's tz database differs from PHP's (pre-1970 history of linked zones; rule changes newer than the engine's tzdata) | PHP's bundled timezonedb | the Temporal engine's database; abbreviations still match PHP | D-12, D-17; 112 documented fixture cases |
 
 ---
@@ -212,6 +215,8 @@ Members still missing from the inventory at the end of M4 (all implemented in M5
 | Test clocks: `setTestNow`, `withTestNow` (async-scoped), `setTestNowAndTimezone`, `handleTestNowClosure`, `sleep`, `radiocarbon/testing` | Implemented | — |
 | Timezone datasets: `T`/`I`, `getAbbr`, `getLocation`, `listIdentifiers`, `listAbbreviations`, `toRegionName`/`toRegionTimeZone`, `getTransitions` abbreviations | Implemented, 6,198/6,310 (112 documented database differences) | — |
 | Remaining statics/helpers: `carbonize`, `cast`, `getPaddedUnit`, `getTimeFormatByPrecision`, `getWeekStartsAt`/`EndsAt`, `startOfTime`/`endOfTime`, `getClock`, translator directories, `addResource` | Implemented | — |
+
+**Milestone 6 (2026-12-25):** **47,983 cases, 47,869 identical**; the 114 documented differences are unchanged. Two new parser areas, `parse-corpus` (1,223) and `parse-random` (3,000), are both at 100% after 10 fixes in the timelib port. The free-form parser moves from *Partial* to *differentially tested on 4,438 inputs* (D-10). Packaging is verified by `arethetypeswrong` (no problems) and a clean-install check of ESM, CommonJS and TypeScript 5/7 consumers.
 
 ## 6. Locale compatibility matrix
 

@@ -298,8 +298,10 @@ export abstract class CarbonStatics extends CarbonBaseWithConstants {
   }
 
   /** Whether createFromFormat() would succeed for this input. */
-  static canBeCreatedFromFormat(date: string | null, format: string): boolean {
-    if (date === null) return false;
+  static canBeCreatedFromFormat(dateInput: unknown, format: string): boolean {
+    if (dateInput === null || dateInput === undefined) return false;
+    // PHP's string parameter converts objects with __toString (a Carbon date gives its toStringFormat)
+    const date = String(dateInput);
     try {
       if (parseFromFormat(format, date, null, defaultTimezoneObject(), nowFor).zdt === null) return false;
     } catch {

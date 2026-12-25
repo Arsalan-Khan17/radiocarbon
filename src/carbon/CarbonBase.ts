@@ -9,6 +9,7 @@
  * class. Every state change goes through `_commit()`: Carbon mutates and returns `this`,
  * CarbonImmutable returns a new instance.
  */
+import { pinClassName } from '../core/classNames.js';
 import { T, type Temporal } from '../engine/index.js';
 import { CONSTANTS } from '../core/units/index.js';
 import type { LocalSettings, Precision, Settings } from '../context/settings.js';
@@ -211,3 +212,5 @@ export function _installConstructFrom(fn: typeof constructFrom): void {
 }
 
 export type { Settings, LocalSettings, Precision };
+
+pinClassName(CarbonBase, 'CarbonBase');

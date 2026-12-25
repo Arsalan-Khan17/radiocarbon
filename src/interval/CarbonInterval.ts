@@ -10,12 +10,13 @@
  * $invert → `inverted` (invert() is a Carbon method);
  * DateInterval::$days is exposed as the `daysTotal` property because `days()` is a method.
  */
+import { pinClassName } from '../core/classNames.js';
 import { CarbonBase } from '../carbon/CarbonBase.js';
 import { assertMacroName, bindMacroContext, installShim, mixinMacros, type MacroFunction } from '../macros/core.js';
 import { registry } from '../carbon/registry.js';
 import { currentClock } from '../context/clock.js';
 import {
-  BadFluentConstructorError, BadFluentSetterError, BadMethodCallError, InvalidArgumentError, InvalidCastError, InvalidFormatError,
+  BadFluentConstructorError, BadFluentSetterError, BadMethodCallError, DateMalformedIntervalStringError, InvalidArgumentError, InvalidCastError, InvalidFormatError,
   InvalidIntervalError, OutOfRangeError, ParseError, RuntimeError, UnitNotConfiguredError, UnknownGetterError,
   UnknownSetterError, UnknownUnitError, UnsupportedOperationError,
 } from '../errors/index.js';
@@ -206,7 +207,8 @@ export class CarbonInterval {
       return;
     }
     const m = /^P(?:([+-]?\d*(?:\.\d+)?)Y)?(?:([+-]?\d*(?:\.\d+)?)M)?(?:([+-]?\d*(?:\.\d+)?)W)?(?:([+-]?\d*(?:\.\d+)?)D)?(?:T(?:([+-]?\d*(?:\.\d+)?)H)?(?:([+-]?\d*(?:\.\d+)?)M)?(?:([+-]?\d*(?:\.\d+)?)S)?)?$/.exec(spec);
-    if (!m) throw new InvalidIntervalError(`DateInterval::__construct(): Unknown or bad format (${spec})`);
+    // PHP ≥ 8.3: new DateInterval() throws DateMalformedIntervalStringException, which Carbon lets through
+    if (!m) throw new DateMalformedIntervalStringError(`Unknown or bad format (${spec})`);
     const n = (x: string | undefined) => (x === undefined || x === '' ? 0 : Number(x));
     const secondsRaw = m[7] ?? '0.0';
     const micro = Number((secondsRaw.split('.')[1] ?? '0').slice(0, 6).padEnd(6, '0'));
@@ -1319,3 +1321,5 @@ export declare namespace CarbonInterval {
 }
 
 void CONSTANTS; void pluralUnit; void InvalidArgumentError;
+
+pinClassName(CarbonInterval, 'CarbonInterval');

@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+/**
+ * Release check (M6, WP20): what users install, not the sources.
+ * Packs the package, installs the tarball into a temporary project, then runs:
+ *  - ESM and CommonJS smoke tests (main entry, a locale module, radiocarbon/testing, radiocarbon/data/tz)
+ *  - strict TypeScript consumers: ESM (.mts) and CommonJS (.cts) under module "nodenext", and ESM
+ *    under moduleResolution "bundler", with TypeScript 5 and the project's TypeScript
+ * Exit code 1 on any failure. Needs network access for the tarball's dependencies.
+ */
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import * as nodeModule from 'node:module';
+const require_ = () => nodeModule;
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const dir = mkdtempSync(join(tmpdir(), 'radiocarbon-pkg-'));
+const run = (cmd, args, cwd = dir) => execFileSync(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', shell: process.platform === 'win32' });
+const results = [];
+const check = (name, fn) => {
+  try {
+    const out = fn();
+    results.push([name, true, (out ?? '').trim().split('\n').pop()]);
+  } catch (e) {
+    results.push([name, false, String(e.stdout ?? '') + String(e.stderr ?? e.message)]);
+  }
+};
+
+try {
+  run('npm', ['pack', '--pack-destination', dir], ROOT);
+  const tarball = readdirSync(dir).find((f) => f.endsWith('.tgz'));
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'consumer', private: true, type: 'commonjs' }));
+  run('npm', ['install', '--no-audit', '--no-fund', join(dir, tarball)]);
+
+  writeFileSync(join(dir, 'esm.mjs'), `
+import { CarbonImmutable, CarbonInterval, CarbonTimeZone } from 'radiocarbon';
+import 'radiocarbon/locales/fr';
+import 'radiocarbon/data/tz';
+import { travelTo, travelBack } from 'radiocarbon/testing';
+travelTo('2026-07-15 12:00 UTC');
+const d = CarbonImmutable.now('Europe/Paris');
+const out = [d.locale('fr').isoFormat('LLLL'), d.format('T'), CarbonInterval.make('PT90M').forHumans(), new CarbonTimeZone('Asia/Karachi').getLocation().country_code];
+travelBack();
+// class names survive bundling (serialize() "class", error messages)
+out.push(JSON.parse(d.serialize()).class, CarbonImmutable.name);
+if (out.join('|') !== 'mercredi 15 juillet 2026 14:00|CEST|90 minutes|PK|CarbonImmutable|CarbonImmutable') { console.error(out); process.exit(1); }
+console.log('esm ok', out.join(' | '));
+`);
+  writeFileSync(join(dir, 'cjs.cjs'), `
+require('radiocarbon/locales/de');
+const { Carbon } = require('radiocarbon');
+const { travelTo, travelBack } = require('radiocarbon/testing');
+travelTo('2026-01-31 10:00 UTC');
+const out = [Carbon.now().addMonthNoOverflow().toDateString(), Carbon.now('UTC').locale('de').diffForHumans('2026-02-05 UTC')];
+travelBack();
+if (out.join('|') !== '2026-02-28|4 Tage zuvor') { console.error(out); process.exit(1); }
+console.log('cjs ok', out.join(' | '));
+`);
+  const consumer = `
+import { CarbonImmutable, Carbon, CarbonInterval, CarbonPeriod, type CarbonMacros } from 'radiocarbon';
+import { travelTo } from 'radiocarbon/testing';
+declare module 'radiocarbon' { interface CarbonMacros { isPayday(): boolean } }
+travelTo('2026-01-01');
+const d: CarbonImmutable = CarbonImmutable.parse('2026-06-25');
+const payday: boolean = d.isPayday();
+const day: number = Carbon.FRIDAY;
+const iv: CarbonInterval = d.diff('2027-01-01');
+const p: CarbonPeriod = CarbonPeriod.create('2026-01-01', '2026-01-05');
+const human: string = d.diffForHumans({ parts: 2, short: true });
+// @ts-expect-error a CarbonImmutable is not a string
+const wrong: string = d;
+export type M = CarbonMacros;
+export { payday, day, iv, p, human, wrong };
+`;
+  writeFileSync(join(dir, 'consumer.mts'), consumer);
+  writeFileSync(join(dir, 'consumer.cts'), consumer.replace("import { travelTo } from 'radiocarbon/testing';", "import { travelTo } from 'radiocarbon/testing';"));
+  const tsconfig = (extra) => JSON.stringify({ compilerOptions: { strict: true, noEmit: true, skipLibCheck: false, target: 'es2022', types: [], ...extra } });
+  writeFileSync(join(dir, 'tsconfig.node.json'), tsconfig({ module: 'nodenext', moduleResolution: 'nodenext' }).replace('}}', '},"files":["consumer.mts","consumer.cts"]}'));
+  writeFileSync(join(dir, 'tsconfig.bundler.json'), tsconfig({ module: 'esnext', moduleResolution: 'bundler' }).replace('}}', '},"files":["consumer.mts"]}'));
+
+  check('ESM smoke (main, locale module, data/tz, testing)', () => run('node', ['esm.mjs']));
+  // an application bundle minified without keepNames must still serialize the right class
+  writeFileSync(join(dir, 'minified-entry.mjs'), `
+import { CarbonImmutable, Carbon } from 'radiocarbon';
+const s = CarbonImmutable.parse('2026-01-01 10:00', 'UTC').serialize();
+const ok = JSON.parse(s).class === 'CarbonImmutable' && CarbonImmutable.fromSerialized(s).toDateTimeString() === '2026-01-01 10:00:00' && Carbon.name === 'Carbon';
+if (!ok) { console.error(s); process.exit(1); }
+console.log('minified bundle ok', JSON.parse(s).class);
+`);
+  check('application bundle minified by esbuild (no keepNames)', () => {
+    const { createRequire } = require_();
+    const esbuild = createRequire(join(ROOT, 'package.json'))('esbuild');
+    esbuild.buildSync({ entryPoints: [join(dir, 'minified-entry.mjs')], bundle: true, minify: true, format: 'esm', platform: 'node', outfile: join(dir, 'minified-out.mjs'), absWorkingDir: dir, logLevel: 'silent' });
+    return run('node', ['minified-out.mjs']);
+  });
+  check('CommonJS smoke (main, locale module, testing)', () => run('node', ['cjs.cjs']));
+  const projectTsc = join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'tsc.cmd' : 'tsc');
+  check('types: TypeScript 5, nodenext, ESM + CJS consumers', () => run('npx', ['--yes', '-p', 'typescript@5', 'tsc', '-p', 'tsconfig.node.json']) || 'ok');
+  check('types: TypeScript 5, bundler resolution', () => run('npx', ['--yes', '-p', 'typescript@5', 'tsc', '-p', 'tsconfig.bundler.json']) || 'ok');
+  check('types: project TypeScript, nodenext, ESM + CJS consumers', () => run(projectTsc, ['-p', 'tsconfig.node.json']) || 'ok');
+} finally {
+  for (const [name, ok, detail] of results) console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? (detail ? `  (${detail})` : '') : `\n${detail}`}`);
+  rmSync(dir, { recursive: true, force: true });
+}
+process.exit(results.length > 0 && results.every(([, ok]) => ok) ? 0 : 1);

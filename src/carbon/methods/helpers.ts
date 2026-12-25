@@ -52,12 +52,12 @@ P.cast = function <C>(this: CarbonBase, ctor: { instance(date: CarbonBase): C } 
   return (ctor as { instance(date: CarbonBase): C }).instance(this);
 } as CarbonBase['cast'];
 
-/** PHP STR_PAD_RIGHT = 0, STR_PAD_LEFT = 1, STR_PAD_BOTH = 2. */
+/** PHP STR_PAD_LEFT = 0, STR_PAD_RIGHT = 1, STR_PAD_BOTH = 2 (measured: getPaddedUnit('day', 4, '0', 1) → "1500"). */
 function strPad(input: string, length: number, pad: string, type: number): string {
   const missing = length - input.length;
   if (missing <= 0 || pad === '') return input;
   const fill = (n: number) => pad.repeat(Math.ceil(n / pad.length)).slice(0, n);
-  if (type === 0) return input + fill(missing);
+  if (type === 1) return input + fill(missing);
   if (type === 2) {
     const left = Math.floor(missing / 2);
     return fill(left) + input + fill(missing - left);
@@ -65,7 +65,7 @@ function strPad(input: string, length: number, pad: string, type: number): strin
   return fill(missing) + input;
 }
 
-P.getPaddedUnit = function (unit, length = 2, padString = '0', padType = 1) {
+P.getPaddedUnit = function (unit, length = 2, padString = '0', padType = 0) {
   const value = Number(this.get(unit));
   return (value < 0 ? '-' : '') + strPad(String(Math.abs(value)), length, padString, padType);
 };

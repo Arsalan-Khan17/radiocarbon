@@ -2,6 +2,7 @@
  * CarbonImmutable — the immutable date class (spec §3.2). Every modification returns a new
  * instance; the receiver never changes.
  */
+import { pinClassName } from '../core/classNames.js';
 import { CarbonStatics } from './statics.js';
 import { registry } from './registry.js';
 import { CarbonTimeZone } from '../timezone/CarbonTimeZone.js';
@@ -50,3 +51,5 @@ export class CarbonImmutable extends CarbonStatics {
 }
 
 registry.CarbonImmutable = CarbonImmutable;
+
+pinClassName(CarbonImmutable, 'CarbonImmutable');

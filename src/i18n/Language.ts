@@ -1,4 +1,5 @@
 /** Carbon\Language (data: Carbon List/languages.php + regions.php → src/data/languages.json). */
+import { pinClassName } from '../core/classNames.js';
 import data from '../data/languages.json' with { type: 'json' };
 
 type Names = { isoName: string; nativeName: string };
@@ -62,3 +63,5 @@ export class Language {
   jsonSerialize(): string { return this.getIsoDescription(); }
   toJSON(): string { return this.jsonSerialize(); }
 }
+
+pinClassName(Language, 'Language');

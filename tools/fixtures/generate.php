@@ -41,6 +41,9 @@ function classFor(string $short): string
         'WeekDay' => \Carbon\WeekDay::class,
         'Month' => \Carbon\Month::class,
         'Unit' => \Carbon\Unit::class,
+        'FactoryImmutable' => FactoryImmutable::class,
+        'Translator' => \Carbon\Translator::class,
+        'Language' => \Carbon\Language::class,
     ];
     if (!isset($map[$short])) {
         throw new RuntimeException("Unknown class $short");
@@ -88,6 +91,36 @@ function encodeResult(mixed $value): mixed
             'tz' => $value->getTimezone()->getName(),
             'class' => (new ReflectionClass($value))->getShortName(),
         ];
+    }
+    if ($value instanceof CarbonPeriod) {
+        // first 20 dates, iterated lazily (a period of microseconds can hold billions of dates)
+        $dates = [];
+        foreach ($value as $date) {
+            $dates[] = encodeResult($date);
+            if (count($dates) >= 20) break;
+        }
+        return [
+            '$period' => [
+                'start' => encodeResult($value->getStartDate()),
+                'end' => encodeResult($value->getEndDate()),
+                'interval' => encodeResult($value->getDateInterval()),
+                'recurrences' => $value->getRecurrences(),
+                'options' => $value->getOptions(),
+                'dates' => $dates,
+            ],
+        ];
+    }
+    if ($value instanceof \Carbon\Translator) {
+        return ['$object' => 'Carbon\\Translator', 'locale' => $value->getLocale()];
+    }
+    if ($value instanceof \Carbon\Language) {
+        return ['$object' => 'Carbon\\Language', 'id' => $value->getId()];
+    }
+    if ($value instanceof DateInterval && !($value instanceof CarbonInterval)) {
+        $value = CarbonInterval::instance($value);
+    }
+    if ($value instanceof stdClass) {
+        return array_map('encodeResult', get_object_vars($value));
     }
     if ($value instanceof CarbonInterval) {
         return [
@@ -138,7 +171,8 @@ function runCase(array $case, array $defaults): array
             // static constructor, then chain (e.g. ["make", "P1D"] on CarbonInterval)
             $call = $case['receiver'];
             $method = array_shift($call);
-            $receiver = $fqcn::$method(...array_map(fn ($a) => decodeArg($a, $cls), $call));
+            $decoded = array_map(fn ($a) => decodeArg($a, $cls), $call);
+            $receiver = $method === '__new' ? new $fqcn(...$decoded) : $fqcn::$method(...$decoded);
             $result = $receiver;
             $chain = $case['chain'] ?? (isset($case['call']) ? [$case['call']] : []);
             foreach ($chain as $call) {

@@ -10,7 +10,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { Carbon, CarbonImmutable, CarbonBase, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, OverflowMode, CarbonTimeZone, setDefaultTimezone, WeekDay, Month, Unit, CarbonError } from '../../src/index.js';
+import { createHash } from 'node:crypto';
+import { Carbon, CarbonImmutable, CarbonBase, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, OverflowMode, CarbonTimeZone, setDefaultTimezone, WeekDay, Month, Unit, CarbonError, Translator, Language, FactoryImmutable, MessageCatalogue } from '../../src/index.js';
 
 const ROOT = join(__dirname, '..', '..');
 const EXPECTED = join(ROOT, 'tests/fixtures/expected');
@@ -20,7 +21,7 @@ const known: Record<string, string> = existsSync(join(__dirname, 'known-divergen
   : {};
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
-const CLASSES: Record<string, unknown> = { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, CarbonTimeZone, WeekDay, Month, Unit };
+const CLASSES: Record<string, unknown> = { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, CarbonTimeZone, WeekDay, Month, Unit, FactoryImmutable, Translator, Language };
 
 function decodeArg(arg: Json, dateClass: string): unknown {
   if (arg !== null && typeof arg === 'object' && !Array.isArray(arg)) {
@@ -49,6 +50,29 @@ function encode(value: unknown): Json {
     return { $date: value.rawFormat('Y-m-d\\TH:i:s.uP'), tz: value.getTimezone().getName(), class: value.constructor.name };
   }
   if (value instanceof CarbonTimeZone) return { $tz: value.getName() };
+  if (value instanceof CarbonPeriod) {
+    // first 20 dates, iterated lazily (as the PHP side)
+    const dates: Json[] = [];
+    for (const d of value) {
+      dates.push(encode(d));
+      if (dates.length >= 20) break;
+    }
+    return {
+      $period: {
+        start: encode(value.getStartDate()), end: encode(value.getEndDate()), interval: encode(value.getDateInterval()),
+        recurrences: value.getRecurrences(), options: value.getOptions(),
+        dates,
+      },
+    };
+  }
+  if (value instanceof Translator) return { $object: 'Carbon\\Translator', locale: value.getLocale() };
+  if (value instanceof FactoryImmutable) return { $object: 'Carbon\\FactoryImmutable' };
+  if (value instanceof MessageCatalogue) return { $object: 'Symfony\\Component\\Translation\\MessageCatalogue' };
+  if (value instanceof Language) return { $object: 'Carbon\\Language', id: value.getId() };
+  // a class returned by getDateClass() & co: PHP returns its class name
+  if (typeof value === 'function' && [Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable].includes(value as never)) {
+    return `Carbon\\${(value as { name: string }).name}`;
+  }
   if (value instanceof CarbonInterval) {
     return { $interval: { y: value.y, m: value.m, d: value.d, h: value.h, i: value.i, s: value.s, f: value.f, invert: value.inverted, days: value.daysTotal } };
   }
@@ -62,12 +86,22 @@ function encode(value: unknown): Json {
   return (value ?? null) as Json;
 }
 
+/** A case's identity that survives regeneration (sequential ids shift when cases are added). */
+function stableKey(area: string, caseInput: object): string {
+  const c = caseInput as Record<string, unknown>;
+  const input = ['class', 'date', 'receiver', 'call', 'chain', 'static', 'settings', 'locale', 'testNow', 'defaultTz'].map((k) => c[k] ?? null);
+  return `${area}:${createHash('sha1').update(JSON.stringify(input)).digest('hex').slice(0, 16)}`;
+}
+
 function same(a: Json, b: Json): boolean {
   if (typeof a === 'number' && typeof b === 'number') {
     if (Number.isInteger(a) && Number.isInteger(b)) return a === b;
     return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
   }
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => same(x, b[i] as Json));
+  // PHP encodes an empty array as [] whether it is a list or a map
+  const isEmpty = (x: Json) => x !== null && typeof x === 'object' && Object.keys(x).length === 0;
+  if (isEmpty(a) && isEmpty(b)) return true;
   if (a !== null && b !== null && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
     const ka = Object.keys(a).sort();
     const kb = Object.keys(b).sort();
@@ -105,7 +139,10 @@ function run(c: Case, defaults: Record<string, unknown>): { actual?: Json; error
     let result: unknown;
     if (c.receiver) {
       const [method, ...args] = c.receiver as [string, ...Json[]];
-      let r: unknown = (cls as unknown as Record<string, (...a: unknown[]) => unknown>)[method]!(...args.map((a) => decodeArg(a, clsName)));
+      const decoded = args.map((a) => decodeArg(a, clsName));
+      let r: unknown = method === '__new'
+        ? new (cls as unknown as new (...a: unknown[]) => unknown)(...decoded)
+        : (cls as unknown as Record<string, (...a: unknown[]) => unknown>)[method]!(...decoded);
       const chain = c.chain ?? (c.call ? [c.call] : []);
       for (const call of chain) {
         const [m, ...a] = call as [string, ...Json[]];
@@ -167,7 +204,7 @@ describe('PHP Carbon 3.16.1 compatibility fixtures', () => {
         if (ok) {
           pass++;
         } else {
-          mismatches.push({ id: c.id, input: c.static ?? { date: c.date, receiver: c.receiver, call: c.call ?? c.chain, settings: c.settings, locale: c.locale }, expected: c.expectedError ?? c.expected, actual: r.error ?? r.actual, known: known[c.id] ?? null });
+          mismatches.push({ id: c.id, key: stableKey(spec.area, c), input: c.static ? { class: c.class, static: c.static } : { class: c.class, date: c.date, receiver: c.receiver, call: c.call ?? c.chain, settings: c.settings, locale: c.locale, testNow: c.testNow }, expected: c.expectedError ?? c.expected, actual: r.error ?? r.actual, known: known[stableKey(spec.area, c)] ?? null });
         }
       }
       writeFileSync(join(REPORT, `${spec.area}.json`), JSON.stringify({ pass, total: spec.cases.length, mismatches }, null, 1));

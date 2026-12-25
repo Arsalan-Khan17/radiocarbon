@@ -101,6 +101,8 @@ declare module '../CarbonBase.js' {
     setNanosecond(value: number): this;
     // read-only properties as methods
     dayOfWeek(): number;
+    /** Moves to the given day of the week (0 = Sunday) within the current week (Carbon set('dayOfWeek')). */
+    dayOfWeek(value: number): this;
     dayOfWeekIso(): number;
     daysInMonth(): number;
     daysInYear(): number;
@@ -415,9 +417,11 @@ P.rawFormat = function (format) {
 
 // --- read-only "properties" -----------------------------------------------------------------
 
-P.dayOfWeek = function () {
+// Carbon dayOfWeek(?int $day): the day of the week, or with a value set('dayOfWeek', $value)
+P.dayOfWeek = function (this: CarbonBase, value?: number | null) {
+  if (value !== undefined && value !== null) return this.set('dayOfWeek', value);
   return dayOfWeek(this._z.year, this._z.month, this._z.day);
-};
+} as CarbonBase['dayOfWeek'];
 P.dayOfWeekIso = function () {
   return this.dayOfWeek() || 7;
 };
@@ -586,6 +590,9 @@ P.get = function (name) {
   if (macro) return macro.call(this);
   throw new UnknownGetterError(`Unknown getter '${key}'`);
 };
+
+/** Real Carbon properties read by __get (exported for the generated xOfY methods). */
+export { SIMPLE_GET };
 
 /** Methods that `get(name)` may call (registered by method groups). */
 export const GETTABLE_METHODS = new Set<string>([

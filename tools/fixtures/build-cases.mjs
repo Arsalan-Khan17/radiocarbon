@@ -690,6 +690,114 @@ function area(name, defaults = {}) {
   }
 }
 
+// ---------------------------------------------------------------- every public member (M6, WP19)
+// Generated from the inventory: each member is called with its required arguments, then with all of
+// them, using a value table keyed by parameter name. Calls PHP rejects with an engine error (TypeError,
+// ArgumentCountError) are pruned afterwards by tools/fixtures/prune-members.mjs (bad generated arguments).
+{
+  const mb = area('members');
+  const inv = JSON.parse(readFileSync(join(ROOT, 'specification/api-inventory.json'), 'utf8'));
+  // date arguments name their class: static period/interval calls would otherwise decode them with that class
+  const DATE2 = { $date: '2026-09-01 08:30:00', tz: 'Asia/Karachi', class: 'CarbonImmutable' };
+  const V = {
+    value: 3, date: DATE2, date1: DATE2, date2: { $date: '2025-12-31 23:00:00', tz: 'UTC', class: 'CarbonImmutable' }, other: DATE2, endDate: DATE2, end: DATE2, referenceTime: DATE2,
+    precision: 1, anchorDay: 15, absolute: true, interval: 'P1DT2H', unit: 'day', timezone: 'Asia/Tokyo', timeZone: 'Asia/Tokyo', tz: 'Asia/Tokyo', locale: 'fr',
+    overflow: false, parts: 2, second: 30, minute: 45, hour: 10, day: 20, month: 7, year: 2027, microsecond: 123456, millisecond: 123, week: 3, quarter: 2,
+    decade: 3, century: 21, dayOfYear: 100, dayOfWeek: 3, factor: 2, format: 'Y-m-d H:i:s', time: '10:30:00', options: 0, syntax: 1, short: true,
+    weekStartsAt: 1, weekEndsAt: 0, name: 'day', timestamp: 1781500830, utc: true, key: 'day', unitPrecision: 'millisecond', microseconds: 500, valueUnit: 'month',
+    overflowUnit: 'year', modifier: 'next monday', seconds: 30, minutes: 15, hours: 5, days: 3, weeks: 2, months: 4, years: 1, nth: 2, number: 5, equal: true,
+    keySuffix: '_short', checkMicroseconds: true, ofSameYear: true, timeString: '10:30', to: 'en', from: 'fr', separator: ' ', length: 4, padString: '0', padType: 1,
+    var: '2026-01-01 10:00:00', isLower: true, modify: '+1 day', numberOfDays: 3, keepOffset: true, extended: true, altNumbers: false, minuteOffset: 330,
+    hourOffset: 5, ci: false, context: 'dddd D MMMM', defaultValue: null, default: null, mode: 0, start: '2026-01-01', recurrences: 3,
+  };
+  const SKIP_PARAM = new Set(['function', 'callback', 'macro', 'mixin', 'translator', 'tester', 'func', 'className', 'settings', 'testNow', 'object', 'skip', 'formats', 'params', 'parameters', 'originalFormat', 'fallbackLocales', 'period', 'filter']);
+  const STATEFUL = /^(set|use|reset|enable|disable|macro|mixin|genericMacro|serializeUsing|sleep|executeWithLocale|withTestNow|create(FromLocale)?Format$|resetToStringFormat|setTestNow)/;
+  // return a PHP-native object by design (Adapted in the inventory): toDate → JS Date, getIterator → JS iterator,
+  // diffAsDuration → Temporal.Duration, getFilters → JS functions/symbols; tested by unit tests instead
+  const NATIVE_RETURN = new Set(['toDate', 'toDateTime', 'toDateTimeImmutable', 'getIterator', 'diffAsDuration', 'getFilters']);
+  const parseParams = (sig) => (sig && sig !== '—' ? sig.split(/,(?![^(]*\))/).map((p) => p.trim()).filter(Boolean).map((p) => {
+    const m = /(\.\.\.)?\$(\w+)(\s*=\s*(.+))?$/.exec(p);
+    return m ? { name: m[2], variadic: !!m[1], optional: !!m[3] || !!m[1], type: p.slice(0, p.indexOf('$')).trim() } : null;
+  }).filter(Boolean) : []);
+  const argsFor = (params, all) => {
+    const out = [];
+    for (const p of params) {
+      if (p.optional && !all) break;
+      if (p.variadic) break;
+      if (SKIP_PARAM.has(p.name) || !(p.name in V)) return p.optional ? out : null;
+      let v = V[p.name];
+      if (/bool/.test(p.type) && typeof v !== 'boolean' && !/int|float|string/.test(p.type)) v = true;
+      out.push(v);
+    }
+    return out;
+  };
+  const targets = [
+    ['CarbonImmutable', 'Carbon\\CarbonImmutable', (call) => ({ date: ['2026-06-15 14:05:09.123456', 'Asia/Karachi'], call })],
+    ['CarbonInterval', 'Carbon\\CarbonInterval', (call) => ({ class: 'CarbonInterval', receiver: ['make', 'P1Y2M10DT4H5M6S'], call })],
+    ['CarbonPeriod', 'Carbon\\CarbonPeriod', (call) => ({ class: 'CarbonPeriod', receiver: ['create', '2026-01-01', '2 days', '2026-01-15'], call })],
+    ['CarbonTimeZone', 'Carbon\\CarbonTimeZone', (call) => ({ class: 'CarbonTimeZone', receiver: ['create', 'Europe/London'], call })],
+    ['CarbonPeriodImmutable', 'Carbon\\CarbonPeriodImmutable', (call) => ({ class: 'CarbonPeriodImmutable', receiver: ['create', '2026-01-01', '2 days', '2026-01-15'], call })],
+    ['FactoryImmutable', 'Carbon\\FactoryImmutable', (call) => ({ class: 'FactoryImmutable', receiver: ['__new'], call })],
+    ['Translator', 'Carbon\\Translator', (call) => ({ class: 'Translator', receiver: ['get', 'fr'], call })],
+    ['Unit', 'Carbon\\Unit', (call) => ({ class: 'Unit', receiver: ['from', 'day'], call })],
+    ['WeekDay', 'Carbon\\WeekDay', (call) => ({ class: 'WeekDay', receiver: ['from', 3], call })],
+    ['Month', 'Carbon\\Month', (call) => ({ class: 'Month', receiver: ['from', 6], call })],
+    ['Language', 'Carbon\\Language', (call) => ({ class: 'Language', receiver: ['__new', 'sr_Latn_ME'], call })],
+  ];
+  const seen = new Set();
+  for (const [cls, key, make] of targets) {
+    for (const r of inv.classes[key].rows) {
+      // the state-changing filter applies to statics (setTestNow, setLocale…); instance setters return a changed object
+      if (r.deprecated || r.level === 'Omitted' || r.level === 'Replaced' || r.name.startsWith('__') || (r.static && STATEFUL.test(r.name)) || NATIVE_RETURN.has(r.name)) continue;
+      if (/Not part of the public TS API|Not provided/.test(r.ts ?? '')) continue;
+      const params = parseParams(r.phpParams);
+      for (const all of [false, true]) {
+        const args = argsFor(params, all);
+        if (args === null) continue;
+        const id = `${cls}|${r.static}|${r.name}|${JSON.stringify(args)}`;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        if (r.static) mb({ class: cls, static: [r.name, ...args] });
+        else mb(make([r.name, ...args]));
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------- members needing hand-made arguments (M6)
+{
+  const mx = area('members-extra');
+  const D = (s, tz = 'Asia/Karachi') => ({ $date: s, tz, class: 'CarbonImmutable' });
+  const base = ['2026-06-15 14:05:09.123456', 'Asia/Karachi'];
+    const U = (n) => ({ $enum: `Unit::${n}` }); // PHP requires the Unit enum here
+  for (const call of [['isStartOfUnit', U('Day')], ['isStartOfUnit', U('Hour')], ['isEndOfUnit', U('Day')], ['isEndOfUnit', U('Month')], ['rawAdd', { $interval: 'P1DT2H' }], ['rawSub', { $interval: 'P1M' }]]) mx({ date: base, call });
+  for (const [d, call] of [['2026-06-15 00:00:00', ['isStartOfUnit', U('Day')]], ['2026-06-30 23:59:59.999999', ['isEndOfUnit', U('Month')]], ['2026-06-15 10:00:30', ['isStartOfUnit', U('Hour'), { $interval: 'PT1M' }]], ['2026-06-15 10:02:00', ['isStartOfUnit', U('Hour'), { $interval: 'PT1M' }]], ['2026-06-30 23:59:00', ['isEndOfUnit', U('Month'), { $interval: 'PT5M' }]]]) mx({ date: [d, 'UTC'], call });
+  mx({ static: ['createFromInterface', D('2026-06-15 10:20:30')] });
+  mx({ static: ['createFromMutable', { $date: '2026-06-15 10:20:30', tz: 'UTC', class: 'Carbon' }] });
+  mx({ class: 'Carbon', static: ['createFromImmutable', D('2026-06-15 10:20:30')] });
+  const iv = (call) => ({ class: 'CarbonInterval', receiver: ['make', 'P1DT2H'], call });
+  for (const call of [['addMilliseconds', 1500], ['subMilliseconds', 250], ['betweenIncluded', { $interval: 'PT1H' }, { $interval: 'P2D' }], ['betweenExcluded', { $interval: 'P1DT2H' }, { $interval: 'P2D' }], ['isBetween', { $interval: 'PT1H' }, { $interval: 'P1D' }], ['toDateInterval']]) mx(iv(call));
+  for (const args of [['hours', 'day'], ['minutes', 'week'], ['days', 'month']]) mx({ class: 'CarbonInterval', static: ['getFactor', ...args] });
+  for (const args of [['hours', 'day'], ['days', 'month']]) mx({ class: 'CarbonInterval', static: ['getFactorWithDefault', ...args] });
+  mx({ class: 'CarbonInterval', static: ['getDateIntervalSpec', { $interval: 'P1Y2M3DT4H5M6S' }] });
+  mx({ class: 'CarbonInterval', static: ['compareDateIntervals', { $interval: 'P1D' }, { $interval: 'PT25H' }] });
+  for (const cls of ['CarbonPeriod', 'CarbonPeriodImmutable']) {
+    mx({ class: cls, receiver: ['createFromIso', 'R4/2026-01-01T00:00:00Z/P1W'], call: ['toArray'] });
+    mx({ class: cls, receiver: ['createFromISO8601String', '2026-01-01/P2D/2026-01-09'], call: ['toArray'] });
+    mx({ class: cls, receiver: ['createFromArray', ['2026-01-01', 'P1D', '2026-01-04']], call: ['toArray'] });
+    const p = (call) => ({ class: cls, receiver: ['create', '2026-01-01', '2 days', '2026-01-15'], call });
+    for (const call of [['equalTo', '2026-01-01', '2 days', '2026-01-15'], ['ne', '2026-01-01', '1 day', '2026-01-15'], ['notEqualTo', '2026-01-01', '2 days', '2026-01-15'], ['isFollowedBy', '2026-01-15', '2026-01-20'], ['hasFilter', 'isWeekday']]) mx(p(call));
+    mx({ class: cls, receiver: ['create', '2026-01-01', '2026-01-10'], chain: [['addFilter', 'isWeekday'], ['hasFilter', 'isWeekday']] });
+    mx({ class: cls, receiver: ['create', '2026-01-01', '2026-01-10'], chain: [['prependFilter', 'isWeekend'], ['toArray']] });
+    mx({ class: cls, receiver: ['create', '2026-01-01', '2026-01-10'], chain: [['prepend', 'isWeekday'], ['count']] });
+    mx({ class: cls, receiver: ['create', '2026-01-01', '2026-01-10'], chain: [['addFilter', 'isWeekday'], ['removeFilter', 'isWeekday'], ['count']] });
+  }
+  for (const d of ['2026-01-15 12:00:00', '2026-07-15 12:00:00']) mx({ class: 'CarbonTimeZone', receiver: ['create', 'Europe/London'], call: ['getOffset', D(d, 'UTC')] });
+  mx({ class: 'Language', receiver: ['__new', 'fr_CA'], chain: [['setIsoName', 'Canadian French'], ['getIsoName']] });
+  mx({ class: 'Language', receiver: ['__new', 'fr_CA'], chain: [['setNativeName', 'français canadien'], ['getNativeDescription']] });
+  mx({ class: 'FactoryImmutable', receiver: ['__new'], call: ['canBeCreatedFromFormat', '2026-01-01', 'Y-m-d'] });
+}
+
 for (const [name, spec] of Object.entries(files)) {
   writeFileSync(join(OUT, `${name}.json`), JSON.stringify(spec, null, 1) + '\n');
   console.log(`${name.padEnd(14)} ${spec.cases.length} cases`);

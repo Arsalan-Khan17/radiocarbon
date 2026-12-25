@@ -1,0 +1,1094 @@
+{
+    "area": "members-extra",
+    "generator": "tools/fixtures/generate.php",
+    "carbon_version": "3.16.1",
+    "php_version": "8.5.13",
+    "tzdb_version": "2026.6",
+    "defaults": {
+        "class": "CarbonImmutable",
+        "defaultTz": "UTC",
+        "testNow": "2026-06-15 10:20:30.123456"
+    },
+    "cases": [
+        {
+            "id": "members-extra-0001",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "isStartOfUnit",
+                {
+                    "$enum": "Unit::Day"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0002",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "isStartOfUnit",
+                {
+                    "$enum": "Unit::Hour"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0003",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "isEndOfUnit",
+                {
+                    "$enum": "Unit::Day"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0004",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "isEndOfUnit",
+                {
+                    "$enum": "Unit::Month"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0005",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "rawAdd",
+                {
+                    "$interval": "P1DT2H"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-16T16:05:09.123456+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "members-extra-0006",
+            "date": [
+                "2026-06-15 14:05:09.123456",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "rawSub",
+                {
+                    "$interval": "P1M"
+                }
+            ],
+            "expected": {
+                "$date": "2026-05-15T14:05:09.123456+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "members-extra-0007",
+            "date": [
+                "2026-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfUnit",
+                {
+                    "$enum": "Unit::Day"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0008",
+            "date": [
+                "2026-06-30 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfUnit",
+                {
+                    "$enum": "Unit::Month"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0009",
+            "date": [
+                "2026-06-15 10:00:30",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfUnit",
+                {
+                    "$enum": "Unit::Hour"
+                },
+                {
+                    "$interval": "PT1M"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0010",
+            "date": [
+                "2026-06-15 10:02:00",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfUnit",
+                {
+                    "$enum": "Unit::Hour"
+                },
+                {
+                    "$interval": "PT1M"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0011",
+            "date": [
+                "2026-06-30 23:59:00",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfUnit",
+                {
+                    "$enum": "Unit::Month"
+                },
+                {
+                    "$interval": "PT5M"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0012",
+            "static": [
+                "createFromInterface",
+                {
+                    "$date": "2026-06-15 10:20:30",
+                    "tz": "Asia/Karachi",
+                    "class": "CarbonImmutable"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "members-extra-0013",
+            "static": [
+                "createFromMutable",
+                {
+                    "$date": "2026-06-15 10:20:30",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "members-extra-0014",
+            "class": "Carbon",
+            "static": [
+                "createFromImmutable",
+                {
+                    "$date": "2026-06-15 10:20:30",
+                    "tz": "Asia/Karachi",
+                    "class": "CarbonImmutable"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "Carbon"
+            }
+        },
+        {
+            "id": "members-extra-0015",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "call": [
+                "addMilliseconds",
+                1500
+            ],
+            "expected": {
+                "$interval": {
+                    "y": 0,
+                    "m": 0,
+                    "d": 1,
+                    "h": 2,
+                    "i": 0,
+                    "s": 0,
+                    "f": 1.5,
+                    "invert": 0,
+                    "days": false
+                }
+            }
+        },
+        {
+            "id": "members-extra-0016",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "call": [
+                "subMilliseconds",
+                250
+            ],
+            "expected": {
+                "$interval": {
+                    "y": 0,
+                    "m": 0,
+                    "d": 1,
+                    "h": 2,
+                    "i": 0,
+                    "s": 0,
+                    "f": -0.25,
+                    "invert": 0,
+                    "days": false
+                }
+            }
+        },
+        {
+            "id": "members-extra-0017",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "call": [
+                "betweenIncluded",
+                {
+                    "$interval": "PT1H"
+                },
+                {
+                    "$interval": "P2D"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0018",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "call": [
+                "betweenExcluded",
+                {
+                    "$interval": "P1DT2H"
+                },
+                {
+                    "$interval": "P2D"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0019",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "call": [
+                "isBetween",
+                {
+                    "$interval": "PT1H"
+                },
+                {
+                    "$interval": "P1D"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0020",
+            "class": "CarbonInterval",
+            "receiver": [
+                "make",
+                "P1DT2H"
+            ],
+            "call": [
+                "toDateInterval"
+            ],
+            "expected": {
+                "$interval": {
+                    "y": 0,
+                    "m": 0,
+                    "d": 1,
+                    "h": 2,
+                    "i": 0,
+                    "s": 0,
+                    "f": 0.0,
+                    "invert": 0,
+                    "days": false
+                }
+            }
+        },
+        {
+            "id": "members-extra-0021",
+            "class": "CarbonInterval",
+            "static": [
+                "getFactor",
+                "hours",
+                "day"
+            ],
+            "expected": 24
+        },
+        {
+            "id": "members-extra-0022",
+            "class": "CarbonInterval",
+            "static": [
+                "getFactor",
+                "minutes",
+                "week"
+            ],
+            "expected": 10080
+        },
+        {
+            "id": "members-extra-0023",
+            "class": "CarbonInterval",
+            "static": [
+                "getFactor",
+                "days",
+                "month"
+            ],
+            "expected": 28
+        },
+        {
+            "id": "members-extra-0024",
+            "class": "CarbonInterval",
+            "static": [
+                "getFactorWithDefault",
+                "hours",
+                "day"
+            ],
+            "expected": 24
+        },
+        {
+            "id": "members-extra-0025",
+            "class": "CarbonInterval",
+            "static": [
+                "getFactorWithDefault",
+                "days",
+                "month"
+            ],
+            "expected": 28
+        },
+        {
+            "id": "members-extra-0026",
+            "class": "CarbonInterval",
+            "static": [
+                "getDateIntervalSpec",
+                {
+                    "$interval": "P1Y2M3DT4H5M6S"
+                }
+            ],
+            "expected": "P1Y2M3DT4H5M6S"
+        },
+        {
+            "id": "members-extra-0027",
+            "class": "CarbonInterval",
+            "static": [
+                "compareDateIntervals",
+                {
+                    "$interval": "P1D"
+                },
+                {
+                    "$interval": "PT25H"
+                }
+            ],
+            "expected": -1
+        },
+        {
+            "id": "members-extra-0028",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "createFromIso",
+                "R4/2026-01-01T00:00:00Z/P1W"
+            ],
+            "call": [
+                "toArray"
+            ],
+            "expected": [
+                {
+                    "$date": "2026-01-01T00:00:00.000000+00:00",
+                    "tz": "Z",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-08T00:00:00.000000+00:00",
+                    "tz": "Z",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-15T00:00:00.000000+00:00",
+                    "tz": "Z",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-22T00:00:00.000000+00:00",
+                    "tz": "Z",
+                    "class": "Carbon"
+                }
+            ]
+        },
+        {
+            "id": "members-extra-0029",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "createFromISO8601String",
+                "2026-01-01/P2D/2026-01-09"
+            ],
+            "call": [
+                "toArray"
+            ],
+            "expected": [
+                {
+                    "$date": "2026-01-01T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-03T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-05T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-07T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-09T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                }
+            ]
+        },
+        {
+            "id": "members-extra-0030",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "createFromArray",
+                [
+                    "2026-01-01",
+                    "P1D",
+                    "2026-01-04"
+                ]
+            ],
+            "call": [
+                "toArray"
+            ],
+            "expected": [
+                {
+                    "$date": "2026-01-01T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-02T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-03T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-04T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                }
+            ]
+        },
+        {
+            "id": "members-extra-0031",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "equalTo",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0032",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "ne",
+                "2026-01-01",
+                "1 day",
+                "2026-01-15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0033",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "notEqualTo",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0034",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "isFollowedBy",
+                "2026-01-15",
+                "2026-01-20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0035",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "hasFilter",
+                "isWeekday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0036",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-10"
+            ],
+            "chain": [
+                [
+                    "addFilter",
+                    "isWeekday"
+                ],
+                [
+                    "hasFilter",
+                    "isWeekday"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0037",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-10"
+            ],
+            "chain": [
+                [
+                    "prependFilter",
+                    "isWeekend"
+                ],
+                [
+                    "toArray"
+                ]
+            ],
+            "expected": [
+                {
+                    "$date": "2026-01-03T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-04T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                },
+                {
+                    "$date": "2026-01-10T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "Carbon"
+                }
+            ]
+        },
+        {
+            "id": "members-extra-0038",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-10"
+            ],
+            "chain": [
+                [
+                    "prepend",
+                    "isWeekday"
+                ],
+                [
+                    "count"
+                ]
+            ],
+            "expected": 7
+        },
+        {
+            "id": "members-extra-0039",
+            "class": "CarbonPeriod",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-10"
+            ],
+            "chain": [
+                [
+                    "addFilter",
+                    "isWeekday"
+                ],
+                [
+                    "removeFilter",
+                    "isWeekday"
+                ],
+                [
+                    "count"
+                ]
+            ],
+            "expected": 10
+        },
+        {
+            "id": "members-extra-0040",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "createFromIso",
+                "R4/2026-01-01T00:00:00Z/P1W"
+            ],
+            "call": [
+                "toArray"
+            ],
+            "expected": [
+                {
+                    "$date": "2026-01-01T00:00:00.000000+00:00",
+                    "tz": "Z",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-08T00:00:00.000000+00:00",
+                    "tz": "Z",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-15T00:00:00.000000+00:00",
+                    "tz": "Z",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-22T00:00:00.000000+00:00",
+                    "tz": "Z",
+                    "class": "CarbonImmutable"
+                }
+            ]
+        },
+        {
+            "id": "members-extra-0041",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "createFromISO8601String",
+                "2026-01-01/P2D/2026-01-09"
+            ],
+            "call": [
+                "toArray"
+            ],
+            "expected": [
+                {
+                    "$date": "2026-01-01T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-03T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-05T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-07T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-09T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                }
+            ]
+        },
+        {
+            "id": "members-extra-0042",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "createFromArray",
+                [
+                    "2026-01-01",
+                    "P1D",
+                    "2026-01-04"
+                ]
+            ],
+            "call": [
+                "toArray"
+            ],
+            "expected": [
+                {
+                    "$date": "2026-01-01T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-02T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-03T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-04T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                }
+            ]
+        },
+        {
+            "id": "members-extra-0043",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "equalTo",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0044",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "ne",
+                "2026-01-01",
+                "1 day",
+                "2026-01-15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0045",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "notEqualTo",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0046",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "isFollowedBy",
+                "2026-01-15",
+                "2026-01-20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0047",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2 days",
+                "2026-01-15"
+            ],
+            "call": [
+                "hasFilter",
+                "isWeekday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "members-extra-0048",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-10"
+            ],
+            "chain": [
+                [
+                    "addFilter",
+                    "isWeekday"
+                ],
+                [
+                    "hasFilter",
+                    "isWeekday"
+                ]
+            ],
+            "expected": true
+        },
+        {
+            "id": "members-extra-0049",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-10"
+            ],
+            "chain": [
+                [
+                    "prependFilter",
+                    "isWeekend"
+                ],
+                [
+                    "toArray"
+                ]
+            ],
+            "expected": [
+                {
+                    "$date": "2026-01-03T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-04T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                },
+                {
+                    "$date": "2026-01-10T00:00:00.000000+00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                }
+            ]
+        },
+        {
+            "id": "members-extra-0050",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-10"
+            ],
+            "chain": [
+                [
+                    "prepend",
+                    "isWeekday"
+                ],
+                [
+                    "count"
+                ]
+            ],
+            "expected": 7
+        },
+        {
+            "id": "members-extra-0051",
+            "class": "CarbonPeriodImmutable",
+            "receiver": [
+                "create",
+                "2026-01-01",
+                "2026-01-10"
+            ],
+            "chain": [
+                [
+                    "addFilter",
+                    "isWeekday"
+                ],
+                [
+                    "removeFilter",
+                    "isWeekday"
+                ],
+                [
+                    "count"
+                ]
+            ],
+            "expected": 10
+        },
+        {
+            "id": "members-extra-0052",
+            "class": "CarbonTimeZone",
+            "receiver": [
+                "create",
+                "Europe/London"
+            ],
+            "call": [
+                "getOffset",
+                {
+                    "$date": "2026-01-15 12:00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                }
+            ],
+            "expected": 0
+        },
+        {
+            "id": "members-extra-0053",
+            "class": "CarbonTimeZone",
+            "receiver": [
+                "create",
+                "Europe/London"
+            ],
+            "call": [
+                "getOffset",
+                {
+                    "$date": "2026-07-15 12:00:00",
+                    "tz": "UTC",
+                    "class": "CarbonImmutable"
+                }
+            ],
+            "expected": 3600
+        },
+        {
+            "id": "members-extra-0054",
+            "class": "Language",
+            "receiver": [
+                "__new",
+                "fr_CA"
+            ],
+            "chain": [
+                [
+                    "setIsoName",
+                    "Canadian French"
+                ],
+                [
+                    "getIsoName"
+                ]
+            ],
+            "expected": "Canadian French"
+        },
+        {
+            "id": "members-extra-0055",
+            "class": "Language",
+            "receiver": [
+                "__new",
+                "fr_CA"
+            ],
+            "chain": [
+                [
+                    "setNativeName",
+                    "français canadien"
+                ],
+                [
+                    "getNativeDescription"
+                ]
+            ],
+            "expected": "français canadien (Canada)"
+        },
+        {
+            "id": "members-extra-0056",
+            "class": "FactoryImmutable",
+            "receiver": [
+                "__new"
+            ],
+            "call": [
+                "canBeCreatedFromFormat",
+                "2026-01-01",
+                "Y-m-d"
+            ],
+            "expected": true
+        }
+    ]
+}
