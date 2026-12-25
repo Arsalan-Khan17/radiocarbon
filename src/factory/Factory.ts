@@ -10,6 +10,7 @@
  * class's static method with this factory active, inject the factory timezone setting into the
  * method's timezone parameter, then apply the remaining settings to the result.
  */
+import { macroHooks } from '../macros/core.js';
 import { registry } from '../carbon/registry.js';
 import type { MacroFunction, Settings } from '../context/settings.js';
 import { CONSTANTS } from '../core/units/index.js';
@@ -153,6 +154,7 @@ export class Factory {
   // --- macros ---------------------------------------------------------------------------------
 
   macro(name: string, macro: MacroFunction | null): void {
+    if (macro !== null) macroHooks.installDateMacro?.(name);
     const macros = { ...(this._settings.macros ?? {}) };
     macros[name] = macro;
     this.mergeSettings({ macros });
@@ -162,8 +164,14 @@ export class Factory {
     this.mergeSettings({ macros: null, genericMacros: null });
   }
 
+  /** Carbon Factory::__call → the class's static mixin() (which registers on the default factory). */
+  mixin(mixin: object): void {
+    this._call('mixin', [mixin]);
+  }
+
+  /** Generic macros run in descending priority order (Carbon krsort), then registration order. */
   genericMacro(macro: MacroFunction, priority = 0): void {
-    const generic: Record<number, MacroFunction[]> = { ...(this._settings.genericMacros ?? {}) };
+    const generic: Record<number, MacroFunction[]> = { ...((this._settings.genericMacros as Record<number, MacroFunction[]> | null) ?? {}) };
     generic[priority] = [...(generic[priority] ?? []), macro];
     this.mergeSettings({ genericMacros: generic });
   }

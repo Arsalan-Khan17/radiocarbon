@@ -28,7 +28,7 @@ export interface Settings {
   timezone?: TimeZoneInput | null;
   innerTimezone?: TimeZoneInput | null;
   macros?: Record<string, MacroFunction | null> | null;
-  genericMacros?: Record<number, MacroFunction[]> | null;
+  genericMacros?: MacroFunction[] | Record<number, MacroFunction[]> | null;
   formatFunction?: ((this: never, format: string) => string) | null;
   translator?: unknown;
   /** TS extension (D-03): sub-microsecond behaviour. Default "microsecond" (PHP parity). */
@@ -44,7 +44,8 @@ export interface LocalSettings {
   readonly toStringFormat?: string | ToStringFormatter | null;
   readonly toJsonFormat?: string | ToJsonFormatter | null;
   readonly macros?: Record<string, MacroFunction | null> | null;
-  readonly genericMacros?: Record<number, MacroFunction[]> | null;
+  /** Per instance: a flat list (Carbon localGenericMacros); a priority map is also accepted. */
+  readonly genericMacros?: MacroFunction[] | Record<number, MacroFunction[]> | null;
   readonly formatFunction?: ((this: never, format: string) => string) | null;
   readonly locale?: string | null;
   readonly translator?: unknown;

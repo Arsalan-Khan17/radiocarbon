@@ -9,11 +9,12 @@
  * Deprecated public properties ($start, $end, …) are not provided (D-23): use the getters.
  */
 import { CarbonBase } from '../carbon/CarbonBase.js';
+import { assertMacroName, bindMacroContext, installShim, mixinMacros, type MacroFunction } from '../macros/core.js';
 import { registry } from '../carbon/registry.js';
 import { CarbonInterval, type IntervalStepFn } from '../interval/CarbonInterval.js';
 import {
   EndlessPeriodError, InvalidCastError, InvalidIntervalError, InvalidPeriodDateError, InvalidPeriodParameterError,
-  NotACarbonClassError, NotAPeriodError, UnknownGetterError, UnreachableError,
+  NotACarbonClassError, NotAPeriodError, UnknownGetterError, UnknownMethodError, UnreachableError,
 } from '../errors/index.js';
 import { Month, OverflowMode, Unit, WeekDay } from '../enums/index.js';
 import { CarbonTimeZone, type TimeZoneInput } from '../timezone/CarbonTimeZone.js';
@@ -32,7 +33,7 @@ export type PeriodFilter = (date: CarbonBase, key: number, period: CarbonPeriod)
 type FilterRef = PeriodFilter | typeof RECURRENCES_FILTER | typeof END_DATE_FILTER;
 type FilterTuple = [FilterRef, string | null];
 
-const macros: Record<string, ((...a: unknown[]) => unknown) | null> = {};
+const macros: Record<string, MacroFunction | null> = {};
 
 const isInfiniteNumber = (n: unknown) => n === Infinity;
 
@@ -222,20 +223,31 @@ export class CarbonPeriod implements Iterable<CarbonBase> {
     return result;
   }
 
-  // --- macros --------------------------------------------------------------------------------------
+  // --- macros (per-class registry shared with CarbonPeriodImmutable, like Carbon's static $macros) --------
 
-  static macro(name: string, macro: ((...a: never[]) => unknown) | null): void { macros[name] = macro as never; }
-  static hasMacro(name: string): boolean { return macros[name] != null; }
-  static mixin(source: object): void {
-    for (const key of Object.getOwnPropertyNames(source)) {
-      const v = (source as Record<string, unknown>)[key];
-      if (typeof v === 'function' && key !== 'constructor') macros[key] = v as never;
-    }
+  static macro(name: string, macro: MacroFunction | null): void {
+    if (macro !== null) installPeriodMacro(name);
+    macros[name] = macro;
   }
+  static hasMacro(name: string): boolean { return macros[name] != null; }
+  static getMacro(name: string): MacroFunction | null { return macros[name] ?? null; }
+  static resetMacros(): void { for (const k of Object.keys(macros)) delete macros[k]; }
+  /** Registers the callables returned by each method of `mixin` (Carbon Mixin::mixin). */
+  static mixin(mixin: object): void {
+    for (const [name, macro] of mixinMacros(mixin)) CarbonPeriod.macro(name, macro);
+  }
+  /** Static macro call (Carbon __callStatic): the macro runs on a new default period. */
+  static callMacro<P extends CarbonPeriod>(this: new (...a: unknown[]) => P, name: string, ...args: unknown[]): unknown {
+    const period = new this();
+    const m = macros[name];
+    if (!m) throw new UnknownMethodError(`Method ${name} does not exist.`);
+    return bindMacroContext(null, () => m.apply(period, args));
+  }
+  /** Calls a registered macro on this period (Carbon __call → callMacro). */
   callMacro(name: string, ...args: unknown[]): unknown {
     const m = macros[name];
-    if (!m) throw new UnknownGetterError(`Unknown macro '${name}'`);
-    return m.apply(this, args);
+    if (!m) throw new UnknownMethodError(`Method ${name} does not exist.`);
+    return bindMacroContext(this, () => m.apply(this, args));
   }
 
   // --- copy / mutability hook ----------------------------------------------------------------------
@@ -779,7 +791,10 @@ export class CarbonPeriod implements Iterable<CarbonBase> {
   private _createFilterTuple(callback: PeriodFilter | string, name: string | null): FilterTuple {
     if (typeof callback === 'string' && callback.startsWith('is')) {
       const method = callback;
-      return [(date: CarbonBase) => (date as unknown as Record<string, () => unknown>)[method]!(), method];
+      const fn = (date: CarbonBase) => (date as unknown as Record<string, () => unknown>)[method]!();
+      // tagged so the period can be serialized (src/serialization)
+      Object.defineProperty(fn, Symbol.for('radiocarbon.filterMethod'), { value: method });
+      return [fn, method];
     }
     return [callback as PeriodFilter, name];
   }
@@ -1003,4 +1018,14 @@ export interface CarbonPeriod {
   hour(value?: number): this; minute(value?: number): this; second(value?: number): this;
   roundDay(p?: number): this; floorDay(p?: number): this; ceilDay(p?: number): this;
   roundHour(p?: number): this; floorHour(p?: number): this; ceilHour(p?: number): this;
+}
+
+function installPeriodMacro(name: string): void {
+  assertMacroName(name, [CarbonPeriod.prototype, CarbonPeriodImmutable.prototype, CarbonPeriod, CarbonPeriodImmutable], 'CarbonPeriod');
+  installShim(CarbonPeriod.prototype, name, function (this: CarbonPeriod, ...args: unknown[]) {
+    return this.callMacro(name, ...args);
+  });
+  installShim(CarbonPeriod, name, function (this: typeof CarbonPeriod, ...args: unknown[]) {
+    return (this as unknown as { callMacro(n: string, ...a: unknown[]): unknown }).callMacro(name, ...args);
+  });
 }

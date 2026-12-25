@@ -17,6 +17,9 @@ import { fromEpochNs, wallOf, type Zdt } from '../core/wall.js';
 import { scanHasRelative } from '../parsing/timelib/apply.js';
 import { hasFormat, hasFormatWithModifiers } from '../parsing/hasFormat.js';
 import * as L from './localeStatics.js';
+import { mixinMacros, macroContext, type MacroFunction } from '../macros/core.js';
+import { callStaticMacro } from './methods/macros.js';
+import { dateFromSerialized } from '../serialization/index.js';
 import { Translator } from '../i18n/Translator.js';
 import { Language } from '../i18n/Language.js';
 
@@ -32,7 +35,10 @@ function factory() {
   return FactoryImmutable.getInstance();
 }
 
-export abstract class CarbonStatics extends CarbonBase {
+/** CarbonBase typed with Carbon's class constants as statics (attached at the end of this file). */
+const CarbonBaseWithConstants = CarbonBase as unknown as (abstract new (...args: never[]) => CarbonBase) & typeof CarbonBase & { readonly [K in keyof typeof CONSTANTS]: (typeof CONSTANTS)[K] };
+
+export abstract class CarbonStatics extends CarbonBaseWithConstants {
   // --- core creation -------------------------------------------------------------------------
 
   /** Get a Carbon instance for the current date and time. */
@@ -407,26 +413,53 @@ export abstract class CarbonStatics extends CarbonBase {
     }
   }
 
-  // --- macros (factory-scoped) ------------------------------------------------------------
+  // --- serialization (D-14) ----------------------------------------------------------------
 
-  static macro(name: string, macro: ((...args: never[]) => unknown) | null): void {
-    factory().macro(name, macro as never);
+  /** Restores a value from serialize() (JSON envelope) or from PHP serialize() of a Carbon object. */
+  static fromSerialized<R extends CarbonBase>(this: Static<R>, value: string): R {
+    return dateFromSerialized(this as never, value) as R;
+  }
+
+  // --- macros (Carbon Traits/Macro.php: registration on the default factory, lookups on the current one) ---
+
+  static macro(name: string, macro: MacroFunction | null): void {
+    FactoryImmutable.getDefaultInstance().macro(name, macro);
   }
 
   static hasMacro(name: string): boolean {
     return factory().hasMacro(name);
   }
 
-  static getMacro(name: string): ((...args: never[]) => unknown) | null {
-    return factory().getMacro(name) as never;
+  static getMacro(name: string): MacroFunction | null {
+    return factory().getMacro(name);
   }
 
   static resetMacros(): void {
-    factory().resetMacros();
+    FactoryImmutable.getDefaultInstance().resetMacros();
   }
 
-  static genericMacro(macro: (...args: never[]) => unknown, priority = 0): void {
-    factory().genericMacro(macro as never, priority);
+  static genericMacro(macro: MacroFunction, priority = 0): void {
+    FactoryImmutable.getDefaultInstance().genericMacro(macro, priority);
+  }
+
+  /** Registers the callables returned by each method of `mixin` as macros (Carbon Mixin::mixin). */
+  static mixin(mixin: object): void {
+    for (const [name, macro] of mixinMacros(mixin)) (this as unknown as typeof CarbonStatics).macro(name, macro);
+  }
+
+  /** Static macro call (Carbon __callStatic): `this` inside the macro is the class. */
+  static callMacro(name: string, ...args: unknown[]): unknown {
+    return callStaticMacro(this, name, args);
+  }
+
+  /** Carbon Mixin::context(): the instance the running macro was called on, null in a static call. */
+  static context<R extends CarbonBase>(this: Static<R>): R | null {
+    return macroContext() as R | null;
+  }
+
+  /** Carbon Mixin::this(): the macro's instance, or a new "now" instance in a static call. */
+  static this<R extends CarbonBase>(this: Static<R>): R {
+    return (macroContext() as R | null) ?? (this as unknown as typeof CarbonStatics).now.call(this) as R;
   }
 
   // --- test clock ---------------------------------------------------------------------------

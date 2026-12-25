@@ -17,3 +17,4 @@ export { Translator, MessageCatalogue, normalizeLocale, type MessageValue } from
 export { registerLocale, setLocaleLoader, hasLocale, type LocaleData, type Messages } from './i18n/registry.js';
 export { Language } from './i18n/Language.js';
 export type { HumanDiffOptions } from './carbon/methods/localization.js';
+export type { CarbonMacros, CarbonIntervalMacros, CarbonPeriodMacros, MacroFunction } from './macros/core.js';

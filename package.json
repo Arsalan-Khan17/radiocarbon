@@ -18,6 +18,8 @@
     "./src/interval/humans.ts",
     "./src/period/humans.ts",
     "./src/enums/helpers.ts",
+    "./src/serialization/index.ts",
+    "./src/carbon/methods/macros.ts",
     "./dist/locales/*.js",
     "./dist/locales/*.cjs"
   ],
@@ -57,7 +59,8 @@
     "fixtures": "php -d date.timezone=UTC -d serialize_precision=-1 tools/fixtures/generate.php",
     "inventory": "php tools/carbon-reference/dump-api.php > tools/carbon-reference/api-dump.json && node tools/inventory/generate-inventory.mjs",
     "fixtures:cases": "node tools/fixtures/build-cases.mjs",
-    "check": "tsc --noEmit -p . && node tools/codegen/generate.mjs --check && vitest run"
+    "check": "tsc --noEmit -p . && node tools/codegen/generate.mjs --check && vitest run",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "temporal-polyfill": "1.0.9"
@@ -68,5 +71,13 @@
     "tsup": "9.0.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Arsalan-Khan17/radiocarbon.git"
+  },
+  "homepage": "https://github.com/Arsalan-Khan17/radiocarbon#readme",
+  "bugs": {
+    "url": "https://github.com/Arsalan-Khan17/radiocarbon/issues"
   }
 }

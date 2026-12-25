@@ -7,6 +7,7 @@ import type { CarbonInterval } from '../interval/CarbonInterval.js';
 import { Translator } from '../i18n/Translator.js';
 import { translationMessageWith } from '../carbon/methods/localization.js';
 import { installSharedStatics } from '../i18n/sharedStatics.js';
+import type { CarbonPeriodMacros } from '../macros/core.js';
 import { CarbonPeriodImmutable } from './CarbonPeriod.js';
 import { CONSTANTS } from '../core/units/index.js';
 import type { Settings } from '../context/settings.js';
@@ -14,7 +15,7 @@ import type { Settings } from '../context/settings.js';
 type Params = Record<string, unknown>;
 
 declare module './CarbonPeriod.js' {
-  interface CarbonPeriod {
+  interface CarbonPeriod extends CarbonPeriodMacros {
     /** @internal */
     _translator(): Translator;
     locale(): string;

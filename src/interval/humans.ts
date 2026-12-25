@@ -9,13 +9,14 @@ import { FactoryImmutable } from '../factory/Factory.js';
 import { CONSTANTS } from '../core/units/index.js';
 import { Unit } from '../enums/index.js';
 import { installSharedStatics } from '../i18n/sharedStatics.js';
+import type { CarbonIntervalMacros } from '../macros/core.js';
 import { registry } from '../carbon/registry.js';
 import type { Settings } from '../context/settings.js';
 
 type Params = Record<string, unknown>;
 
 declare module './CarbonInterval.js' {
-  interface CarbonInterval {
+  interface CarbonInterval extends CarbonIntervalMacros {
     /** @internal */
     _translator(): Translator;
     locale(): string;

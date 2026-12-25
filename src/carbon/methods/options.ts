@@ -22,9 +22,13 @@ declare module '../CarbonBase.js' {
   }
 }
 
+import { macroHooks } from '../../macros/core.js';
+
 const P = CarbonBase.prototype;
 
 P.settings = function (settings) {
+  // local macros get the same validation and shims as registered ones
+  for (const [name, fn] of Object.entries(settings.macros ?? {})) if (fn) macroHooks.installDateMacro?.(name);
   const locale = settings.locale == null ? null : Array.isArray(settings.locale) ? (settings.locale[0] ?? null) : settings.locale;
   const local: LocalSettings = Object.freeze({
     strictMode: settings.strictMode ?? null,

@@ -31,6 +31,12 @@ declare module '../CarbonBase.js' {
     setISODate(year: number, week: number, day?: number): this;
     setTimeFromTimeString(time: string): this;
     setTimestamp(timestamp: number | string): this;
+    /** Without an argument: the Unix timestamp (Carbon property `->timestamp`, D-04); with one: setTimestamp(). */
+    timestamp(): number;
+    /** Carbon `->age`: whole years from this date to now (`(int) diffInYears()`). */
+    age(): number;
+    /** Carbon `->weekNumberInMonth`: 1 through 5 (weeks starting on Monday). */
+    weekNumberInMonth(): number;
     timestamp(timestamp: number | string): this;
     setMicrosecond(microsecond: number): this;
     setAnchorDay(anchorDay: number): this;
@@ -179,9 +185,17 @@ P.setTimestamp = function (timestamp) {
   return this._commit(fromEpochNs(ns, this._tz));
 };
 
-P.timestamp = function (timestamp) {
-  return this.setTimestamp(timestamp);
+P.age = function () {
+  return Math.trunc((this as unknown as { diffInYears(): number }).diffInYears());
 };
+P.weekNumberInMonth = function () {
+  return this.get('weekNumberInMonth') as number;
+};
+
+P.timestamp = function (this: CarbonBase, timestamp?: number | string) {
+  if (timestamp === undefined) return this.getTimestamp();
+  return this.setTimestamp(timestamp);
+} as CarbonBase['timestamp'];
 
 P.setMicrosecond = function (us) {
   return this._commit(this._z.with({ millisecond: Math.floor(int(us, 'microsecond') / 1000), microsecond: int(us, 'microsecond') % 1000, nanosecond: 0 }));

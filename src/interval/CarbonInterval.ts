@@ -11,9 +11,10 @@
  * DateInterval::$days is exposed as the `daysTotal` property because `days()` is a method.
  */
 import { CarbonBase } from '../carbon/CarbonBase.js';
+import { assertMacroName, bindMacroContext, installShim, mixinMacros, type MacroFunction } from '../macros/core.js';
 import { registry } from '../carbon/registry.js';
 import {
-  BadFluentSetterError, BadMethodCallError, InvalidArgumentError, InvalidCastError, InvalidFormatError,
+  BadFluentConstructorError, BadFluentSetterError, BadMethodCallError, InvalidArgumentError, InvalidCastError, InvalidFormatError,
   InvalidIntervalError, OutOfRangeError, ParseError, RuntimeError, UnitNotConfiguredError, UnknownGetterError,
   UnknownSetterError, UnknownUnitError, UnsupportedOperationError,
 } from '../errors/index.js';
@@ -48,7 +49,7 @@ const DEFAULT_CASCADE: CascadeFactors = {
 let cascadeFactors: CascadeFactors | null = null;
 let flipCascade: Record<string, [string, number]> | null = null;
 let floatSettersEnabled = false;
-const macros: Record<string, ((...a: unknown[]) => unknown) | null> = {};
+const macros: Record<string, MacroFunction | null> = {};
 
 /** Carbon standardizeUnit(): rtrim 'sz' + 's', days → dayz. */
 function standardizeUnit(unit: string): string {
@@ -1140,28 +1141,59 @@ export class CarbonInterval {
     return ctor.instance(this);
   }
 
-  // --- macros (static registry, like Carbon) ------------------------------------------------------
+  // --- macros (per-class registry, like Carbon's static $macros) ------------------------------------
 
-  static macro(name: string, macro: ((...args: never[]) => unknown) | null): void {
-    macros[name] = macro as never;
+  static macro(name: string, macro: MacroFunction | null): void {
+    if (macro !== null) installIntervalMacro(name);
+    macros[name] = macro;
   }
 
   static hasMacro(name: string): boolean {
     return macros[name] != null;
   }
 
-  static mixin(source: object): void {
-    for (const key of Object.getOwnPropertyNames(source)) {
-      const value = (source as Record<string, unknown>)[key];
-      if (typeof value === 'function' && key !== 'constructor') macros[key] = value as never;
-    }
+  static getMacro(name: string): MacroFunction | null {
+    return macros[name] ?? null;
   }
 
+  static resetMacros(): void {
+    for (const k of Object.keys(macros)) delete macros[k];
+  }
+
+  /** Registers the callables returned by each method of `mixin` (Carbon Mixin::mixin). */
+  static mixin(mixin: object): void {
+    for (const [name, macro] of mixinMacros(mixin)) CarbonInterval.macro(name, macro);
+  }
+
+  /** Static macro call (Carbon __callStatic): the macro runs on a zero interval. */
+  static callMacro(name: string, ...args: unknown[]): unknown {
+    const interval = new this(0);
+    if (!macros[name]) {
+      if (registry.Carbon?.isStrictModeEnabled() ?? true) throw new BadFluentConstructorError(`Unknown fluent constructor '${name}'.`);
+      return null;
+    }
+    return bindMacroContext(null, () => (macros[name] as MacroFunction).apply(interval, args));
+  }
+
+  /** Calls a registered macro on this interval (Carbon __call → callMacro). */
   callMacro(name: string, ...args: unknown[]): unknown {
     const macro = macros[name];
-    if (!macro) throw new BadFluentSetterError(`Unknown fluent setter '${name}'`);
-    return macro.apply(this, args);
+    if (!macro) {
+      if (this._local.strictMode ?? registry.Carbon?.isStrictModeEnabled() ?? true) throw new BadFluentSetterError(`Unknown fluent setter '${name}'`);
+      return this;
+    }
+    return bindMacroContext(this, () => macro.apply(this, args));
   }
+}
+
+function installIntervalMacro(name: string): void {
+  assertMacroName(name, [CarbonInterval.prototype, CarbonInterval], 'CarbonInterval');
+  installShim(CarbonInterval.prototype, name, function (this: CarbonInterval, ...args: unknown[]) {
+    return this.callMacro(name, ...args);
+  });
+  installShim(CarbonInterval, name, function (this: typeof CarbonInterval, ...args: unknown[]) {
+    return this.callMacro(name, ...args);
+  });
 }
 
 function carbonOrMake(value: unknown): CarbonBase {
