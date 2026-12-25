@@ -77,7 +77,7 @@ Both were measured by me in PHP 8.5.13 and in the TS build.
 
 ### Next steps (owner)
 
-1. ~~Review, then merge `m7-hardening` to `main` and tag `v1.0.0-rc.1`.~~ Done 2026-12-25. CI on `main` and on the tag passed. The release workflow (run 51819604466) passed every step up to `npm publish`, which failed with `ENEEDAUTH`. That is expected: no trusted publisher can be configured until the package exists (step 2). Once step 3 is done, re-run that workflow run from the Actions tab.
+1. ~~Review, then merge `m7-hardening` to `main` and tag `v1.0.0-rc.1`.~~ Done 2026-12-25. CI on `main` and on the tag passed. The release workflow (run 51819604466) passed every step up to `npm publish`, which failed with `ENEEDAUTH`. That is expected: no trusted publisher can be configured until the package exists (step 2). Do not re-run it: rc.1 is published by hand in step 2, and from the next version on, a tag push publishes through the workflow.
 2. **First publish (by hand).** npm can only configure a trusted publisher for a package that already exists, so the first version cannot come from CI. From a clean checkout of the tag:
    `npm ci && npm run build && npm login && npm publish --tag next --access public`
    This version will have no provenance attestation.
