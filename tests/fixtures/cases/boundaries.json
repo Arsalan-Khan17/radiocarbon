@@ -1,0 +1,8979 @@
+{
+ "defaults": {
+  "class": "CarbonImmutable",
+  "defaultTz": "UTC",
+  "testNow": "2026-06-15 10:20:30.123456"
+ },
+ "cases": [
+  {
+   "id": "boundaries-0001",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0002",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0003",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0004",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0005",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0006",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0007",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0008",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0009",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0010",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0011",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0012",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0013",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0014",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0015",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0016",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0017",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0018",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0019",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0020",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0021",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0022",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0023",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0024",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0025",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0026",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0027",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0028",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0029",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0030",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0031",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0032",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0033",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0034",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0035",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0036",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0037",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0038",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0039",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0040",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0041",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0042",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0043",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0044",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0045",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0046",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0047",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0048",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0049",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0050",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0051",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0052",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0053",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0054",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0055",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0056",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0057",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0058",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0059",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0060",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0061",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0062",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0063",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0064",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0065",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0066",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0067",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0068",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0069",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0070",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0071",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0072",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0073",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0074",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0075",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0076",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0077",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0078",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0079",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0080",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0081",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0082",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0083",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0084",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0085",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0086",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0087",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0088",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0089",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0090",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0091",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0092",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0093",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0094",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0095",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0096",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0097",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0098",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0099",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0100",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0101",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0102",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0103",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0104",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "America/New_York"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0105",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "round"
+   ]
+  },
+  {
+   "id": "boundaries-0106",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "floor"
+   ]
+  },
+  {
+   "id": "boundaries-0107",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "ceil"
+   ]
+  },
+  {
+   "id": "boundaries-0108",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "round",
+    "15 minutes"
+   ]
+  },
+  {
+   "id": "boundaries-0109",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "floor",
+    "hour"
+   ]
+  },
+  {
+   "id": "boundaries-0110",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "ceil",
+    "2 days"
+   ]
+  },
+  {
+   "id": "boundaries-0111",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "roundHour"
+   ]
+  },
+  {
+   "id": "boundaries-0112",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "floorMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0113",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "ceilYear"
+   ]
+  },
+  {
+   "id": "boundaries-0114",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "roundMinute",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0115",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "floorSecond",
+    10
+   ]
+  },
+  {
+   "id": "boundaries-0116",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "ceilQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0117",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "roundDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0118",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "roundWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0119",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "floorWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0120",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "ceilWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0121",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "roundMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0122",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "ceilMicrosecond",
+    500
+   ]
+  },
+  {
+   "id": "boundaries-0123",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "roundUnit",
+    "day",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0124",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "floorUnit",
+    "week"
+   ]
+  },
+  {
+   "id": "boundaries-0125",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "next"
+   ]
+  },
+  {
+   "id": "boundaries-0126",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "previous"
+   ]
+  },
+  {
+   "id": "boundaries-0127",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "next",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0128",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "previous",
+    "friday"
+   ]
+  },
+  {
+   "id": "boundaries-0129",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0130",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0131",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0132",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0133",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0134",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0135",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0136",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0137",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    2,
+    3
+   ]
+  },
+  {
+   "id": "boundaries-0138",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    5,
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0139",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "firstOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0140",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "lastOfQuarter",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0141",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "nthOfQuarter",
+    3,
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0142",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "firstOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0143",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "lastOfYear",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0144",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "nthOfYear",
+    10,
+    4
+   ]
+  },
+  {
+   "id": "boundaries-0145",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "midDay"
+   ]
+  },
+  {
+   "id": "boundaries-0146",
+   "date": [
+    "2026-06-17 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "average",
+    {
+     "$date": "2026-01-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "boundaries-0147",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0148",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0149",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0150",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0151",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0152",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0153",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0154",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0155",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0156",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0157",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0158",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0159",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0160",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0161",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0162",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0163",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0164",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0165",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0166",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0167",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0168",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0169",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0170",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0171",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0172",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0173",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0174",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0175",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0176",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0177",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0178",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0179",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0180",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0181",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0182",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0183",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0184",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0185",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0186",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0187",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0188",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0189",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0190",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0191",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0192",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0193",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0194",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0195",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0196",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0197",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0198",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0199",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0200",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0201",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0202",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0203",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0204",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0205",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0206",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0207",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0208",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0209",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0210",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0211",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0212",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0213",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0214",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0215",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0216",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0217",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0218",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0219",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0220",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0221",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0222",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0223",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0224",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0225",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0226",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0227",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0228",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0229",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0230",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0231",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0232",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0233",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0234",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0235",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0236",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0237",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0238",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0239",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0240",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0241",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0242",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0243",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0244",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0245",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0246",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0247",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0248",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0249",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0250",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0251",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "round"
+   ]
+  },
+  {
+   "id": "boundaries-0252",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "floor"
+   ]
+  },
+  {
+   "id": "boundaries-0253",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "ceil"
+   ]
+  },
+  {
+   "id": "boundaries-0254",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "round",
+    "15 minutes"
+   ]
+  },
+  {
+   "id": "boundaries-0255",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "floor",
+    "hour"
+   ]
+  },
+  {
+   "id": "boundaries-0256",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "ceil",
+    "2 days"
+   ]
+  },
+  {
+   "id": "boundaries-0257",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "roundHour"
+   ]
+  },
+  {
+   "id": "boundaries-0258",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "floorMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0259",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "ceilYear"
+   ]
+  },
+  {
+   "id": "boundaries-0260",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "roundMinute",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0261",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "floorSecond",
+    10
+   ]
+  },
+  {
+   "id": "boundaries-0262",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "ceilQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0263",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "roundDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0264",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "roundWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0265",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "floorWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0266",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "ceilWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0267",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "roundMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0268",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "ceilMicrosecond",
+    500
+   ]
+  },
+  {
+   "id": "boundaries-0269",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "roundUnit",
+    "day",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0270",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "floorUnit",
+    "week"
+   ]
+  },
+  {
+   "id": "boundaries-0271",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "next"
+   ]
+  },
+  {
+   "id": "boundaries-0272",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "previous"
+   ]
+  },
+  {
+   "id": "boundaries-0273",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "next",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0274",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "previous",
+    "friday"
+   ]
+  },
+  {
+   "id": "boundaries-0275",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0276",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0277",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0278",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0279",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0280",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0281",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0282",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0283",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    2,
+    3
+   ]
+  },
+  {
+   "id": "boundaries-0284",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    5,
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0285",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "firstOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0286",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "lastOfQuarter",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0287",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "nthOfQuarter",
+    3,
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0288",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "firstOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0289",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "lastOfYear",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0290",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "nthOfYear",
+    10,
+    4
+   ]
+  },
+  {
+   "id": "boundaries-0291",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "midDay"
+   ]
+  },
+  {
+   "id": "boundaries-0292",
+   "date": [
+    "2024-02-29 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "average",
+    {
+     "$date": "2026-01-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "boundaries-0293",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0294",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0295",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0296",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0297",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0298",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0299",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0300",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0301",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0302",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0303",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0304",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0305",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0306",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0307",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0308",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0309",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0310",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0311",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0312",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0313",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0314",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0315",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0316",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0317",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0318",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0319",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0320",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0321",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0322",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0323",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0324",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0325",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0326",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0327",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0328",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0329",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0330",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0331",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0332",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0333",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0334",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0335",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0336",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0337",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0338",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0339",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0340",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0341",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0342",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0343",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0344",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0345",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0346",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0347",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0348",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0349",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0350",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0351",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0352",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0353",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0354",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0355",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0356",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0357",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0358",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0359",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0360",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0361",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0362",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0363",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0364",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0365",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0366",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0367",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0368",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0369",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0370",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0371",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0372",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0373",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0374",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0375",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0376",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0377",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0378",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0379",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0380",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0381",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0382",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0383",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0384",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0385",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0386",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0387",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0388",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0389",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0390",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0391",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0392",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0393",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0394",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0395",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0396",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0397",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "round"
+   ]
+  },
+  {
+   "id": "boundaries-0398",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floor"
+   ]
+  },
+  {
+   "id": "boundaries-0399",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceil"
+   ]
+  },
+  {
+   "id": "boundaries-0400",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "round",
+    "15 minutes"
+   ]
+  },
+  {
+   "id": "boundaries-0401",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floor",
+    "hour"
+   ]
+  },
+  {
+   "id": "boundaries-0402",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceil",
+    "2 days"
+   ]
+  },
+  {
+   "id": "boundaries-0403",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundHour"
+   ]
+  },
+  {
+   "id": "boundaries-0404",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floorMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0405",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilYear"
+   ]
+  },
+  {
+   "id": "boundaries-0406",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundMinute",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0407",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floorSecond",
+    10
+   ]
+  },
+  {
+   "id": "boundaries-0408",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0409",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0410",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0411",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floorWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0412",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0413",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0414",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilMicrosecond",
+    500
+   ]
+  },
+  {
+   "id": "boundaries-0415",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundUnit",
+    "day",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0416",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floorUnit",
+    "week"
+   ]
+  },
+  {
+   "id": "boundaries-0417",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "next"
+   ]
+  },
+  {
+   "id": "boundaries-0418",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "previous"
+   ]
+  },
+  {
+   "id": "boundaries-0419",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "next",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0420",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "previous",
+    "friday"
+   ]
+  },
+  {
+   "id": "boundaries-0421",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0422",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0423",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0424",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0425",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0426",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0427",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0428",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0429",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    2,
+    3
+   ]
+  },
+  {
+   "id": "boundaries-0430",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    5,
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0431",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0432",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfQuarter",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0433",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfQuarter",
+    3,
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0434",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0435",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfYear",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0436",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfYear",
+    10,
+    4
+   ]
+  },
+  {
+   "id": "boundaries-0437",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "midDay"
+   ]
+  },
+  {
+   "id": "boundaries-0438",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "average",
+    {
+     "$date": "2026-01-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "boundaries-0439",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0440",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0441",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0442",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0443",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0444",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0445",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0446",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0447",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0448",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0449",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0450",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0451",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0452",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0453",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0454",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0455",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0456",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0457",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0458",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0459",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0460",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0461",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0462",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0463",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0464",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0465",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0466",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0467",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0468",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0469",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0470",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0471",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0472",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0473",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0474",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0475",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0476",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0477",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0478",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0479",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0480",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0481",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0482",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0483",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0484",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0485",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0486",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0487",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0488",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0489",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0490",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0491",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0492",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0493",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0494",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0495",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0496",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0497",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0498",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0499",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0500",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0501",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0502",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0503",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0504",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0505",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0506",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0507",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0508",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0509",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0510",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0511",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0512",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0513",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0514",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0515",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0516",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0517",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0518",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0519",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0520",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0521",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0522",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0523",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0524",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0525",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0526",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0527",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0528",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0529",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0530",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0531",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0532",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0533",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0534",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0535",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0536",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0537",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0538",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0539",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0540",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0541",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0542",
+   "date": [
+    "2001-12-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0543",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "round"
+   ]
+  },
+  {
+   "id": "boundaries-0544",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floor"
+   ]
+  },
+  {
+   "id": "boundaries-0545",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceil"
+   ]
+  },
+  {
+   "id": "boundaries-0546",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "round",
+    "15 minutes"
+   ]
+  },
+  {
+   "id": "boundaries-0547",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floor",
+    "hour"
+   ]
+  },
+  {
+   "id": "boundaries-0548",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceil",
+    "2 days"
+   ]
+  },
+  {
+   "id": "boundaries-0549",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundHour"
+   ]
+  },
+  {
+   "id": "boundaries-0550",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floorMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0551",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilYear"
+   ]
+  },
+  {
+   "id": "boundaries-0552",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundMinute",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0553",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floorSecond",
+    10
+   ]
+  },
+  {
+   "id": "boundaries-0554",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0555",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0556",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0557",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floorWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0558",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0559",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0560",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilMicrosecond",
+    500
+   ]
+  },
+  {
+   "id": "boundaries-0561",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "roundUnit",
+    "day",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0562",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "floorUnit",
+    "week"
+   ]
+  },
+  {
+   "id": "boundaries-0563",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "next"
+   ]
+  },
+  {
+   "id": "boundaries-0564",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "previous"
+   ]
+  },
+  {
+   "id": "boundaries-0565",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "next",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0566",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "previous",
+    "friday"
+   ]
+  },
+  {
+   "id": "boundaries-0567",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0568",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0569",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0570",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0571",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0572",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0573",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0574",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0575",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    2,
+    3
+   ]
+  },
+  {
+   "id": "boundaries-0576",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    5,
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0577",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0578",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfQuarter",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0579",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfQuarter",
+    3,
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0580",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0581",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfYear",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0582",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfYear",
+    10,
+    4
+   ]
+  },
+  {
+   "id": "boundaries-0583",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "midDay"
+   ]
+  },
+  {
+   "id": "boundaries-0584",
+   "date": [
+    "2001-12-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "average",
+    {
+     "$date": "2026-01-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "boundaries-0585",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0586",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0587",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0588",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0589",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0590",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0591",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0592",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0593",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0594",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0595",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0596",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0597",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0598",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0599",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0600",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0601",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0602",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0603",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0604",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0605",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0606",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0607",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0608",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0609",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0610",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0611",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0612",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0613",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0614",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0615",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0616",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0617",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0618",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0619",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0620",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0621",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0622",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0623",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0624",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0625",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0626",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0627",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0628",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0629",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0630",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0631",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0632",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0633",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0634",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0635",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0636",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0637",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0638",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0639",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0640",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0641",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0642",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0643",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0644",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0645",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0646",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0647",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0648",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0649",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0650",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0651",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0652",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0653",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0654",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0655",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0656",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0657",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0658",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0659",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0660",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0661",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0662",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0663",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0664",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0665",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0666",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0667",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0668",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0669",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0670",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0671",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0672",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0673",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0674",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0675",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0676",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0677",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0678",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0679",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0680",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0681",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0682",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0683",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0684",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0685",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0686",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0687",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0688",
+   "date": [
+    "2100-03-15 18:45:00",
+    "America/New_York"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0689",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "round"
+   ]
+  },
+  {
+   "id": "boundaries-0690",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "floor"
+   ]
+  },
+  {
+   "id": "boundaries-0691",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "ceil"
+   ]
+  },
+  {
+   "id": "boundaries-0692",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "round",
+    "15 minutes"
+   ]
+  },
+  {
+   "id": "boundaries-0693",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "floor",
+    "hour"
+   ]
+  },
+  {
+   "id": "boundaries-0694",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "ceil",
+    "2 days"
+   ]
+  },
+  {
+   "id": "boundaries-0695",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "roundHour"
+   ]
+  },
+  {
+   "id": "boundaries-0696",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "floorMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0697",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilYear"
+   ]
+  },
+  {
+   "id": "boundaries-0698",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "roundMinute",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0699",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "floorSecond",
+    10
+   ]
+  },
+  {
+   "id": "boundaries-0700",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0701",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "roundDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0702",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "roundWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0703",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "floorWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0704",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0705",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "roundMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0706",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "ceilMicrosecond",
+    500
+   ]
+  },
+  {
+   "id": "boundaries-0707",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "roundUnit",
+    "day",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0708",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "floorUnit",
+    "week"
+   ]
+  },
+  {
+   "id": "boundaries-0709",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "next"
+   ]
+  },
+  {
+   "id": "boundaries-0710",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "previous"
+   ]
+  },
+  {
+   "id": "boundaries-0711",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "next",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0712",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "previous",
+    "friday"
+   ]
+  },
+  {
+   "id": "boundaries-0713",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0714",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0715",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0716",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0717",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0718",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0719",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0720",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0721",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    2,
+    3
+   ]
+  },
+  {
+   "id": "boundaries-0722",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    5,
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0723",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0724",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfQuarter",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0725",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfQuarter",
+    3,
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0726",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "firstOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0727",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "lastOfYear",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0728",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "nthOfYear",
+    10,
+    4
+   ]
+  },
+  {
+   "id": "boundaries-0729",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "midDay"
+   ]
+  },
+  {
+   "id": "boundaries-0730",
+   "date": [
+    "2100-03-15 18:45:00",
+    "UTC"
+   ],
+   "call": [
+    "average",
+    {
+     "$date": "2026-01-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "boundaries-0731",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0732",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0733",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0734",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0735",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0736",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0737",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0738",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0739",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0740",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0741",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0742",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0743",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0744",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0745",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0746",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0747",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0748",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0749",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0750",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0751",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0752",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0753",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0754",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0755",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0756",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0757",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0758",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0759",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0760",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0761",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0762",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0763",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0764",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0765",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0766",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0767",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0768",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0769",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0770",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0771",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0772",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0773",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0774",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0775",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0776",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0777",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0778",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0779",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0780",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0781",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0782",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0783",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0784",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0785",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0786",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDay"
+   ]
+  },
+  {
+   "id": "boundaries-0787",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0788",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0789",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0790",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0791",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0792",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0793",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0794",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0795",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0796",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0797",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0798",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0799",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0800",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0801",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0802",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0803",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0804",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0805",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0806",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0807",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0808",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0809",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0810",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfCentury"
+   ]
+  },
+  {
+   "id": "boundaries-0811",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0812",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0813",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0814",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillennium"
+   ]
+  },
+  {
+   "id": "boundaries-0815",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0816",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0817",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0818",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfHour"
+   ]
+  },
+  {
+   "id": "boundaries-0819",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0820",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0821",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0822",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMinute"
+   ]
+  },
+  {
+   "id": "boundaries-0823",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0824",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0825",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0826",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfSecond"
+   ]
+  },
+  {
+   "id": "boundaries-0827",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0828",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0829",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isStartOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0830",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "isEndOfMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0831",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOfWeek",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0832",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOfWeek",
+    6
+   ]
+  },
+  {
+   "id": "boundaries-0833",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "startOf",
+    "month"
+   ]
+  },
+  {
+   "id": "boundaries-0834",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "America/New_York"
+   ],
+   "call": [
+    "endOf",
+    "quarter"
+   ]
+  },
+  {
+   "id": "boundaries-0835",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "round"
+   ]
+  },
+  {
+   "id": "boundaries-0836",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "floor"
+   ]
+  },
+  {
+   "id": "boundaries-0837",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "ceil"
+   ]
+  },
+  {
+   "id": "boundaries-0838",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "round",
+    "15 minutes"
+   ]
+  },
+  {
+   "id": "boundaries-0839",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "floor",
+    "hour"
+   ]
+  },
+  {
+   "id": "boundaries-0840",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "ceil",
+    "2 days"
+   ]
+  },
+  {
+   "id": "boundaries-0841",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "roundHour"
+   ]
+  },
+  {
+   "id": "boundaries-0842",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "floorMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0843",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "ceilYear"
+   ]
+  },
+  {
+   "id": "boundaries-0844",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "roundMinute",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0845",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "floorSecond",
+    10
+   ]
+  },
+  {
+   "id": "boundaries-0846",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "ceilQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0847",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "roundDecade"
+   ]
+  },
+  {
+   "id": "boundaries-0848",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "roundWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0849",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "floorWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0850",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "ceilWeek"
+   ]
+  },
+  {
+   "id": "boundaries-0851",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "roundMillisecond"
+   ]
+  },
+  {
+   "id": "boundaries-0852",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "ceilMicrosecond",
+    500
+   ]
+  },
+  {
+   "id": "boundaries-0853",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "roundUnit",
+    "day",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0854",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "floorUnit",
+    "week"
+   ]
+  },
+  {
+   "id": "boundaries-0855",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "next"
+   ]
+  },
+  {
+   "id": "boundaries-0856",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "previous"
+   ]
+  },
+  {
+   "id": "boundaries-0857",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "next",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0858",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "previous",
+    "friday"
+   ]
+  },
+  {
+   "id": "boundaries-0859",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0860",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekday"
+   ]
+  },
+  {
+   "id": "boundaries-0861",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "nextWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0862",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "previousWeekendDay"
+   ]
+  },
+  {
+   "id": "boundaries-0863",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0864",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth"
+   ]
+  },
+  {
+   "id": "boundaries-0865",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "firstOfMonth",
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0866",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "lastOfMonth",
+    5
+   ]
+  },
+  {
+   "id": "boundaries-0867",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    2,
+    3
+   ]
+  },
+  {
+   "id": "boundaries-0868",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "nthOfMonth",
+    5,
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0869",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "firstOfQuarter"
+   ]
+  },
+  {
+   "id": "boundaries-0870",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "lastOfQuarter",
+    2
+   ]
+  },
+  {
+   "id": "boundaries-0871",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "nthOfQuarter",
+    3,
+    1
+   ]
+  },
+  {
+   "id": "boundaries-0872",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "firstOfYear"
+   ]
+  },
+  {
+   "id": "boundaries-0873",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "lastOfYear",
+    0
+   ]
+  },
+  {
+   "id": "boundaries-0874",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "nthOfYear",
+    10,
+    4
+   ]
+  },
+  {
+   "id": "boundaries-0875",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "midDay"
+   ]
+  },
+  {
+   "id": "boundaries-0876",
+   "date": [
+    "1999-07-04 06:07:08.090807",
+    "UTC"
+   ],
+   "call": [
+    "average",
+    {
+     "$date": "2026-01-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  }
+ ]
+}

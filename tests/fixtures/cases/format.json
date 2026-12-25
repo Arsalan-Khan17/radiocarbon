@@ -1,0 +1,2205 @@
+{
+ "defaults": {
+  "class": "CarbonImmutable",
+  "defaultTz": "UTC",
+  "testNow": "2026-06-15 10:20:30.123456"
+ },
+ "cases": [
+  {
+   "id": "format-0001",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "format",
+    "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+   ]
+  },
+  {
+   "id": "format-0002",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toDateString"
+   ]
+  },
+  {
+   "id": "format-0003",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toFormattedDateString"
+   ]
+  },
+  {
+   "id": "format-0004",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toFormattedDayDateString"
+   ]
+  },
+  {
+   "id": "format-0005",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toTimeString"
+   ]
+  },
+  {
+   "id": "format-0006",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0007",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toDateTimeLocalString"
+   ]
+  },
+  {
+   "id": "format-0008",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toDayDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0009",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toAtomString"
+   ]
+  },
+  {
+   "id": "format-0010",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toCookieString"
+   ]
+  },
+  {
+   "id": "format-0011",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toIso8601String"
+   ]
+  },
+  {
+   "id": "format-0012",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toIso8601ZuluString"
+   ]
+  },
+  {
+   "id": "format-0013",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toRfc822String"
+   ]
+  },
+  {
+   "id": "format-0014",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toRfc850String"
+   ]
+  },
+  {
+   "id": "format-0015",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toRfc1036String"
+   ]
+  },
+  {
+   "id": "format-0016",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toRfc1123String"
+   ]
+  },
+  {
+   "id": "format-0017",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toRfc2822String"
+   ]
+  },
+  {
+   "id": "format-0018",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toRfc3339String"
+   ]
+  },
+  {
+   "id": "format-0019",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toRssString"
+   ]
+  },
+  {
+   "id": "format-0020",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toW3cString"
+   ]
+  },
+  {
+   "id": "format-0021",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toRfc7231String"
+   ]
+  },
+  {
+   "id": "format-0022",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toISOString"
+   ]
+  },
+  {
+   "id": "format-0023",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toJSON"
+   ]
+  },
+  {
+   "id": "format-0024",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "__toString"
+   ]
+  },
+  {
+   "id": "format-0025",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "getTimestamp"
+   ]
+  },
+  {
+   "id": "format-0026",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "getTimestampMs"
+   ]
+  },
+  {
+   "id": "format-0027",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "getPreciseTimestamp"
+   ]
+  },
+  {
+   "id": "format-0028",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "unix"
+   ]
+  },
+  {
+   "id": "format-0029",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "getOffset"
+   ]
+  },
+  {
+   "id": "format-0030",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "getOffsetString"
+   ]
+  },
+  {
+   "id": "format-0031",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "valueOf"
+   ]
+  },
+  {
+   "id": "format-0032",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toTimeString",
+    "millisecond"
+   ]
+  },
+  {
+   "id": "format-0033",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toDateTimeString",
+    "microsecond"
+   ]
+  },
+  {
+   "id": "format-0034",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toRfc3339String",
+    true
+   ]
+  },
+  {
+   "id": "format-0035",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "toISOString",
+    true
+   ]
+  },
+  {
+   "id": "format-0036",
+   "date": [
+    "2026-06-15 10:20:30.123456",
+    "UTC"
+   ],
+   "call": [
+    "getPreciseTimestamp",
+    3
+   ]
+  },
+  {
+   "id": "format-0037",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+   ]
+  },
+  {
+   "id": "format-0038",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toDateString"
+   ]
+  },
+  {
+   "id": "format-0039",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toFormattedDateString"
+   ]
+  },
+  {
+   "id": "format-0040",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toFormattedDayDateString"
+   ]
+  },
+  {
+   "id": "format-0041",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toTimeString"
+   ]
+  },
+  {
+   "id": "format-0042",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0043",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toDateTimeLocalString"
+   ]
+  },
+  {
+   "id": "format-0044",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toDayDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0045",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toAtomString"
+   ]
+  },
+  {
+   "id": "format-0046",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toCookieString"
+   ]
+  },
+  {
+   "id": "format-0047",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toIso8601String"
+   ]
+  },
+  {
+   "id": "format-0048",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toIso8601ZuluString"
+   ]
+  },
+  {
+   "id": "format-0049",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toRfc822String"
+   ]
+  },
+  {
+   "id": "format-0050",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toRfc850String"
+   ]
+  },
+  {
+   "id": "format-0051",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toRfc1036String"
+   ]
+  },
+  {
+   "id": "format-0052",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toRfc1123String"
+   ]
+  },
+  {
+   "id": "format-0053",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toRfc2822String"
+   ]
+  },
+  {
+   "id": "format-0054",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toRfc3339String"
+   ]
+  },
+  {
+   "id": "format-0055",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toRssString"
+   ]
+  },
+  {
+   "id": "format-0056",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toW3cString"
+   ]
+  },
+  {
+   "id": "format-0057",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toRfc7231String"
+   ]
+  },
+  {
+   "id": "format-0058",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toISOString"
+   ]
+  },
+  {
+   "id": "format-0059",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toJSON"
+   ]
+  },
+  {
+   "id": "format-0060",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "__toString"
+   ]
+  },
+  {
+   "id": "format-0061",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "getTimestamp"
+   ]
+  },
+  {
+   "id": "format-0062",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "getTimestampMs"
+   ]
+  },
+  {
+   "id": "format-0063",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "getPreciseTimestamp"
+   ]
+  },
+  {
+   "id": "format-0064",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "unix"
+   ]
+  },
+  {
+   "id": "format-0065",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "getOffset"
+   ]
+  },
+  {
+   "id": "format-0066",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "getOffsetString"
+   ]
+  },
+  {
+   "id": "format-0067",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "valueOf"
+   ]
+  },
+  {
+   "id": "format-0068",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toTimeString",
+    "millisecond"
+   ]
+  },
+  {
+   "id": "format-0069",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toDateTimeString",
+    "microsecond"
+   ]
+  },
+  {
+   "id": "format-0070",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toRfc3339String",
+    true
+   ]
+  },
+  {
+   "id": "format-0071",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "toISOString",
+    true
+   ]
+  },
+  {
+   "id": "format-0072",
+   "date": [
+    "2024-02-29 00:05:09.000007",
+    "America/New_York"
+   ],
+   "call": [
+    "getPreciseTimestamp",
+    3
+   ]
+  },
+  {
+   "id": "format-0073",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "format",
+    "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+   ]
+  },
+  {
+   "id": "format-0074",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toDateString"
+   ]
+  },
+  {
+   "id": "format-0075",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toFormattedDateString"
+   ]
+  },
+  {
+   "id": "format-0076",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toFormattedDayDateString"
+   ]
+  },
+  {
+   "id": "format-0077",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toTimeString"
+   ]
+  },
+  {
+   "id": "format-0078",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0079",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toDateTimeLocalString"
+   ]
+  },
+  {
+   "id": "format-0080",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toDayDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0081",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toAtomString"
+   ]
+  },
+  {
+   "id": "format-0082",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toCookieString"
+   ]
+  },
+  {
+   "id": "format-0083",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toIso8601String"
+   ]
+  },
+  {
+   "id": "format-0084",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toIso8601ZuluString"
+   ]
+  },
+  {
+   "id": "format-0085",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toRfc822String"
+   ]
+  },
+  {
+   "id": "format-0086",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toRfc850String"
+   ]
+  },
+  {
+   "id": "format-0087",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toRfc1036String"
+   ]
+  },
+  {
+   "id": "format-0088",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toRfc1123String"
+   ]
+  },
+  {
+   "id": "format-0089",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toRfc2822String"
+   ]
+  },
+  {
+   "id": "format-0090",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toRfc3339String"
+   ]
+  },
+  {
+   "id": "format-0091",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toRssString"
+   ]
+  },
+  {
+   "id": "format-0092",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toW3cString"
+   ]
+  },
+  {
+   "id": "format-0093",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toRfc7231String"
+   ]
+  },
+  {
+   "id": "format-0094",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toISOString"
+   ]
+  },
+  {
+   "id": "format-0095",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toJSON"
+   ]
+  },
+  {
+   "id": "format-0096",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "__toString"
+   ]
+  },
+  {
+   "id": "format-0097",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "getTimestamp"
+   ]
+  },
+  {
+   "id": "format-0098",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "getTimestampMs"
+   ]
+  },
+  {
+   "id": "format-0099",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "getPreciseTimestamp"
+   ]
+  },
+  {
+   "id": "format-0100",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "unix"
+   ]
+  },
+  {
+   "id": "format-0101",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "getOffset"
+   ]
+  },
+  {
+   "id": "format-0102",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "getOffsetString"
+   ]
+  },
+  {
+   "id": "format-0103",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "valueOf"
+   ]
+  },
+  {
+   "id": "format-0104",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toTimeString",
+    "millisecond"
+   ]
+  },
+  {
+   "id": "format-0105",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toDateTimeString",
+    "microsecond"
+   ]
+  },
+  {
+   "id": "format-0106",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toRfc3339String",
+    true
+   ]
+  },
+  {
+   "id": "format-0107",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "toISOString",
+    true
+   ]
+  },
+  {
+   "id": "format-0108",
+   "date": [
+    "2026-01-04 23:59:59",
+    "Asia/Karachi"
+   ],
+   "call": [
+    "getPreciseTimestamp",
+    3
+   ]
+  },
+  {
+   "id": "format-0109",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "format",
+    "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+   ]
+  },
+  {
+   "id": "format-0110",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toDateString"
+   ]
+  },
+  {
+   "id": "format-0111",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toFormattedDateString"
+   ]
+  },
+  {
+   "id": "format-0112",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toFormattedDayDateString"
+   ]
+  },
+  {
+   "id": "format-0113",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toTimeString"
+   ]
+  },
+  {
+   "id": "format-0114",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0115",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toDateTimeLocalString"
+   ]
+  },
+  {
+   "id": "format-0116",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toDayDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0117",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toAtomString"
+   ]
+  },
+  {
+   "id": "format-0118",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toCookieString"
+   ]
+  },
+  {
+   "id": "format-0119",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toIso8601String"
+   ]
+  },
+  {
+   "id": "format-0120",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toIso8601ZuluString"
+   ]
+  },
+  {
+   "id": "format-0121",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toRfc822String"
+   ]
+  },
+  {
+   "id": "format-0122",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toRfc850String"
+   ]
+  },
+  {
+   "id": "format-0123",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toRfc1036String"
+   ]
+  },
+  {
+   "id": "format-0124",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toRfc1123String"
+   ]
+  },
+  {
+   "id": "format-0125",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toRfc2822String"
+   ]
+  },
+  {
+   "id": "format-0126",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toRfc3339String"
+   ]
+  },
+  {
+   "id": "format-0127",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toRssString"
+   ]
+  },
+  {
+   "id": "format-0128",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toW3cString"
+   ]
+  },
+  {
+   "id": "format-0129",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toRfc7231String"
+   ]
+  },
+  {
+   "id": "format-0130",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toISOString"
+   ]
+  },
+  {
+   "id": "format-0131",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toJSON"
+   ]
+  },
+  {
+   "id": "format-0132",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "__toString"
+   ]
+  },
+  {
+   "id": "format-0133",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "getTimestamp"
+   ]
+  },
+  {
+   "id": "format-0134",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "getTimestampMs"
+   ]
+  },
+  {
+   "id": "format-0135",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "getPreciseTimestamp"
+   ]
+  },
+  {
+   "id": "format-0136",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "unix"
+   ]
+  },
+  {
+   "id": "format-0137",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "getOffset"
+   ]
+  },
+  {
+   "id": "format-0138",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "getOffsetString"
+   ]
+  },
+  {
+   "id": "format-0139",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "valueOf"
+   ]
+  },
+  {
+   "id": "format-0140",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toTimeString",
+    "millisecond"
+   ]
+  },
+  {
+   "id": "format-0141",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toDateTimeString",
+    "microsecond"
+   ]
+  },
+  {
+   "id": "format-0142",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toRfc3339String",
+    true
+   ]
+  },
+  {
+   "id": "format-0143",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "toISOString",
+    true
+   ]
+  },
+  {
+   "id": "format-0144",
+   "date": [
+    "0099-03-01 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "getPreciseTimestamp",
+    3
+   ]
+  },
+  {
+   "id": "format-0145",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "format",
+    "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+   ]
+  },
+  {
+   "id": "format-0146",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toDateString"
+   ]
+  },
+  {
+   "id": "format-0147",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toFormattedDateString"
+   ]
+  },
+  {
+   "id": "format-0148",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toFormattedDayDateString"
+   ]
+  },
+  {
+   "id": "format-0149",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toTimeString"
+   ]
+  },
+  {
+   "id": "format-0150",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0151",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toDateTimeLocalString"
+   ]
+  },
+  {
+   "id": "format-0152",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toDayDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0153",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toAtomString"
+   ]
+  },
+  {
+   "id": "format-0154",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toCookieString"
+   ]
+  },
+  {
+   "id": "format-0155",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toIso8601String"
+   ]
+  },
+  {
+   "id": "format-0156",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toIso8601ZuluString"
+   ]
+  },
+  {
+   "id": "format-0157",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toRfc822String"
+   ]
+  },
+  {
+   "id": "format-0158",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toRfc850String"
+   ]
+  },
+  {
+   "id": "format-0159",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toRfc1036String"
+   ]
+  },
+  {
+   "id": "format-0160",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toRfc1123String"
+   ]
+  },
+  {
+   "id": "format-0161",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toRfc2822String"
+   ]
+  },
+  {
+   "id": "format-0162",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toRfc3339String"
+   ]
+  },
+  {
+   "id": "format-0163",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toRssString"
+   ]
+  },
+  {
+   "id": "format-0164",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toW3cString"
+   ]
+  },
+  {
+   "id": "format-0165",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toRfc7231String"
+   ]
+  },
+  {
+   "id": "format-0166",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toISOString"
+   ]
+  },
+  {
+   "id": "format-0167",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toJSON"
+   ]
+  },
+  {
+   "id": "format-0168",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "__toString"
+   ]
+  },
+  {
+   "id": "format-0169",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "getTimestamp"
+   ]
+  },
+  {
+   "id": "format-0170",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "getTimestampMs"
+   ]
+  },
+  {
+   "id": "format-0171",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "getPreciseTimestamp"
+   ]
+  },
+  {
+   "id": "format-0172",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "unix"
+   ]
+  },
+  {
+   "id": "format-0173",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "getOffset"
+   ]
+  },
+  {
+   "id": "format-0174",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "getOffsetString"
+   ]
+  },
+  {
+   "id": "format-0175",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "valueOf"
+   ]
+  },
+  {
+   "id": "format-0176",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toTimeString",
+    "millisecond"
+   ]
+  },
+  {
+   "id": "format-0177",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toDateTimeString",
+    "microsecond"
+   ]
+  },
+  {
+   "id": "format-0178",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toRfc3339String",
+    true
+   ]
+  },
+  {
+   "id": "format-0179",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "toISOString",
+    true
+   ]
+  },
+  {
+   "id": "format-0180",
+   "date": [
+    "2026-12-31 13:00:00",
+    "Europe/London"
+   ],
+   "call": [
+    "getPreciseTimestamp",
+    3
+   ]
+  },
+  {
+   "id": "format-0181",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "format",
+    "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+   ]
+  },
+  {
+   "id": "format-0182",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toDateString"
+   ]
+  },
+  {
+   "id": "format-0183",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toFormattedDateString"
+   ]
+  },
+  {
+   "id": "format-0184",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toFormattedDayDateString"
+   ]
+  },
+  {
+   "id": "format-0185",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toTimeString"
+   ]
+  },
+  {
+   "id": "format-0186",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0187",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toDateTimeLocalString"
+   ]
+  },
+  {
+   "id": "format-0188",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toDayDateTimeString"
+   ]
+  },
+  {
+   "id": "format-0189",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toAtomString"
+   ]
+  },
+  {
+   "id": "format-0190",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toCookieString"
+   ]
+  },
+  {
+   "id": "format-0191",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toIso8601String"
+   ]
+  },
+  {
+   "id": "format-0192",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toIso8601ZuluString"
+   ]
+  },
+  {
+   "id": "format-0193",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toRfc822String"
+   ]
+  },
+  {
+   "id": "format-0194",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toRfc850String"
+   ]
+  },
+  {
+   "id": "format-0195",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toRfc1036String"
+   ]
+  },
+  {
+   "id": "format-0196",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toRfc1123String"
+   ]
+  },
+  {
+   "id": "format-0197",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toRfc2822String"
+   ]
+  },
+  {
+   "id": "format-0198",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toRfc3339String"
+   ]
+  },
+  {
+   "id": "format-0199",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toRssString"
+   ]
+  },
+  {
+   "id": "format-0200",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toW3cString"
+   ]
+  },
+  {
+   "id": "format-0201",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toRfc7231String"
+   ]
+  },
+  {
+   "id": "format-0202",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toISOString"
+   ]
+  },
+  {
+   "id": "format-0203",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toJSON"
+   ]
+  },
+  {
+   "id": "format-0204",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "__toString"
+   ]
+  },
+  {
+   "id": "format-0205",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "getTimestamp"
+   ]
+  },
+  {
+   "id": "format-0206",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "getTimestampMs"
+   ]
+  },
+  {
+   "id": "format-0207",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "getPreciseTimestamp"
+   ]
+  },
+  {
+   "id": "format-0208",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "unix"
+   ]
+  },
+  {
+   "id": "format-0209",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "getOffset"
+   ]
+  },
+  {
+   "id": "format-0210",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "getOffsetString"
+   ]
+  },
+  {
+   "id": "format-0211",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "valueOf"
+   ]
+  },
+  {
+   "id": "format-0212",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toTimeString",
+    "millisecond"
+   ]
+  },
+  {
+   "id": "format-0213",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toDateTimeString",
+    "microsecond"
+   ]
+  },
+  {
+   "id": "format-0214",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toRfc3339String",
+    true
+   ]
+  },
+  {
+   "id": "format-0215",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "toISOString",
+    true
+   ]
+  },
+  {
+   "id": "format-0216",
+   "date": [
+    "2026-07-01 12:00:00",
+    "+05:30"
+   ],
+   "call": [
+    "getPreciseTimestamp",
+    3
+   ]
+  }
+ ]
+}

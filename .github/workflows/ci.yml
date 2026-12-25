@@ -1,0 +1,26 @@
+# CI skeleton (WP0). Fixtures are committed: PHP is only needed to regenerate them
+# (`npm run fixtures:cases && npm run fixtures`), not to run the suite.
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+        engine: [default, js-temporal]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npx tsc --noEmit -p .
+      - run: node tools/codegen/generate.mjs --check
+      - run: npx vitest run
+        env:
+          RADIOCARBON_ENGINE: ${{ matrix.engine == 'js-temporal' && 'js-temporal' || '' }}
+      - run: npm run build

@@ -1,0 +1,11 @@
+import { defineConfig } from 'tsup';
+
+export default defineConfig({
+  entry: { index: 'src/index.ts', native: 'src/native.ts' },
+  format: ['esm', 'cjs'],
+  dts: false, // declarations come from tsc (TypeScript 7 has no JS API for rollup-plugin-dts)
+  sourcemap: true,
+  clean: true,
+  treeshake: true,
+  target: 'es2022',
+});

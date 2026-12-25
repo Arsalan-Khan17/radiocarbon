@@ -84,7 +84,7 @@ WP7 (timelib port) is the largest risk and runs **in parallel** from WP5 onward.
 
 Each WP is done only when: code is in place; unit tests cover every public method touched, including the spec §19 edge cases; PHP fixtures for the area pass on all three engines (or each divergence is documented in API-COMPATIBILITY.md §5); docs pages exist; `handoff.md` is updated.
 
-### Milestone 2 — Core date engine
+### Milestone 2 — Core date engine — **complete 2026-12-25** (see handoff.md; deferred to later milestones: `createFromIsoFormat` → M4, tz abbreviation dataset → WP18, macro shims → WP15)
 
 | WP | Content | Depends on | Size | Acceptance highlights |
 |---|---|---|---|---|

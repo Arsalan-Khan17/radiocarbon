@@ -124,6 +124,8 @@ Decisions marked **⚑ REVIEW** depart from the project specification or are con
 
 **Why.** Full autocomplete and type checking. No `Proxy`: it would cost performance on every call, defeat TypeScript, and break `instanceof`/devtools. Each generated method is a one-line delegate, so the bundle cost is small. **[assumption]** The byte cost will be measured in M2.
 
+**Implementation note (M2).** The generator (`tools/codegen/generate.mjs`) emits `src/generated/magic.ts`: typed family tables plus an interface augmentation of `CarbonBase`, so every generated method is typed and autocompleted. `src/carbon/methods/magic.ts` installs one small delegate per table row at module load; hand-written implementations take precedence. Result: all 595 `@method` entries are accounted for (546 generated, 49 hand-written, `UNMAPPED` = 0, checked by a unit test). The `*Until` family (needs CarbonPeriod, M3) and the `*DiffForHumans` family (needs localization, M4) are tabled but deliberately **not** installed or typed until then. No placeholders are shipped.
+
 **Case-insensitivity.** PHP method names are case-insensitive. JS's are not. The build emits documented spellings plus the explicit aliases Carbon documents (`isUTC`/`isUtc`, `diffInUTC*`). Other casings are not provided. This is a documented difference.
 
 ---
@@ -153,6 +155,8 @@ Covered by D-03. `endOf*` returns `.999999` in microsecond mode (default) and `.
 | Europe/London 2026-03-29 01:30 (gap) | 02:30 +01:00 | (to be fixture-tested) |
 | NY 2026-03-07 12:00 `addDay()` | 2026-03-08 12:00 −04:00 (23 h elapsed) | same |
 | NY 2026-03-07 12:00 `addHours(24)` | 2026-03-08 13:00 −04:00 | same |
+
+**Status (M2).** `'compatible'` is in use and matches PHP on every DST fixture so far: gaps and overlaps in America/New_York, Europe/London, Australia/Sydney and Asia/Karachi for 9 operations × 6 dates (`tests/fixtures/cases/arithmetic.json`). A literal port of timelib's `do_adjust_timezone` (which also consults the previous DST flag) remains a fallback if a fixture ever diverges.
 
 **Decision.** Wall-clock resolution uses `disambiguation: 'compatible'` and `offset: 'prefer'` when re-zoning. Calendar units (day, week, month…) are applied to wall-clock fields. Fixed units (hour and smaller) are applied to the instant. Two matching probes are **not** proof of general equivalence. PHP's timelib has known quirks around `modify()` with times inside transitions. The fixture suite must include gap/overlap cases for UTC, Asia/Karachi (historical +05:30 → +05:00 in 1951 **[measured]** in Temporal), Europe/London, America/New_York, and a southern-hemisphere zone. Any divergence found is recorded in API-COMPATIBILITY.md §5.
 
@@ -265,7 +269,8 @@ Covered by D-03. `endOf*` returns `.999999` in microsecond mode (default) and `.
 - Output: ESM (primary) and CJS (via dual build), `.d.ts`, `sideEffects: false` except locale registration modules.
 - Entry points: `radiocarbon` (default, polyfill-capable), `radiocarbon/native`, `radiocarbon/locales/<id>`, `radiocarbon/testing`, `radiocarbon/data/*`.
 - Runtime dependencies: **one**, `temporal-polyfill` (purpose: Temporal implementation where native is missing or incomplete). Nothing else.
-- Dev tooling: Vitest (tests), tsup or tsdown (bundling; chosen in M2), ESLint, typescript, fast-check (property tests), tinybench (benchmarks). All dev-only.
+- Dev tooling: Vitest (tests), tsup (JS bundling), typescript (type check and `.d.ts` via `tsc -p tsconfig.build.json`, because TypeScript 7 has no JS API for tsup's dts plugin; measured in M2), `@js-temporal/polyfill` (engine matrix). Planned: ESLint, fast-check, tinybench. All dev-only.
+- `sideEffects` lists the source and dist files that augment prototypes or install the engine (measured in M2: `"sideEffects": false` made esbuild drop the method-group imports).
 - **Package name:** **`radiocarbon`** (owner decision 2026-12-25; unregistered on npm when checked that day). Public class names keep Carbon's names: `import { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod } from 'radiocarbon'`.
 - Support baseline: Node ≥ 20 LTS with polyfill, native on Node ≥ 26; evergreen browsers. Safari is via polyfill until native support is verified.
 
@@ -335,6 +340,20 @@ Every member marked `@deprecated` in Carbon 3.16.1 is left out. The list comes f
 | `diffInReal*`, `floatDiffIn*` magic aliases | `__call` (trigger `E_USER_DEPRECATED`) | `diffInUTC*`, `diffIn*` |
 
 Static **getters** that are not deprecated (`isStrictModeEnabled`, `shouldOverflowMonths`, `getHumanDiffOptions`, `getMidDayAt`, `resetToStringFormat`…) are kept and read the active factory.
+
+## D-24 Deliberate deviations found while porting (Milestone 2)
+
+Each one was found by reading Carbon 3.16.1 source and/or measuring it, and is recorded in API-COMPATIBILITY §5:
+
+| # | Carbon 3.16.1 behaviour (measured) | radiocarbon | Reason |
+|---|---|---|---|
+| 1 | `$d->year()` with no argument **sets the year to 0** (the magic method is a setter; reads use the `->year` property) | `d.year()` returns the year | D-04 removes the properties, so the no-argument form must read |
+| 2 | Documented getters `centuryOfMillennium`, `decadeOfCentury`, `centuriesInMillennium` (and similar) throw `UnknownGetterException` (no `diffInDecades`/`diffInCenturies`) | Implemented with the documented meaning (`diffInDecades = diffInYears/10`…) | Carbon's own docblocks advertise them; throwing would be a reproduced bug |
+| 3 | `diffInUTCMicros`, `diffInUTCMillis`, `diffInUTCCenturies`… are listed in `@method` but do not resolve | Implemented (`micros` → microseconds etc.) | Same reasoning |
+| 4 | `settings()` on CarbonImmutable writes the local settings onto the receiver itself | Returns a new instance | Immutability guarantee (spec §3.2) |
+| 5 | PHP `toString()` (Carbon method) prints a JS-Date-like string, while `__toString` uses `toStringFormat` | `toString()` follows `__toString` (JS string conversion calls `toString`). The JS-Date-like format becomes `toJsDateString()` (Milestone 4, together with isoFormat) | JS language |
+
+Reproduced on purpose (Carbon quirks that are well-defined, not bugs to fix): `addUTC*` drops microseconds (`setTimestamp(int)`); `addUTCMicroseconds(1.5)` throws because Carbon re-parses `@ts.µs.5`; negative timestamps apply the µs fraction backwards in that path; `closest()`/`farthest()` return the argument as given (possibly a string); `createFromTimestamp()` returns a `+00:00` offset zone, not `UTC`.
 
 ## Resolved review questions
 

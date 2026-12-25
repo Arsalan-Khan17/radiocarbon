@@ -1,0 +1,7 @@
+{
+ "description": "Fixture cases whose mismatch with PHP Carbon 3.16.1 is understood and documented. Each entry must reference the decision or work package that resolves or justifies it. Remove entries as they are fixed.",
+ "cases": {
+  "format-0082": "Timezone abbreviation token \"T\" for identifier zones needs the PHP-extracted abbreviation dataset (TECHNICAL-DECISIONS D-12, IMPLEMENTATION-PLAN WP18, Milestone 5). Until then Intl yields \"+05\" where PHP prints \"PKT\".",
+  "format-0086": "Timezone abbreviation token \"T\" for identifier zones needs the PHP-extracted abbreviation dataset (TECHNICAL-DECISIONS D-12, IMPLEMENTATION-PLAN WP18, Milestone 5). Until then Intl yields \"+05\" where PHP prints \"PKT\"."
+ }
+}

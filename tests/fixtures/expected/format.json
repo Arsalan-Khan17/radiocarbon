@@ -1,0 +1,2426 @@
+{
+    "area": "format",
+    "generator": "tools/fixtures/generate.php",
+    "carbon_version": "3.16.1",
+    "php_version": "8.5.13",
+    "tzdb_version": "2026.6",
+    "defaults": {
+        "class": "CarbonImmutable",
+        "defaultTz": "UTC",
+        "testNow": "2026-06-15 10:20:30.123456"
+    },
+    "cases": [
+        {
+            "id": "format-0001",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "format",
+                "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+            ],
+            "expected": "15 Mon 15 Monday 1 th 1 165 25 June 06 Jun 6 30 0 2026 +2026 2026 2026 26 am AM 472 10 10 10 10 20 30 123456 123 UTC 0 +0000 +00:00 Z 0 2026-06-15T10:20:30+00:00 Mon, 15 Jun 2026 10:20:30 +0000 1781518830 Y-m"
+        },
+        {
+            "id": "format-0002",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toDateString"
+            ],
+            "expected": "2026-06-15"
+        },
+        {
+            "id": "format-0003",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toFormattedDateString"
+            ],
+            "expected": "Jun 15, 2026"
+        },
+        {
+            "id": "format-0004",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toFormattedDayDateString"
+            ],
+            "expected": "Mon, Jun 15, 2026"
+        },
+        {
+            "id": "format-0005",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toTimeString"
+            ],
+            "expected": "10:20:30"
+        },
+        {
+            "id": "format-0006",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toDateTimeString"
+            ],
+            "expected": "2026-06-15 10:20:30"
+        },
+        {
+            "id": "format-0007",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toDateTimeLocalString"
+            ],
+            "expected": "2026-06-15T10:20:30"
+        },
+        {
+            "id": "format-0008",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toDayDateTimeString"
+            ],
+            "expected": "Mon, Jun 15, 2026 10:20 AM"
+        },
+        {
+            "id": "format-0009",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toAtomString"
+            ],
+            "expected": "2026-06-15T10:20:30+00:00"
+        },
+        {
+            "id": "format-0010",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toCookieString"
+            ],
+            "expected": "Monday, 15-Jun-2026 10:20:30 UTC"
+        },
+        {
+            "id": "format-0011",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toIso8601String"
+            ],
+            "expected": "2026-06-15T10:20:30+00:00"
+        },
+        {
+            "id": "format-0012",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toIso8601ZuluString"
+            ],
+            "expected": "2026-06-15T10:20:30Z"
+        },
+        {
+            "id": "format-0013",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toRfc822String"
+            ],
+            "expected": "Mon, 15 Jun 26 10:20:30 +0000"
+        },
+        {
+            "id": "format-0014",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toRfc850String"
+            ],
+            "expected": "Monday, 15-Jun-26 10:20:30 UTC"
+        },
+        {
+            "id": "format-0015",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toRfc1036String"
+            ],
+            "expected": "Mon, 15 Jun 26 10:20:30 +0000"
+        },
+        {
+            "id": "format-0016",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toRfc1123String"
+            ],
+            "expected": "Mon, 15 Jun 2026 10:20:30 +0000"
+        },
+        {
+            "id": "format-0017",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toRfc2822String"
+            ],
+            "expected": "Mon, 15 Jun 2026 10:20:30 +0000"
+        },
+        {
+            "id": "format-0018",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toRfc3339String"
+            ],
+            "expected": "2026-06-15T10:20:30+00:00"
+        },
+        {
+            "id": "format-0019",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toRssString"
+            ],
+            "expected": "Mon, 15 Jun 2026 10:20:30 +0000"
+        },
+        {
+            "id": "format-0020",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toW3cString"
+            ],
+            "expected": "2026-06-15T10:20:30+00:00"
+        },
+        {
+            "id": "format-0021",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toRfc7231String"
+            ],
+            "expected": "Mon, 15 Jun 2026 10:20:30 GMT"
+        },
+        {
+            "id": "format-0022",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toISOString"
+            ],
+            "expected": "2026-06-15T10:20:30.123456Z"
+        },
+        {
+            "id": "format-0023",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toJSON"
+            ],
+            "expected": "2026-06-15T10:20:30.123456Z"
+        },
+        {
+            "id": "format-0024",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "__toString"
+            ],
+            "expected": "2026-06-15 10:20:30"
+        },
+        {
+            "id": "format-0025",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "getTimestamp"
+            ],
+            "expected": 1781518830
+        },
+        {
+            "id": "format-0026",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "getTimestampMs"
+            ],
+            "expected": 1781518830123
+        },
+        {
+            "id": "format-0027",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "getPreciseTimestamp"
+            ],
+            "expected": 1781518830123456.0
+        },
+        {
+            "id": "format-0028",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "unix"
+            ],
+            "expected": 1781518830
+        },
+        {
+            "id": "format-0029",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "getOffset"
+            ],
+            "expected": 0
+        },
+        {
+            "id": "format-0030",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "getOffsetString"
+            ],
+            "expected": "+00:00"
+        },
+        {
+            "id": "format-0031",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "valueOf"
+            ],
+            "expected": 1781518830123.0
+        },
+        {
+            "id": "format-0032",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toTimeString",
+                "millisecond"
+            ],
+            "expected": "10:20:30.123"
+        },
+        {
+            "id": "format-0033",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toDateTimeString",
+                "microsecond"
+            ],
+            "expected": "2026-06-15 10:20:30.123456"
+        },
+        {
+            "id": "format-0034",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toRfc3339String",
+                true
+            ],
+            "expected": "2026-06-15T10:20:30.123+00:00"
+        },
+        {
+            "id": "format-0035",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "toISOString",
+                true
+            ],
+            "expected": "2026-06-15T10:20:30.123456+00:00"
+        },
+        {
+            "id": "format-0036",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "getPreciseTimestamp",
+                3
+            ],
+            "expected": 1781518830123.0
+        },
+        {
+            "id": "format-0037",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "format",
+                "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+            ],
+            "expected": "29 Thu 29 Thursday 4 th 4 59 09 February 02 Feb 2 29 1 2024 +2024 2024 2024 24 am AM 253 12 0 12 00 05 09 000007 000 America/New_York 0 -0500 -05:00 -05:00 -18000 2024-02-29T00:05:09-05:00 Thu, 29 Feb 2024 00:05:09 -0500 1709183109 Y-m"
+        },
+        {
+            "id": "format-0038",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toDateString"
+            ],
+            "expected": "2024-02-29"
+        },
+        {
+            "id": "format-0039",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toFormattedDateString"
+            ],
+            "expected": "Feb 29, 2024"
+        },
+        {
+            "id": "format-0040",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toFormattedDayDateString"
+            ],
+            "expected": "Thu, Feb 29, 2024"
+        },
+        {
+            "id": "format-0041",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toTimeString"
+            ],
+            "expected": "00:05:09"
+        },
+        {
+            "id": "format-0042",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toDateTimeString"
+            ],
+            "expected": "2024-02-29 00:05:09"
+        },
+        {
+            "id": "format-0043",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toDateTimeLocalString"
+            ],
+            "expected": "2024-02-29T00:05:09"
+        },
+        {
+            "id": "format-0044",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toDayDateTimeString"
+            ],
+            "expected": "Thu, Feb 29, 2024 12:05 AM"
+        },
+        {
+            "id": "format-0045",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toAtomString"
+            ],
+            "expected": "2024-02-29T00:05:09-05:00"
+        },
+        {
+            "id": "format-0046",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toCookieString"
+            ],
+            "expected": "Thursday, 29-Feb-2024 00:05:09 EST"
+        },
+        {
+            "id": "format-0047",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toIso8601String"
+            ],
+            "expected": "2024-02-29T00:05:09-05:00"
+        },
+        {
+            "id": "format-0048",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toIso8601ZuluString"
+            ],
+            "expected": "2024-02-29T05:05:09Z"
+        },
+        {
+            "id": "format-0049",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toRfc822String"
+            ],
+            "expected": "Thu, 29 Feb 24 00:05:09 -0500"
+        },
+        {
+            "id": "format-0050",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toRfc850String"
+            ],
+            "expected": "Thursday, 29-Feb-24 00:05:09 EST"
+        },
+        {
+            "id": "format-0051",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toRfc1036String"
+            ],
+            "expected": "Thu, 29 Feb 24 00:05:09 -0500"
+        },
+        {
+            "id": "format-0052",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toRfc1123String"
+            ],
+            "expected": "Thu, 29 Feb 2024 00:05:09 -0500"
+        },
+        {
+            "id": "format-0053",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toRfc2822String"
+            ],
+            "expected": "Thu, 29 Feb 2024 00:05:09 -0500"
+        },
+        {
+            "id": "format-0054",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toRfc3339String"
+            ],
+            "expected": "2024-02-29T00:05:09-05:00"
+        },
+        {
+            "id": "format-0055",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toRssString"
+            ],
+            "expected": "Thu, 29 Feb 2024 00:05:09 -0500"
+        },
+        {
+            "id": "format-0056",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toW3cString"
+            ],
+            "expected": "2024-02-29T00:05:09-05:00"
+        },
+        {
+            "id": "format-0057",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toRfc7231String"
+            ],
+            "expected": "Thu, 29 Feb 2024 05:05:09 GMT"
+        },
+        {
+            "id": "format-0058",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toISOString"
+            ],
+            "expected": "2024-02-29T05:05:09.000007Z"
+        },
+        {
+            "id": "format-0059",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toJSON"
+            ],
+            "expected": "2024-02-29T05:05:09.000007Z"
+        },
+        {
+            "id": "format-0060",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "__toString"
+            ],
+            "expected": "2024-02-29 00:05:09"
+        },
+        {
+            "id": "format-0061",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "getTimestamp"
+            ],
+            "expected": 1709183109
+        },
+        {
+            "id": "format-0062",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "getTimestampMs"
+            ],
+            "expected": 1709183109000
+        },
+        {
+            "id": "format-0063",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "getPreciseTimestamp"
+            ],
+            "expected": 1709183109000007.0
+        },
+        {
+            "id": "format-0064",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "unix"
+            ],
+            "expected": 1709183109
+        },
+        {
+            "id": "format-0065",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "getOffset"
+            ],
+            "expected": -18000
+        },
+        {
+            "id": "format-0066",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "getOffsetString"
+            ],
+            "expected": "-05:00"
+        },
+        {
+            "id": "format-0067",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "valueOf"
+            ],
+            "expected": 1709183109000.0
+        },
+        {
+            "id": "format-0068",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toTimeString",
+                "millisecond"
+            ],
+            "expected": "00:05:09.000"
+        },
+        {
+            "id": "format-0069",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toDateTimeString",
+                "microsecond"
+            ],
+            "expected": "2024-02-29 00:05:09.000007"
+        },
+        {
+            "id": "format-0070",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toRfc3339String",
+                true
+            ],
+            "expected": "2024-02-29T00:05:09.000-05:00"
+        },
+        {
+            "id": "format-0071",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "toISOString",
+                true
+            ],
+            "expected": "2024-02-29T00:05:09.000007-05:00"
+        },
+        {
+            "id": "format-0072",
+            "date": [
+                "2024-02-29 00:05:09.000007",
+                "America/New_York"
+            ],
+            "call": [
+                "getPreciseTimestamp",
+                3
+            ],
+            "expected": 1709183109000.0
+        },
+        {
+            "id": "format-0073",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "format",
+                "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+            ],
+            "expected": "04 Sun 4 Sunday 7 th 0 3 01 January 01 Jan 1 31 0 2026 +2026 2026 2026 26 pm PM 833 11 23 11 23 59 59 000000 000 Asia/Karachi 0 +0500 +05:00 +05:00 18000 2026-01-04T23:59:59+05:00 Sun, 04 Jan 2026 23:59:59 +0500 1767553199 Y-m"
+        },
+        {
+            "id": "format-0074",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toDateString"
+            ],
+            "expected": "2026-01-04"
+        },
+        {
+            "id": "format-0075",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toFormattedDateString"
+            ],
+            "expected": "Jan 4, 2026"
+        },
+        {
+            "id": "format-0076",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toFormattedDayDateString"
+            ],
+            "expected": "Sun, Jan 4, 2026"
+        },
+        {
+            "id": "format-0077",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toTimeString"
+            ],
+            "expected": "23:59:59"
+        },
+        {
+            "id": "format-0078",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toDateTimeString"
+            ],
+            "expected": "2026-01-04 23:59:59"
+        },
+        {
+            "id": "format-0079",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toDateTimeLocalString"
+            ],
+            "expected": "2026-01-04T23:59:59"
+        },
+        {
+            "id": "format-0080",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toDayDateTimeString"
+            ],
+            "expected": "Sun, Jan 4, 2026 11:59 PM"
+        },
+        {
+            "id": "format-0081",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toAtomString"
+            ],
+            "expected": "2026-01-04T23:59:59+05:00"
+        },
+        {
+            "id": "format-0082",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toCookieString"
+            ],
+            "expected": "Sunday, 04-Jan-2026 23:59:59 PKT"
+        },
+        {
+            "id": "format-0083",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toIso8601String"
+            ],
+            "expected": "2026-01-04T23:59:59+05:00"
+        },
+        {
+            "id": "format-0084",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toIso8601ZuluString"
+            ],
+            "expected": "2026-01-04T18:59:59Z"
+        },
+        {
+            "id": "format-0085",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toRfc822String"
+            ],
+            "expected": "Sun, 04 Jan 26 23:59:59 +0500"
+        },
+        {
+            "id": "format-0086",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toRfc850String"
+            ],
+            "expected": "Sunday, 04-Jan-26 23:59:59 PKT"
+        },
+        {
+            "id": "format-0087",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toRfc1036String"
+            ],
+            "expected": "Sun, 04 Jan 26 23:59:59 +0500"
+        },
+        {
+            "id": "format-0088",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toRfc1123String"
+            ],
+            "expected": "Sun, 04 Jan 2026 23:59:59 +0500"
+        },
+        {
+            "id": "format-0089",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toRfc2822String"
+            ],
+            "expected": "Sun, 04 Jan 2026 23:59:59 +0500"
+        },
+        {
+            "id": "format-0090",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toRfc3339String"
+            ],
+            "expected": "2026-01-04T23:59:59+05:00"
+        },
+        {
+            "id": "format-0091",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toRssString"
+            ],
+            "expected": "Sun, 04 Jan 2026 23:59:59 +0500"
+        },
+        {
+            "id": "format-0092",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toW3cString"
+            ],
+            "expected": "2026-01-04T23:59:59+05:00"
+        },
+        {
+            "id": "format-0093",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toRfc7231String"
+            ],
+            "expected": "Sun, 04 Jan 2026 18:59:59 GMT"
+        },
+        {
+            "id": "format-0094",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toISOString"
+            ],
+            "expected": "2026-01-04T18:59:59.000000Z"
+        },
+        {
+            "id": "format-0095",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toJSON"
+            ],
+            "expected": "2026-01-04T18:59:59.000000Z"
+        },
+        {
+            "id": "format-0096",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "__toString"
+            ],
+            "expected": "2026-01-04 23:59:59"
+        },
+        {
+            "id": "format-0097",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "getTimestamp"
+            ],
+            "expected": 1767553199
+        },
+        {
+            "id": "format-0098",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "getTimestampMs"
+            ],
+            "expected": 1767553199000
+        },
+        {
+            "id": "format-0099",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "getPreciseTimestamp"
+            ],
+            "expected": 1767553199000000.0
+        },
+        {
+            "id": "format-0100",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "unix"
+            ],
+            "expected": 1767553199
+        },
+        {
+            "id": "format-0101",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "getOffset"
+            ],
+            "expected": 18000
+        },
+        {
+            "id": "format-0102",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "getOffsetString"
+            ],
+            "expected": "+05:00"
+        },
+        {
+            "id": "format-0103",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "valueOf"
+            ],
+            "expected": 1767553199000.0
+        },
+        {
+            "id": "format-0104",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toTimeString",
+                "millisecond"
+            ],
+            "expected": "23:59:59.000"
+        },
+        {
+            "id": "format-0105",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toDateTimeString",
+                "microsecond"
+            ],
+            "expected": "2026-01-04 23:59:59.000000"
+        },
+        {
+            "id": "format-0106",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toRfc3339String",
+                true
+            ],
+            "expected": "2026-01-04T23:59:59.000+05:00"
+        },
+        {
+            "id": "format-0107",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "toISOString",
+                true
+            ],
+            "expected": "2026-01-04T23:59:59.000000+05:00"
+        },
+        {
+            "id": "format-0108",
+            "date": [
+                "2026-01-04 23:59:59",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "getPreciseTimestamp",
+                3
+            ],
+            "expected": 1767553199000.0
+        },
+        {
+            "id": "format-0109",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "format",
+                "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+            ],
+            "expected": "01 Sun 1 Sunday 7 st 0 59 09 March 03 Mar 3 31 0 99 +0099 0099 0099 99 pm PM 541 12 12 12 12 00 00 000000 000 UTC 0 +0000 +00:00 Z 0 0099-03-01T12:00:00+00:00 Sun, 01 Mar 0099 12:00:00 +0000 -59037854400 Y-m"
+        },
+        {
+            "id": "format-0110",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toDateString"
+            ],
+            "expected": "0099-03-01"
+        },
+        {
+            "id": "format-0111",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toFormattedDateString"
+            ],
+            "expected": "Mar 1, 0099"
+        },
+        {
+            "id": "format-0112",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toFormattedDayDateString"
+            ],
+            "expected": "Sun, Mar 1, 0099"
+        },
+        {
+            "id": "format-0113",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toTimeString"
+            ],
+            "expected": "12:00:00"
+        },
+        {
+            "id": "format-0114",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toDateTimeString"
+            ],
+            "expected": "0099-03-01 12:00:00"
+        },
+        {
+            "id": "format-0115",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toDateTimeLocalString"
+            ],
+            "expected": "0099-03-01T12:00:00"
+        },
+        {
+            "id": "format-0116",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toDayDateTimeString"
+            ],
+            "expected": "Sun, Mar 1, 0099 12:00 PM"
+        },
+        {
+            "id": "format-0117",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toAtomString"
+            ],
+            "expected": "0099-03-01T12:00:00+00:00"
+        },
+        {
+            "id": "format-0118",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toCookieString"
+            ],
+            "expected": "Sunday, 01-Mar-0099 12:00:00 UTC"
+        },
+        {
+            "id": "format-0119",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toIso8601String"
+            ],
+            "expected": "0099-03-01T12:00:00+00:00"
+        },
+        {
+            "id": "format-0120",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toIso8601ZuluString"
+            ],
+            "expected": "0099-03-01T12:00:00Z"
+        },
+        {
+            "id": "format-0121",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toRfc822String"
+            ],
+            "expected": "Sun, 01 Mar 99 12:00:00 +0000"
+        },
+        {
+            "id": "format-0122",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toRfc850String"
+            ],
+            "expected": "Sunday, 01-Mar-99 12:00:00 UTC"
+        },
+        {
+            "id": "format-0123",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toRfc1036String"
+            ],
+            "expected": "Sun, 01 Mar 99 12:00:00 +0000"
+        },
+        {
+            "id": "format-0124",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toRfc1123String"
+            ],
+            "expected": "Sun, 01 Mar 0099 12:00:00 +0000"
+        },
+        {
+            "id": "format-0125",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toRfc2822String"
+            ],
+            "expected": "Sun, 01 Mar 0099 12:00:00 +0000"
+        },
+        {
+            "id": "format-0126",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toRfc3339String"
+            ],
+            "expected": "0099-03-01T12:00:00+00:00"
+        },
+        {
+            "id": "format-0127",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toRssString"
+            ],
+            "expected": "Sun, 01 Mar 0099 12:00:00 +0000"
+        },
+        {
+            "id": "format-0128",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toW3cString"
+            ],
+            "expected": "0099-03-01T12:00:00+00:00"
+        },
+        {
+            "id": "format-0129",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toRfc7231String"
+            ],
+            "expected": "Sun, 01 Mar 0099 12:00:00 GMT"
+        },
+        {
+            "id": "format-0130",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toISOString"
+            ],
+            "expected": "0099-03-01T12:00:00.000000Z"
+        },
+        {
+            "id": "format-0131",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toJSON"
+            ],
+            "expected": "0099-03-01T12:00:00.000000Z"
+        },
+        {
+            "id": "format-0132",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "__toString"
+            ],
+            "expected": "0099-03-01 12:00:00"
+        },
+        {
+            "id": "format-0133",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "getTimestamp"
+            ],
+            "expected": -59037854400
+        },
+        {
+            "id": "format-0134",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "getTimestampMs"
+            ],
+            "expected": -59037854400000
+        },
+        {
+            "id": "format-0135",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "getPreciseTimestamp"
+            ],
+            "expected": -59037854400000000.0
+        },
+        {
+            "id": "format-0136",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "unix"
+            ],
+            "expected": -59037854400
+        },
+        {
+            "id": "format-0137",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "getOffset"
+            ],
+            "expected": 0
+        },
+        {
+            "id": "format-0138",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "getOffsetString"
+            ],
+            "expected": "+00:00"
+        },
+        {
+            "id": "format-0139",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "valueOf"
+            ],
+            "expected": -59037854400000.0
+        },
+        {
+            "id": "format-0140",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toTimeString",
+                "millisecond"
+            ],
+            "expected": "12:00:00.000"
+        },
+        {
+            "id": "format-0141",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toDateTimeString",
+                "microsecond"
+            ],
+            "expected": "0099-03-01 12:00:00.000000"
+        },
+        {
+            "id": "format-0142",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toRfc3339String",
+                true
+            ],
+            "expected": "0099-03-01T12:00:00.000+00:00"
+        },
+        {
+            "id": "format-0143",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "toISOString",
+                true
+            ],
+            "expected": "0099-03-01T12:00:00.000000+00:00"
+        },
+        {
+            "id": "format-0144",
+            "date": [
+                "0099-03-01 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "getPreciseTimestamp",
+                3
+            ],
+            "expected": -59037854400000.0
+        },
+        {
+            "id": "format-0145",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "format",
+                "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+            ],
+            "expected": "31 Thu 31 Thursday 4 st 4 364 53 December 12 Dec 12 31 0 2026 +2026 2026 2026 26 pm PM 583 1 13 01 13 00 00 000000 000 Europe/London 0 +0000 +00:00 +00:00 0 2026-12-31T13:00:00+00:00 Thu, 31 Dec 2026 13:00:00 +0000 1798722000 Y-m"
+        },
+        {
+            "id": "format-0146",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toDateString"
+            ],
+            "expected": "2026-12-31"
+        },
+        {
+            "id": "format-0147",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toFormattedDateString"
+            ],
+            "expected": "Dec 31, 2026"
+        },
+        {
+            "id": "format-0148",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toFormattedDayDateString"
+            ],
+            "expected": "Thu, Dec 31, 2026"
+        },
+        {
+            "id": "format-0149",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toTimeString"
+            ],
+            "expected": "13:00:00"
+        },
+        {
+            "id": "format-0150",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toDateTimeString"
+            ],
+            "expected": "2026-12-31 13:00:00"
+        },
+        {
+            "id": "format-0151",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toDateTimeLocalString"
+            ],
+            "expected": "2026-12-31T13:00:00"
+        },
+        {
+            "id": "format-0152",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toDayDateTimeString"
+            ],
+            "expected": "Thu, Dec 31, 2026 1:00 PM"
+        },
+        {
+            "id": "format-0153",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toAtomString"
+            ],
+            "expected": "2026-12-31T13:00:00+00:00"
+        },
+        {
+            "id": "format-0154",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toCookieString"
+            ],
+            "expected": "Thursday, 31-Dec-2026 13:00:00 GMT"
+        },
+        {
+            "id": "format-0155",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toIso8601String"
+            ],
+            "expected": "2026-12-31T13:00:00+00:00"
+        },
+        {
+            "id": "format-0156",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toIso8601ZuluString"
+            ],
+            "expected": "2026-12-31T13:00:00Z"
+        },
+        {
+            "id": "format-0157",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toRfc822String"
+            ],
+            "expected": "Thu, 31 Dec 26 13:00:00 +0000"
+        },
+        {
+            "id": "format-0158",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toRfc850String"
+            ],
+            "expected": "Thursday, 31-Dec-26 13:00:00 GMT"
+        },
+        {
+            "id": "format-0159",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toRfc1036String"
+            ],
+            "expected": "Thu, 31 Dec 26 13:00:00 +0000"
+        },
+        {
+            "id": "format-0160",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toRfc1123String"
+            ],
+            "expected": "Thu, 31 Dec 2026 13:00:00 +0000"
+        },
+        {
+            "id": "format-0161",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toRfc2822String"
+            ],
+            "expected": "Thu, 31 Dec 2026 13:00:00 +0000"
+        },
+        {
+            "id": "format-0162",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toRfc3339String"
+            ],
+            "expected": "2026-12-31T13:00:00+00:00"
+        },
+        {
+            "id": "format-0163",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toRssString"
+            ],
+            "expected": "Thu, 31 Dec 2026 13:00:00 +0000"
+        },
+        {
+            "id": "format-0164",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toW3cString"
+            ],
+            "expected": "2026-12-31T13:00:00+00:00"
+        },
+        {
+            "id": "format-0165",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toRfc7231String"
+            ],
+            "expected": "Thu, 31 Dec 2026 13:00:00 GMT"
+        },
+        {
+            "id": "format-0166",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toISOString"
+            ],
+            "expected": "2026-12-31T13:00:00.000000Z"
+        },
+        {
+            "id": "format-0167",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toJSON"
+            ],
+            "expected": "2026-12-31T13:00:00.000000Z"
+        },
+        {
+            "id": "format-0168",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "__toString"
+            ],
+            "expected": "2026-12-31 13:00:00"
+        },
+        {
+            "id": "format-0169",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "getTimestamp"
+            ],
+            "expected": 1798722000
+        },
+        {
+            "id": "format-0170",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "getTimestampMs"
+            ],
+            "expected": 1798722000000
+        },
+        {
+            "id": "format-0171",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "getPreciseTimestamp"
+            ],
+            "expected": 1798722000000000.0
+        },
+        {
+            "id": "format-0172",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "unix"
+            ],
+            "expected": 1798722000
+        },
+        {
+            "id": "format-0173",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "getOffset"
+            ],
+            "expected": 0
+        },
+        {
+            "id": "format-0174",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "getOffsetString"
+            ],
+            "expected": "+00:00"
+        },
+        {
+            "id": "format-0175",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "valueOf"
+            ],
+            "expected": 1798722000000.0
+        },
+        {
+            "id": "format-0176",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toTimeString",
+                "millisecond"
+            ],
+            "expected": "13:00:00.000"
+        },
+        {
+            "id": "format-0177",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toDateTimeString",
+                "microsecond"
+            ],
+            "expected": "2026-12-31 13:00:00.000000"
+        },
+        {
+            "id": "format-0178",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toRfc3339String",
+                true
+            ],
+            "expected": "2026-12-31T13:00:00.000+00:00"
+        },
+        {
+            "id": "format-0179",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "toISOString",
+                true
+            ],
+            "expected": "2026-12-31T13:00:00.000000+00:00"
+        },
+        {
+            "id": "format-0180",
+            "date": [
+                "2026-12-31 13:00:00",
+                "Europe/London"
+            ],
+            "call": [
+                "getPreciseTimestamp",
+                3
+            ],
+            "expected": 1798722000000.0
+        },
+        {
+            "id": "format-0181",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "format",
+                "d D j l N S w z W F m M n t L o X x Y y a A B g G h H i s u v e I O P p Z c r U \\Y\\-\\m"
+            ],
+            "expected": "01 Wed 1 Wednesday 3 st 3 181 27 July 07 Jul 7 31 0 2026 +2026 2026 2026 26 pm PM 312 12 12 12 12 00 00 000000 000 +05:30 0 +0530 +05:30 +05:30 19800 2026-07-01T12:00:00+05:30 Wed, 01 Jul 2026 12:00:00 +0530 1782887400 Y-m"
+        },
+        {
+            "id": "format-0182",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toDateString"
+            ],
+            "expected": "2026-07-01"
+        },
+        {
+            "id": "format-0183",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toFormattedDateString"
+            ],
+            "expected": "Jul 1, 2026"
+        },
+        {
+            "id": "format-0184",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toFormattedDayDateString"
+            ],
+            "expected": "Wed, Jul 1, 2026"
+        },
+        {
+            "id": "format-0185",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toTimeString"
+            ],
+            "expected": "12:00:00"
+        },
+        {
+            "id": "format-0186",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toDateTimeString"
+            ],
+            "expected": "2026-07-01 12:00:00"
+        },
+        {
+            "id": "format-0187",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toDateTimeLocalString"
+            ],
+            "expected": "2026-07-01T12:00:00"
+        },
+        {
+            "id": "format-0188",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toDayDateTimeString"
+            ],
+            "expected": "Wed, Jul 1, 2026 12:00 PM"
+        },
+        {
+            "id": "format-0189",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toAtomString"
+            ],
+            "expected": "2026-07-01T12:00:00+05:30"
+        },
+        {
+            "id": "format-0190",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toCookieString"
+            ],
+            "expected": "Wednesday, 01-Jul-2026 12:00:00 GMT+0530"
+        },
+        {
+            "id": "format-0191",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toIso8601String"
+            ],
+            "expected": "2026-07-01T12:00:00+05:30"
+        },
+        {
+            "id": "format-0192",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toIso8601ZuluString"
+            ],
+            "expected": "2026-07-01T06:30:00Z"
+        },
+        {
+            "id": "format-0193",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toRfc822String"
+            ],
+            "expected": "Wed, 01 Jul 26 12:00:00 +0530"
+        },
+        {
+            "id": "format-0194",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toRfc850String"
+            ],
+            "expected": "Wednesday, 01-Jul-26 12:00:00 GMT+0530"
+        },
+        {
+            "id": "format-0195",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toRfc1036String"
+            ],
+            "expected": "Wed, 01 Jul 26 12:00:00 +0530"
+        },
+        {
+            "id": "format-0196",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toRfc1123String"
+            ],
+            "expected": "Wed, 01 Jul 2026 12:00:00 +0530"
+        },
+        {
+            "id": "format-0197",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toRfc2822String"
+            ],
+            "expected": "Wed, 01 Jul 2026 12:00:00 +0530"
+        },
+        {
+            "id": "format-0198",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toRfc3339String"
+            ],
+            "expected": "2026-07-01T12:00:00+05:30"
+        },
+        {
+            "id": "format-0199",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toRssString"
+            ],
+            "expected": "Wed, 01 Jul 2026 12:00:00 +0530"
+        },
+        {
+            "id": "format-0200",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toW3cString"
+            ],
+            "expected": "2026-07-01T12:00:00+05:30"
+        },
+        {
+            "id": "format-0201",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toRfc7231String"
+            ],
+            "expected": "Wed, 01 Jul 2026 06:30:00 GMT"
+        },
+        {
+            "id": "format-0202",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toISOString"
+            ],
+            "expected": "2026-07-01T06:30:00.000000Z"
+        },
+        {
+            "id": "format-0203",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toJSON"
+            ],
+            "expected": "2026-07-01T06:30:00.000000Z"
+        },
+        {
+            "id": "format-0204",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "__toString"
+            ],
+            "expected": "2026-07-01 12:00:00"
+        },
+        {
+            "id": "format-0205",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "getTimestamp"
+            ],
+            "expected": 1782887400
+        },
+        {
+            "id": "format-0206",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "getTimestampMs"
+            ],
+            "expected": 1782887400000
+        },
+        {
+            "id": "format-0207",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "getPreciseTimestamp"
+            ],
+            "expected": 1782887400000000.0
+        },
+        {
+            "id": "format-0208",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "unix"
+            ],
+            "expected": 1782887400
+        },
+        {
+            "id": "format-0209",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "getOffset"
+            ],
+            "expected": 19800
+        },
+        {
+            "id": "format-0210",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "getOffsetString"
+            ],
+            "expected": "+05:30"
+        },
+        {
+            "id": "format-0211",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "valueOf"
+            ],
+            "expected": 1782887400000.0
+        },
+        {
+            "id": "format-0212",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toTimeString",
+                "millisecond"
+            ],
+            "expected": "12:00:00.000"
+        },
+        {
+            "id": "format-0213",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toDateTimeString",
+                "microsecond"
+            ],
+            "expected": "2026-07-01 12:00:00.000000"
+        },
+        {
+            "id": "format-0214",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toRfc3339String",
+                true
+            ],
+            "expected": "2026-07-01T12:00:00.000+05:30"
+        },
+        {
+            "id": "format-0215",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "toISOString",
+                true
+            ],
+            "expected": "2026-07-01T12:00:00.000000+05:30"
+        },
+        {
+            "id": "format-0216",
+            "date": [
+                "2026-07-01 12:00:00",
+                "+05:30"
+            ],
+            "call": [
+                "getPreciseTimestamp",
+                3
+            ],
+            "expected": 1782887400000.0
+        }
+    ]
+}

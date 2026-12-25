@@ -1,0 +1,2374 @@
+{
+ "defaults": {
+  "class": "CarbonImmutable",
+  "defaultTz": "UTC",
+  "testNow": "2026-06-15 10:20:30.123456"
+ },
+ "cases": [
+  {
+   "id": "parse-0001",
+   "date": [
+    "now",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0002",
+   "date": [
+    "now",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0003",
+   "date": [
+    "today",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0004",
+   "date": [
+    "today",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0005",
+   "date": [
+    "tomorrow",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0006",
+   "date": [
+    "tomorrow",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0007",
+   "date": [
+    "yesterday",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0008",
+   "date": [
+    "yesterday",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0009",
+   "date": [
+    "midnight",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0010",
+   "date": [
+    "midnight",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0011",
+   "date": [
+    "noon",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0012",
+   "date": [
+    "noon",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0013",
+   "date": [
+    "today noon",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0014",
+   "date": [
+    "today noon",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0015",
+   "date": [
+    "tomorrow 13:00",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0016",
+   "date": [
+    "tomorrow 13:00",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0017",
+   "date": [
+    "2026-01-15",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0018",
+   "date": [
+    "2026-01-15",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0019",
+   "date": [
+    "2026-01-15 10:20",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0020",
+   "date": [
+    "2026-01-15 10:20",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0021",
+   "date": [
+    "2026-01-15 10:20:30",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0022",
+   "date": [
+    "2026-01-15 10:20:30",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0023",
+   "date": [
+    "2026-01-15 10:20:30.5",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0024",
+   "date": [
+    "2026-01-15 10:20:30.5",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0025",
+   "date": [
+    "2026-01-15T10:20:30Z",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0026",
+   "date": [
+    "2026-01-15T10:20:30Z",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0027",
+   "date": [
+    "2026-01-15T10:20:30.123456+05:00",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0028",
+   "date": [
+    "2026-01-15T10:20:30.123456+05:00",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0029",
+   "date": [
+    "2026-01-15T10:20:30-0330",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0030",
+   "date": [
+    "2026-01-15T10:20:30-0330",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0031",
+   "date": [
+    "2026-01-15 10:20:30 Asia/Karachi",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0032",
+   "date": [
+    "2026-01-15 10:20:30 Asia/Karachi",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0033",
+   "date": [
+    "2026-01-15 10:20:30 EST",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0034",
+   "date": [
+    "2026-01-15 10:20:30 EST",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0035",
+   "date": [
+    "2026-01-15 10:20 UTC",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0036",
+   "date": [
+    "2026-01-15 10:20 UTC",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0037",
+   "date": [
+    "2026/01/15",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0038",
+   "date": [
+    "2026/01/15",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0039",
+   "date": [
+    "01/15/2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0040",
+   "date": [
+    "01/15/2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0041",
+   "date": [
+    "15-01-2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0042",
+   "date": [
+    "15-01-2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0043",
+   "date": [
+    "15.01.2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0044",
+   "date": [
+    "15.01.2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0045",
+   "date": [
+    "15.01.26",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0046",
+   "date": [
+    "15.01.26",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0047",
+   "date": [
+    "20260115",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0048",
+   "date": [
+    "20260115",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0049",
+   "date": [
+    "20260115T102030",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0050",
+   "date": [
+    "20260115T102030",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0051",
+   "date": [
+    "January 15 2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0052",
+   "date": [
+    "January 15 2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0053",
+   "date": [
+    "Jan 15, 2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0054",
+   "date": [
+    "Jan 15, 2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0055",
+   "date": [
+    "15 January 2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0056",
+   "date": [
+    "15 January 2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0057",
+   "date": [
+    "15th January 2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0058",
+   "date": [
+    "15th January 2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0059",
+   "date": [
+    "January 2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0060",
+   "date": [
+    "January 2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0061",
+   "date": [
+    "2026 January",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0062",
+   "date": [
+    "2026 January",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0063",
+   "date": [
+    "Jan-15-2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0064",
+   "date": [
+    "Jan-15-2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0065",
+   "date": [
+    "2026-W03",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0066",
+   "date": [
+    "2026-W03",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0067",
+   "date": [
+    "2026-W03-4",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0068",
+   "date": [
+    "2026-W03-4",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0069",
+   "date": [
+    "2026.015",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0070",
+   "date": [
+    "2026.015",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0071",
+   "date": [
+    "10:20",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0072",
+   "date": [
+    "10:20",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0073",
+   "date": [
+    "10:20:30",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0074",
+   "date": [
+    "10:20:30",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0075",
+   "date": [
+    "10am",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0076",
+   "date": [
+    "10am",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0077",
+   "date": [
+    "10:30 pm",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0078",
+   "date": [
+    "10:30 pm",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0079",
+   "date": [
+    "12am",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0080",
+   "date": [
+    "12am",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0081",
+   "date": [
+    "12pm",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0082",
+   "date": [
+    "12pm",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0083",
+   "date": [
+    "T10:20",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0084",
+   "date": [
+    "T10:20",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0085",
+   "date": [
+    "1020",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0086",
+   "date": [
+    "1020",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0087",
+   "date": [
+    "102030",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0088",
+   "date": [
+    "102030",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0089",
+   "date": [
+    "@1700000000",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0090",
+   "date": [
+    "@1700000000",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0091",
+   "date": [
+    "@1700000000.5",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0092",
+   "date": [
+    "@1700000000.5",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0093",
+   "date": [
+    "@-1",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0094",
+   "date": [
+    "@-1",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0095",
+   "date": [
+    "+1 day",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0096",
+   "date": [
+    "+1 day",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0097",
+   "date": [
+    "-2 days",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0098",
+   "date": [
+    "-2 days",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0099",
+   "date": [
+    "+1 week 2 days",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0100",
+   "date": [
+    "+1 week 2 days",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0101",
+   "date": [
+    "3 days ago",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0102",
+   "date": [
+    "3 days ago",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0103",
+   "date": [
+    "+1 month",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0104",
+   "date": [
+    "+1 month",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0105",
+   "date": [
+    "-1 year",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0106",
+   "date": [
+    "-1 year",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0107",
+   "date": [
+    "+90 minutes",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0108",
+   "date": [
+    "+90 minutes",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0109",
+   "date": [
+    "next monday",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0110",
+   "date": [
+    "next monday",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0111",
+   "date": [
+    "last friday",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0112",
+   "date": [
+    "last friday",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0113",
+   "date": [
+    "this sunday",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0114",
+   "date": [
+    "this sunday",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0115",
+   "date": [
+    "monday",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0116",
+   "date": [
+    "monday",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0117",
+   "date": [
+    "friday next week",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0118",
+   "date": [
+    "friday next week",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0119",
+   "date": [
+    "next week",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0120",
+   "date": [
+    "next week",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0121",
+   "date": [
+    "last week",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0122",
+   "date": [
+    "last week",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0123",
+   "date": [
+    "this week",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0124",
+   "date": [
+    "this week",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0125",
+   "date": [
+    "first day of next month",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0126",
+   "date": [
+    "first day of next month",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0127",
+   "date": [
+    "last day of this month",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0128",
+   "date": [
+    "last day of this month",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0129",
+   "date": [
+    "last day of previous month",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0130",
+   "date": [
+    "last day of previous month",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0131",
+   "date": [
+    "first day of january 2027",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0132",
+   "date": [
+    "first day of january 2027",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0133",
+   "date": [
+    "first monday of next month",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0134",
+   "date": [
+    "first monday of next month",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0135",
+   "date": [
+    "last sunday of march 2026",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0136",
+   "date": [
+    "last sunday of march 2026",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0137",
+   "date": [
+    "second tuesday of 2026-02",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0138",
+   "date": [
+    "second tuesday of 2026-02",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0139",
+   "date": [
+    "next month",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0140",
+   "date": [
+    "next month",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0141",
+   "date": [
+    "last year",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0142",
+   "date": [
+    "last year",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0143",
+   "date": [
+    "+3 weekdays",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0144",
+   "date": [
+    "+3 weekdays",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0145",
+   "date": [
+    "-3 weekdays",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0146",
+   "date": [
+    "-3 weekdays",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0147",
+   "date": [
+    "+0 weekday",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0148",
+   "date": [
+    "+0 weekday",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0149",
+   "date": [
+    "saturday this week",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0150",
+   "date": [
+    "saturday this week",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0151",
+   "date": [
+    "sunday last week",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0152",
+   "date": [
+    "sunday last week",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0153",
+   "date": [
+    "tomorrow noon",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0154",
+   "date": [
+    "tomorrow noon",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0155",
+   "date": [
+    "yesterday midnight",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0156",
+   "date": [
+    "yesterday midnight",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0157",
+   "date": [
+    "back of 7pm",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0158",
+   "date": [
+    "back of 7pm",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0159",
+   "date": [
+    "front of 7am",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0160",
+   "date": [
+    "front of 7am",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0161",
+   "date": [
+    "next year",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0162",
+   "date": [
+    "next year",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0163",
+   "date": [
+    "+1 fortnight",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0164",
+   "date": [
+    "+1 fortnight",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0165",
+   "date": [
+    "1 hour ago",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0166",
+   "date": [
+    "1 hour ago",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0167",
+   "date": [
+    "2026-01-15 +1 day",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0168",
+   "date": [
+    "2026-01-15 +1 day",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0169",
+   "date": [
+    "last day of feb 2024",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0170",
+   "date": [
+    "last day of feb 2024",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0171",
+   "date": [
+    "Sat, 13 Jun 2026 10:00:00 +0200",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0172",
+   "date": [
+    "Sat, 13 Jun 2026 10:00:00 +0200",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0173",
+   "date": [
+    "Saturday, 13-Jun-26 10:00:00 UTC",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0174",
+   "date": [
+    "Saturday, 13-Jun-26 10:00:00 UTC",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0175",
+   "date": [
+    "13/Jun/2026:10:00:00 +0200",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0176",
+   "date": [
+    "13/Jun/2026:10:00:00 +0200",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0177",
+   "date": [
+    "2026:06:13 10:00:00",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0178",
+   "date": [
+    "2026:06:13 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0179",
+   "date": [
+    "2026-06-13T10:00:00.000Z",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0180",
+   "date": [
+    "2026-06-13T10:00:00.000Z",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0181",
+   "date": [
+    "not a date",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0182",
+   "date": [
+    "not a date",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0183",
+   "date": [
+    "2026-13-45",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0184",
+   "date": [
+    "2026-13-45",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0185",
+   "date": [
+    "2026-02-30",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0186",
+   "date": [
+    "2026-02-30",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0187",
+   "date": [
+    "25:00",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0188",
+   "date": [
+    "25:00",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0189",
+   "date": [
+    "tomorrow tomorrow",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0190",
+   "date": [
+    "tomorrow tomorrow",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0191",
+   "date": [
+    "",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0192",
+   "date": [
+    "",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0193",
+   "date": [
+    "   ",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0194",
+   "date": [
+    "   ",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0195",
+   "date": [
+    "2026-01-15 garbage",
+    null
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0196",
+   "date": [
+    "2026-01-15 garbage",
+    "America/New_York"
+   ],
+   "call": [
+    "format",
+    "Y-m-d H:i:s.u e"
+   ]
+  },
+  {
+   "id": "parse-0197",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "+1 day"
+   ]
+  },
+  {
+   "id": "parse-0198",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "next monday"
+   ]
+  },
+  {
+   "id": "parse-0199",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "last day of next month"
+   ]
+  },
+  {
+   "id": "parse-0200",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "noon"
+   ]
+  },
+  {
+   "id": "parse-0201",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "2026-03-01"
+   ]
+  },
+  {
+   "id": "parse-0202",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "+2 weeks 3 days"
+   ]
+  },
+  {
+   "id": "parse-0203",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "first monday of january"
+   ]
+  },
+  {
+   "id": "parse-0204",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "10:00"
+   ]
+  },
+  {
+   "id": "parse-0205",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "midnight"
+   ]
+  },
+  {
+   "id": "parse-0206",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "@0"
+   ]
+  },
+  {
+   "id": "parse-0207",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "sunday"
+   ]
+  },
+  {
+   "id": "parse-0208",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "Europe/London"
+   ],
+   "call": [
+    "modify",
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "parse-0209",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "UTC"
+   ],
+   "call": [
+    "change",
+    "next 5pm"
+   ]
+  },
+  {
+   "id": "parse-0210",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "UTC"
+   ],
+   "call": [
+    "change",
+    "previous 10am"
+   ]
+  },
+  {
+   "id": "parse-0211",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "UTC"
+   ],
+   "call": [
+    "change",
+    "next 14h"
+   ]
+  },
+  {
+   "id": "parse-0212",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "UTC"
+   ],
+   "call": [
+    "change",
+    "after tomorrow"
+   ]
+  },
+  {
+   "id": "parse-0213",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "UTC"
+   ],
+   "call": [
+    "change",
+    "before yesterday"
+   ]
+  },
+  {
+   "id": "parse-0214",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "UTC"
+   ],
+   "call": [
+    "change",
+    "tomorrow at 10:00"
+   ]
+  },
+  {
+   "id": "parse-0215",
+   "date": [
+    "2026-01-31 15:45:10.250000",
+    "UTC"
+   ],
+   "call": [
+    "change",
+    "just now"
+   ]
+  }
+ ]
+}

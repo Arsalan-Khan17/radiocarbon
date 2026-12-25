@@ -1,0 +1,1757 @@
+{
+    "area": "creation",
+    "generator": "tools/fixtures/generate.php",
+    "carbon_version": "3.16.1",
+    "php_version": "8.5.13",
+    "tzdb_version": "2026.6",
+    "defaults": {
+        "class": "CarbonImmutable",
+        "defaultTz": "UTC",
+        "testNow": "2026-06-15 10:20:30.123456"
+    },
+    "cases": [
+        {
+            "id": "creation-0001",
+            "static": [
+                "create",
+                2026,
+                6,
+                15,
+                10,
+                20,
+                30
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0002",
+            "static": [
+                "create",
+                2026,
+                2,
+                30
+            ],
+            "expected": {
+                "$date": "2026-03-02T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0003",
+            "static": [
+                "create",
+                2026,
+                13,
+                1
+            ],
+            "expected": {
+                "$date": "2027-01-01T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0004",
+            "static": [
+                "create",
+                2026,
+                0,
+                0
+            ],
+            "expected": {
+                "$date": "2025-11-30T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0005",
+            "static": [
+                "create",
+                2024,
+                2,
+                29,
+                24,
+                60,
+                60
+            ],
+            "expected": {
+                "$date": "2024-03-01T01:01:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0006",
+            "static": [
+                "create",
+                -5,
+                1,
+                1
+            ],
+            "expected": {
+                "$date": "-0005-01-01T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0007",
+            "static": [
+                "create",
+                12000,
+                1,
+                1
+            ],
+            "expected": {
+                "$date": "12000-01-01T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0008",
+            "static": [
+                "create",
+                2026,
+                6,
+                15,
+                10,
+                20,
+                30,
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0009",
+            "static": [
+                "create",
+                null,
+                null,
+                null,
+                0,
+                0,
+                0
+            ],
+            "expected": {
+                "$date": "2026-06-15T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0010",
+            "static": [
+                "create",
+                2026
+            ],
+            "expected": {
+                "$date": "2026-01-01T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0011",
+            "static": [
+                "create",
+                2026,
+                6,
+                15,
+                10,
+                20,
+                30.5
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.500000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0012",
+            "static": [
+                "createSafe",
+                2026,
+                6,
+                15
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0013",
+            "static": [
+                "createSafe",
+                2021,
+                2,
+                30
+            ],
+            "expectedError": {
+                "class": "InvalidDateException",
+                "message": "day : 30 is not a valid value."
+            }
+        },
+        {
+            "id": "creation-0014",
+            "static": [
+                "createSafe",
+                2026,
+                6,
+                15,
+                23,
+                59,
+                59
+            ],
+            "expected": {
+                "$date": "2026-06-15T23:59:59.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0015",
+            "static": [
+                "createSafe",
+                2026,
+                6,
+                15,
+                24
+            ],
+            "expectedError": {
+                "class": "InvalidDateException",
+                "message": "hour : 24 is not a valid value."
+            }
+        },
+        {
+            "id": "creation-0016",
+            "static": [
+                "createSafe",
+                0,
+                1,
+                1
+            ],
+            "expectedError": {
+                "class": "InvalidDateException",
+                "message": "year : 0 is not a valid value."
+            }
+        },
+        {
+            "id": "creation-0017",
+            "static": [
+                "createSafe",
+                2026,
+                6,
+                15,
+                10,
+                61
+            ],
+            "expectedError": {
+                "class": "InvalidDateException",
+                "message": "minute : 61 is not a valid value."
+            }
+        },
+        {
+            "id": "creation-0018",
+            "static": [
+                "createFromDate",
+                2026,
+                2,
+                3
+            ],
+            "expected": {
+                "$date": "2026-02-03T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0019",
+            "static": [
+                "createFromDate",
+                2026,
+                2,
+                3,
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2026-02-03T15:20:30.123456+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0020",
+            "static": [
+                "createMidnightDate",
+                2026,
+                2,
+                3
+            ],
+            "expected": {
+                "$date": "2026-02-03T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0021",
+            "static": [
+                "createFromTime",
+                10,
+                20,
+                30
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0022",
+            "static": [
+                "createFromTimeString",
+                "10:20:30"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0023",
+            "static": [
+                "createFromTimeString",
+                "14:00",
+                "Europe/London"
+            ],
+            "expected": {
+                "$date": "2026-06-15T14:00:00.000000+01:00",
+                "tz": "Europe/London",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0024",
+            "static": [
+                "createFromTimestamp",
+                0
+            ],
+            "expected": {
+                "$date": "1970-01-01T00:00:00.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0025",
+            "static": [
+                "createFromTimestamp",
+                0,
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "1970-01-01T05:00:00.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0026",
+            "static": [
+                "createFromTimestampUTC",
+                0
+            ],
+            "expected": {
+                "$date": "1970-01-01T00:00:00.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0027",
+            "static": [
+                "createFromTimestamp",
+                1700000000
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0028",
+            "static": [
+                "createFromTimestamp",
+                1700000000,
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2023-11-15T03:13:20.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0029",
+            "static": [
+                "createFromTimestampUTC",
+                1700000000
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0030",
+            "static": [
+                "createFromTimestamp",
+                -1
+            ],
+            "expected": {
+                "$date": "1969-12-31T23:59:59.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0031",
+            "static": [
+                "createFromTimestamp",
+                -1,
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "1970-01-01T04:59:59.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0032",
+            "static": [
+                "createFromTimestampUTC",
+                -1
+            ],
+            "expected": {
+                "$date": "1969-12-31T23:59:59.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0033",
+            "static": [
+                "createFromTimestamp",
+                1700000000.123456
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123456+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0034",
+            "static": [
+                "createFromTimestamp",
+                1700000000.123456,
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2023-11-15T03:13:20.123456+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0035",
+            "static": [
+                "createFromTimestampUTC",
+                1700000000.123456
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123456+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0036",
+            "static": [
+                "createFromTimestamp",
+                "1700000000.5"
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.500000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0037",
+            "static": [
+                "createFromTimestamp",
+                "1700000000.5",
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2023-11-15T03:13:20.500000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0038",
+            "static": [
+                "createFromTimestampUTC",
+                "1700000000.5"
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.500000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0039",
+            "static": [
+                "createFromTimestamp",
+                1500000000
+            ],
+            "expected": {
+                "$date": "2017-07-14T02:40:00.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0040",
+            "static": [
+                "createFromTimestamp",
+                1500000000,
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2017-07-14T07:40:00.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0041",
+            "static": [
+                "createFromTimestampUTC",
+                1500000000
+            ],
+            "expected": {
+                "$date": "2017-07-14T02:40:00.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0042",
+            "static": [
+                "createFromTimestampMs",
+                0
+            ],
+            "expected": {
+                "$date": "1970-01-01T00:00:00.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0043",
+            "static": [
+                "createFromTimestampMsUTC",
+                0
+            ],
+            "expected": {
+                "$date": "1970-01-01T00:00:00.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0044",
+            "static": [
+                "createFromTimestampMs",
+                1700000000123
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0045",
+            "static": [
+                "createFromTimestampMsUTC",
+                1700000000123
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0046",
+            "static": [
+                "createFromTimestampMs",
+                -1500
+            ],
+            "expected": {
+                "$date": "1969-12-31T23:59:58.500000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0047",
+            "static": [
+                "createFromTimestampMsUTC",
+                -1500
+            ],
+            "expected": {
+                "$date": "1969-12-31T23:59:58.500000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0048",
+            "static": [
+                "createFromTimestampMs",
+                1700000000123.456
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123456+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0049",
+            "static": [
+                "createFromTimestampMsUTC",
+                1700000000123.456
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123456+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0050",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                "2021-02-30"
+            ],
+            "expected": {
+                "$date": "2021-03-02T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0051",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                "2021-02-30",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2021-03-02T06:20:30.123456-05:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0052",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                "2026-06-15"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0053",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                "2026-06-15",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0054",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s",
+                "2026-06-15 10:20:30"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0055",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s",
+                "2026-06-15 10:20:30",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0056",
+            "static": [
+                "createFromFormat",
+                "!Y-m-d",
+                "2026-06-15"
+            ],
+            "expected": {
+                "$date": "2026-06-15T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0057",
+            "static": [
+                "createFromFormat",
+                "!Y-m-d",
+                "2026-06-15",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T00:00:00.000000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0058",
+            "static": [
+                "createFromFormat",
+                "Y-m-d|",
+                "2026-06-15"
+            ],
+            "expected": {
+                "$date": "2026-06-15T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0059",
+            "static": [
+                "createFromFormat",
+                "Y-m-d|",
+                "2026-06-15",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T00:00:00.000000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0060",
+            "static": [
+                "createFromFormat",
+                "d/m/Y H:i",
+                "15/06/2026 10:20"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0061",
+            "static": [
+                "createFromFormat",
+                "d/m/Y H:i",
+                "15/06/2026 10:20",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:00.000000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0062",
+            "static": [
+                "createFromFormat",
+                "D, d M Y H:i:s O",
+                "Mon, 15 Jun 2026 10:20:30 +0200"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+02:00",
+                "tz": "+02:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0063",
+            "static": [
+                "createFromFormat",
+                "D, d M Y H:i:s O",
+                "Mon, 15 Jun 2026 10:20:30 +0200",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+02:00",
+                "tz": "+02:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0064",
+            "static": [
+                "createFromFormat",
+                "U",
+                "1700000000"
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123456+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0065",
+            "static": [
+                "createFromFormat",
+                "U",
+                "1700000000",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123456+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0066",
+            "static": [
+                "createFromFormat",
+                "U.u",
+                "1700000000.123456"
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123456+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0067",
+            "static": [
+                "createFromFormat",
+                "U.u",
+                "1700000000.123456",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.123456+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0068",
+            "static": [
+                "createFromFormat",
+                "Y-m-d\\TH:i:sP",
+                "2026-06-15T10:20:30+05:00"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+05:00",
+                "tz": "+05:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0069",
+            "static": [
+                "createFromFormat",
+                "Y-m-d\\TH:i:sP",
+                "2026-06-15T10:20:30+05:00",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+05:00",
+                "tz": "+05:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0070",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s e",
+                "2026-06-15 10:20:30 Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0071",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s e",
+                "2026-06-15 10:20:30 Asia/Karachi",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0072",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s T",
+                "2026-06-15 10:20:30 EST"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000-05:00",
+                "tz": "EST",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0073",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s T",
+                "2026-06-15 10:20:30 EST",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000-05:00",
+                "tz": "EST",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0074",
+            "static": [
+                "createFromFormat",
+                "j-n-y",
+                "5-6-26"
+            ],
+            "expected": {
+                "$date": "2026-06-05T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0075",
+            "static": [
+                "createFromFormat",
+                "j-n-y",
+                "5-6-26",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-05T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0076",
+            "static": [
+                "createFromFormat",
+                "g:i a",
+                "3:05 pm"
+            ],
+            "expected": {
+                "$date": "2026-06-15T15:05:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0077",
+            "static": [
+                "createFromFormat",
+                "g:i a",
+                "3:05 pm",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T15:05:00.000000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0078",
+            "static": [
+                "createFromFormat",
+                "h:i A",
+                "12:00 AM"
+            ],
+            "expected": {
+                "$date": "2026-06-15T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0079",
+            "static": [
+                "createFromFormat",
+                "h:i A",
+                "12:00 AM",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T00:00:00.000000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0080",
+            "static": [
+                "createFromFormat",
+                "a h:i",
+                "pm 03:05"
+            ],
+            "expected": {
+                "$date": "2026-06-15T15:05:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0081",
+            "static": [
+                "createFromFormat",
+                "a h:i",
+                "pm 03:05",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T15:05:00.000000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0082",
+            "static": [
+                "createFromFormat",
+                "Y-m-d G:i:s.u",
+                "2026-06-15 7:05:09.5"
+            ],
+            "expected": {
+                "$date": "2026-06-15T07:05:09.500000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0083",
+            "static": [
+                "createFromFormat",
+                "Y-m-d G:i:s.u",
+                "2026-06-15 7:05:09.5",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T07:05:09.500000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0084",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s.v",
+                "2026-06-15 07:05:09.12"
+            ],
+            "expected": {
+                "$date": "2026-06-15T07:05:09.120000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0085",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s.v",
+                "2026-06-15 07:05:09.12",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T07:05:09.120000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0086",
+            "static": [
+                "createFromFormat",
+                "Y-z",
+                "2026-45"
+            ],
+            "expected": {
+                "$date": "2026-02-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0087",
+            "static": [
+                "createFromFormat",
+                "Y-z",
+                "2026-45",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-02-15T06:20:30.123456-05:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0088",
+            "static": [
+                "createFromFormat",
+                "Y M d",
+                "2026 June 15"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0089",
+            "static": [
+                "createFromFormat",
+                "Y M d",
+                "2026 June 15",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0090",
+            "static": [
+                "createFromFormat",
+                "Y F d",
+                "2026 Jun 15"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0091",
+            "static": [
+                "createFromFormat",
+                "Y F d",
+                "2026 Jun 15",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0092",
+            "static": [
+                "createFromFormat",
+                "Y-m-d+",
+                "2026-06-15 trailing"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0093",
+            "static": [
+                "createFromFormat",
+                "Y-m-d+",
+                "2026-06-15 trailing",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0094",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                "2026-06-15 trailing"
+            ],
+            "expectedError": {
+                "class": "InvalidFormatException",
+                "message": "Trailing data"
+            }
+        },
+        {
+            "id": "creation-0095",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                "2026-06-15 trailing",
+                "America/New_York"
+            ],
+            "expectedError": {
+                "class": "InvalidFormatException",
+                "message": "Trailing data"
+            }
+        },
+        {
+            "id": "creation-0096",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                "2026/06/15"
+            ],
+            "expectedError": {
+                "class": "InvalidFormatException",
+                "message": "Unexpected data found.\nUnexpected data found."
+            }
+        },
+        {
+            "id": "creation-0097",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                "2026/06/15",
+                "America/New_York"
+            ],
+            "expectedError": {
+                "class": "InvalidFormatException",
+                "message": "Unexpected data found.\nUnexpected data found."
+            }
+        },
+        {
+            "id": "creation-0098",
+            "static": [
+                "createFromFormat",
+                "Y#m#d",
+                "2026/06/15"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0099",
+            "static": [
+                "createFromFormat",
+                "Y#m#d",
+                "2026/06/15",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0100",
+            "static": [
+                "createFromFormat",
+                "Y-m-d ?",
+                "2026-06-15 x"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0101",
+            "static": [
+                "createFromFormat",
+                "Y-m-d ?",
+                "2026-06-15 x",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0102",
+            "static": [
+                "createFromFormat",
+                "Y-m-d *",
+                "2026-06-15 abc"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0103",
+            "static": [
+                "createFromFormat",
+                "Y-m-d *",
+                "2026-06-15 abc",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0104",
+            "static": [
+                "createFromFormat",
+                "\\Y\\e\\a\\r Y",
+                "Year 2026"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0105",
+            "static": [
+                "createFromFormat",
+                "\\Y\\e\\a\\r Y",
+                "Year 2026",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0106",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i",
+                "2026-06-15 10"
+            ],
+            "expectedError": {
+                "class": "InvalidFormatException",
+                "message": "Not enough data available to satisfy format"
+            }
+        },
+        {
+            "id": "creation-0107",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i",
+                "2026-06-15 10",
+                "America/New_York"
+            ],
+            "expectedError": {
+                "class": "InvalidFormatException",
+                "message": "Not enough data available to satisfy format"
+            }
+        },
+        {
+            "id": "creation-0108",
+            "static": [
+                "createFromFormat",
+                "H:i",
+                "25:61"
+            ],
+            "expected": {
+                "$date": "2026-06-16T02:01:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0109",
+            "static": [
+                "createFromFormat",
+                "H:i",
+                "25:61",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-16T02:01:00.000000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0110",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                ""
+            ],
+            "expectedError": {
+                "class": "InvalidFormatException",
+                "message": "Not enough data available to satisfy format"
+            }
+        },
+        {
+            "id": "creation-0111",
+            "static": [
+                "createFromFormat",
+                "Y-m-d",
+                "",
+                "America/New_York"
+            ],
+            "expectedError": {
+                "class": "InvalidFormatException",
+                "message": "Not enough data available to satisfy format"
+            }
+        },
+        {
+            "id": "creation-0112",
+            "static": [
+                "createFromFormat",
+                "c",
+                "2026-06-15T10:20:30+00:00"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0113",
+            "static": [
+                "createFromFormat",
+                "c",
+                "2026-06-15T10:20:30+00:00",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0114",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s",
+                "2026-02-29 00:00:00"
+            ],
+            "expected": {
+                "$date": "2026-03-01T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0115",
+            "static": [
+                "createFromFormat",
+                "Y-m-d H:i:s",
+                "2026-02-29 00:00:00",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-03-01T00:00:00.000000-05:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0116",
+            "static": [
+                "createFromFormat",
+                "D Y-m-d",
+                "Mon 2026-06-17"
+            ],
+            "expected": {
+                "$date": "2026-06-22T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0117",
+            "static": [
+                "createFromFormat",
+                "D Y-m-d",
+                "Mon 2026-06-17",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-22T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0118",
+            "static": [
+                "createFromFormat",
+                "l Y-m-d",
+                "Friday 2026-06-15"
+            ],
+            "expected": {
+                "$date": "2026-06-19T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0119",
+            "static": [
+                "createFromFormat",
+                "l Y-m-d",
+                "Friday 2026-06-15",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-19T06:20:30.123456-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0120",
+            "static": [
+                "canBeCreatedFromFormat",
+                "2026-02-30",
+                "Y-m-d"
+            ],
+            "expected": true
+        },
+        {
+            "id": "creation-0121",
+            "static": [
+                "canBeCreatedFromFormat",
+                "nope",
+                "Y-m-d"
+            ],
+            "expected": false
+        },
+        {
+            "id": "creation-0122",
+            "static": [
+                "canBeCreatedFromFormat",
+                "2026-06-15 x",
+                "Y-m-d+"
+            ],
+            "expected": false
+        },
+        {
+            "id": "creation-0123",
+            "static": [
+                "parse",
+                "2026-06-15 10:20:30",
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0124",
+            "static": [
+                "parse",
+                "next monday",
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2026-06-22T00:00:00.000000+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0125",
+            "static": [
+                "parse",
+                "@1700000000",
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2023-11-14T22:13:20.000000+00:00",
+                "tz": "+00:00",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0126",
+            "static": [
+                "now"
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0127",
+            "static": [
+                "now",
+                "Asia/Karachi"
+            ],
+            "expected": {
+                "$date": "2026-06-15T15:20:30.123456+05:00",
+                "tz": "Asia/Karachi",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0128",
+            "static": [
+                "today",
+                "America/New_York"
+            ],
+            "expected": {
+                "$date": "2026-06-15T00:00:00.000000-04:00",
+                "tz": "America/New_York",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0129",
+            "static": [
+                "tomorrow"
+            ],
+            "expected": {
+                "$date": "2026-06-16T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0130",
+            "static": [
+                "yesterday",
+                "Europe/London"
+            ],
+            "expected": {
+                "$date": "2026-06-14T00:00:00.000000+01:00",
+                "tz": "Europe/London",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0131",
+            "static": [
+                "make",
+                "2026-06-15"
+            ],
+            "expected": {
+                "$date": "2026-06-15T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "creation-0132",
+            "static": [
+                "make",
+                ""
+            ],
+            "expected": null
+        },
+        {
+            "id": "creation-0133",
+            "static": [
+                "make",
+                null
+            ],
+            "expected": null
+        }
+    ]
+}

@@ -1,0 +1,7380 @@
+{
+    "area": "comparison",
+    "generator": "tools/fixtures/generate.php",
+    "carbon_version": "3.16.1",
+    "php_version": "8.5.13",
+    "tzdb_version": "2026.6",
+    "defaults": {
+        "class": "CarbonImmutable",
+        "defaultTz": "UTC",
+        "testNow": "2026-06-15 10:20:30.123456"
+    },
+    "cases": [
+        {
+            "id": "comparison-0001",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "eq",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0002",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "ne",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0003",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gt",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0004",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gte",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0005",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lt",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0006",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lte",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0007",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDay",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0008",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMonth",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0009",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameYear",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0010",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameWeek",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0011",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameQuarter",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0012",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameHour",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0013",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMinute",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0014",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameSecond",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0015",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMicro",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0016",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDecade",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0017",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameCentury",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0018",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-01-01",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0019",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                },
+                false
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0020",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameAs",
+                "Y-m",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0021",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "min",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0022",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "max",
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0023",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "eq",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0024",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "ne",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0025",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gt",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0026",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gte",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0027",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lt",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0028",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lte",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0029",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDay",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0030",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMonth",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0031",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameYear",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0032",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameWeek",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0033",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameQuarter",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0034",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameHour",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0035",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMinute",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0036",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameSecond",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0037",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMicro",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0038",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDecade",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0039",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameCentury",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0040",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-01-01",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0041",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                },
+                false
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0042",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameAs",
+                "Y-m",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0043",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "min",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0044",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "max",
+                {
+                    "$date": "2026-06-15 10:20:30.123457",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123457+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0045",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "eq",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0046",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "ne",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0047",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gt",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0048",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gte",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0049",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lt",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0050",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lte",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0051",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDay",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0052",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMonth",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0053",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameYear",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0054",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameWeek",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0055",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameQuarter",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0056",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameHour",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0057",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMinute",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0058",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameSecond",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0059",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMicro",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0060",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDecade",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0061",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameCentury",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0062",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-01-01",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0063",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                },
+                false
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0064",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameAs",
+                "Y-m",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0065",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "min",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0066",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "max",
+                {
+                    "$date": "2026-06-15 15:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T15:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0067",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "eq",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0068",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "ne",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0069",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gt",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0070",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gte",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0071",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lt",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0072",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lte",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0073",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDay",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0074",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMonth",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0075",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameYear",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0076",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameWeek",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0077",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameQuarter",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0078",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameHour",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0079",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMinute",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0080",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameSecond",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0081",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMicro",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0082",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDecade",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0083",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameCentury",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0084",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-01-01",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0085",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                },
+                false
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0086",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameAs",
+                "Y-m",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0087",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "min",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-14T23:59:59.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0088",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "max",
+                {
+                    "$date": "2026-06-14 23:59:59",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0089",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "eq",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0090",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "ne",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0091",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gt",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0092",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gte",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0093",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lt",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0094",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lte",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0095",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDay",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0096",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMonth",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0097",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameYear",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0098",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameWeek",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0099",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameQuarter",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0100",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameHour",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0101",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMinute",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0102",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameSecond",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0103",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMicro",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0104",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDecade",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0105",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameCentury",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0106",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-01-01",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0107",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                },
+                false
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0108",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameAs",
+                "Y-m",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0109",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "min",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0110",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "max",
+                {
+                    "$date": "2027-01-01 00:00:00",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2027-01-01T00:00:00.000000+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0111",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "eq",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0112",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "ne",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0113",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gt",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0114",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "gte",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0115",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lt",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0116",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "lte",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0117",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDay",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0118",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMonth",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0119",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameYear",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0120",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameWeek",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0121",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameQuarter",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0122",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameHour",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0123",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMinute",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0124",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameSecond",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0125",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameMicro",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0126",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameDecade",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0127",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameCentury",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "America/New_York"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0128",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-01-01",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0129",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "between",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "UTC"
+                },
+                {
+                    "$date": "2026-06-15 10:20:30.123456",
+                    "tz": "UTC"
+                },
+                false
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0130",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "isSameAs",
+                "Y-m",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0131",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "min",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T06:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0132",
+            "date": [
+                "2026-06-15 10:20:30.123456",
+                "UTC"
+            ],
+            "call": [
+                "max",
+                {
+                    "$date": "2026-06-15 06:20:30.123456",
+                    "tz": "UTC"
+                }
+            ],
+            "expected": {
+                "$date": "2026-06-15T10:20:30.123456+00:00",
+                "tz": "UTC",
+                "class": "CarbonImmutable"
+            }
+        },
+        {
+            "id": "comparison-0133",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isToday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0134",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isTomorrow"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0135",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isYesterday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0136",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0137",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0138",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0139",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0140",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isWeekday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0141",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isWeekend"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0142",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isLeapYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0143",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isLongYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0144",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isLongIsoYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0145",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isLastOfMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0146",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isMidnight"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0147",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isMidday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0148",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0149",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0150",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0151",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentMonth"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0152",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentWeek"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0153",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentDay"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0154",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentHour"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0155",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isNextYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0156",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isLastYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0157",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isNextMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0158",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isLastMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0159",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isNextWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0160",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isLastWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0161",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isNextDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0162",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isLastDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0163",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isMonday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0164",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isSaturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0165",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isSunday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0166",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isBirthday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0167",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0168",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isLocal"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0169",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0170",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isValid"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0171",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0172",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0173",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Jun"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0174",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0175",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "06-15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0176",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Monday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0177",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Saturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0178",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0179",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10h"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0180",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20:30"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0181",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June 15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0182",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06-15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0183",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isToday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0184",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isTomorrow"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0185",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isYesterday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0186",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isFuture"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0187",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isPast"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0188",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrFuture"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0189",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrPast"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0190",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0191",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekend"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0192",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLeapYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0193",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0194",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongIsoYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0195",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastOfMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0196",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidnight"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0197",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0198",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfDay"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0199",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0200",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0201",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentMonth"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0202",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentWeek"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0203",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0204",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentHour"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0205",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0206",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0207",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0208",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0209",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0210",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0211",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextDay"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0212",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0213",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMonday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0214",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSaturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0215",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSunday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0216",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isBirthday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0217",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0218",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLocal"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0219",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0220",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isValid"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0221",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0222",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0223",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Jun"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0224",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0225",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0226",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Monday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0227",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Saturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0228",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0229",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10h"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0230",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20:30"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0231",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June 15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0232",
+            "date": [
+                "2026-06-16 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0233",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isToday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0234",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isTomorrow"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0235",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isYesterday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0236",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0237",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0238",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0239",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0240",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isWeekday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0241",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isWeekend"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0242",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isLeapYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0243",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isLongYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0244",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isLongIsoYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0245",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isLastOfMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0246",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isMidnight"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0247",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isMidday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0248",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0249",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfDay"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0250",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0251",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentMonth"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0252",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0253",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0254",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentHour"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0255",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isNextYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0256",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isLastYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0257",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isNextMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0258",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isLastMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0259",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isNextWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0260",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isLastWeek"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0261",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isNextDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0262",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isLastDay"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0263",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isMonday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0264",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isSaturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0265",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isSunday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0266",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isBirthday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0267",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0268",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isLocal"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0269",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0270",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "isValid"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0271",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0272",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0273",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Jun"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0274",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0275",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0276",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Monday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0277",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Saturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0278",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0279",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10h"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0280",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20:30"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0281",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June 15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0282",
+            "date": [
+                "2026-06-14 23:59:59.999999",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0283",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isToday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0284",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isTomorrow"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0285",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isYesterday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0286",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0287",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0288",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0289",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0290",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0291",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekend"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0292",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLeapYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0293",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0294",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongIsoYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0295",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastOfMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0296",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidnight"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0297",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0298",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0299",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0300",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0301",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentMonth"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0302",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0303",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0304",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentHour"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0305",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0306",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0307",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0308",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0309",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0310",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastWeek"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0311",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0312",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0313",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMonday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0314",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSaturday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0315",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSunday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0316",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isBirthday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0317",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0318",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLocal"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0319",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0320",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isValid"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0321",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0322",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0323",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Jun"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0324",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0325",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0326",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Monday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0327",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Saturday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0328",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0329",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10h"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0330",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20:30"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0331",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June 15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0332",
+            "date": [
+                "2026-06-13 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0333",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isToday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0334",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isTomorrow"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0335",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isYesterday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0336",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0337",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0338",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0339",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0340",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0341",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekend"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0342",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLeapYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0343",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0344",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongIsoYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0345",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastOfMonth"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0346",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidnight"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0347",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0348",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfDay"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0349",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0350",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0351",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0352",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0353",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0354",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentHour"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0355",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0356",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0357",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0358",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0359",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0360",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0361",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0362",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0363",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMonday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0364",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSaturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0365",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSunday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0366",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isBirthday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0367",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0368",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLocal"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0369",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0370",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isValid"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0371",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0372",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0373",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Jun"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0374",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0375",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0376",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Monday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0377",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Saturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0378",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0379",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10h"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0380",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20:30"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0381",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June 15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0382",
+            "date": [
+                "2024-12-31 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0383",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isToday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0384",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isTomorrow"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0385",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isYesterday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0386",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0387",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0388",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0389",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0390",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0391",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekend"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0392",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLeapYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0393",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0394",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongIsoYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0395",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastOfMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0396",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidnight"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0397",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0398",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfDay"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0399",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0400",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0401",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0402",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0403",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0404",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentHour"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0405",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0406",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0407",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0408",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0409",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0410",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0411",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0412",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0413",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMonday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0414",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSaturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0415",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSunday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0416",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isBirthday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0417",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0418",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLocal"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0419",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0420",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isValid"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0421",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0422",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0423",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Jun"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0424",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0425",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "06-15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0426",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Monday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0427",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Saturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0428",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0429",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10h"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0430",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20:30"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0431",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June 15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0432",
+            "date": [
+                "2020-06-15 00:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0433",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isToday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0434",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isTomorrow"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0435",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isYesterday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0436",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isFuture"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0437",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isPast"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0438",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrFuture"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0439",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrPast"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0440",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0441",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekend"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0442",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLeapYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0443",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0444",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongIsoYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0445",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastOfMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0446",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidnight"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0447",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0448",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0449",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0450",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0451",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0452",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0453",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0454",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentHour"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0455",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0456",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0457",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextMonth"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0458",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0459",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0460",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0461",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0462",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0463",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMonday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0464",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSaturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0465",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSunday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0466",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isBirthday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0467",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0468",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLocal"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0469",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0470",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isValid"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0471",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0472",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0473",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Jun"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0474",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0475",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0476",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Monday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0477",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Saturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0478",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0479",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10h"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0480",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20:30"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0481",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June 15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0482",
+            "date": [
+                "2026-07-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0483",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isToday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0484",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isTomorrow"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0485",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isYesterday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0486",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0487",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0488",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0489",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0490",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0491",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekend"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0492",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLeapYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0493",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0494",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongIsoYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0495",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastOfMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0496",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidnight"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0497",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0498",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0499",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0500",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0501",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0502",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0503",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0504",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentHour"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0505",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0506",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0507",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0508",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0509",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0510",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0511",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0512",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0513",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMonday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0514",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSaturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0515",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSunday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0516",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isBirthday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0517",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0518",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLocal"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0519",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0520",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isValid"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0521",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0522",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0523",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Jun"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0524",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0525",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "06-15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0526",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Monday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0527",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Saturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0528",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0529",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10h"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0530",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20:30"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0531",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June 15"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0532",
+            "date": [
+                "2025-06-15 10:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0533",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isToday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0534",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isTomorrow"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0535",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isYesterday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0536",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0537",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0538",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrFuture"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0539",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNowOrPast"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0540",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0541",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isWeekend"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0542",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLeapYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0543",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0544",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLongIsoYear"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0545",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastOfMonth"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0546",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidnight"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0547",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMidday"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0548",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isStartOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0549",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isEndOfDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0550",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0551",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0552",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0553",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0554",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isCurrentHour"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0555",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0556",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastYear"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0557",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0558",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastMonth"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0559",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0560",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastWeek"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0561",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isNextDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0562",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLastDay"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0563",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isMonday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0564",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSaturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0565",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isSunday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0566",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isBirthday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0567",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0568",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isLocal"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0569",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0570",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "isValid"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0571",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0572",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0573",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Jun"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0574",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0575",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0576",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Monday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0577",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "Saturday"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0578",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0579",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10h"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0580",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "10:20:30"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0581",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "June 15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0582",
+            "date": [
+                "2015-12-31 12:00:00",
+                "UTC"
+            ],
+            "call": [
+                "is",
+                "2026-06-15"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0583",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0584",
+            "date": [
+                "2026-06-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0585",
+            "date": [
+                "2026-06-15 10:20:30",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0586",
+            "date": [
+                "2026-06-15 10:20:30",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0587",
+            "date": [
+                "2026-06-15 10:20:30",
+                "Europe/London"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0588",
+            "date": [
+                "2026-06-15 10:20:30",
+                "Europe/London"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0589",
+            "date": [
+                "2026-06-15 10:20:30",
+                "America/New_York"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0590",
+            "date": [
+                "2026-06-15 10:20:30",
+                "America/New_York"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0591",
+            "date": [
+                "2026-06-15 10:20:30",
+                "Australia/Sydney"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0592",
+            "date": [
+                "2026-06-15 10:20:30",
+                "Australia/Sydney"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0593",
+            "date": [
+                "2026-01-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0594",
+            "date": [
+                "2026-01-15 10:20:30",
+                "UTC"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0595",
+            "date": [
+                "2026-01-15 10:20:30",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0596",
+            "date": [
+                "2026-01-15 10:20:30",
+                "Asia/Karachi"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0597",
+            "date": [
+                "2026-01-15 10:20:30",
+                "Europe/London"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0598",
+            "date": [
+                "2026-01-15 10:20:30",
+                "Europe/London"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0599",
+            "date": [
+                "2026-01-15 10:20:30",
+                "America/New_York"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0600",
+            "date": [
+                "2026-01-15 10:20:30",
+                "America/New_York"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": false
+        },
+        {
+            "id": "comparison-0601",
+            "date": [
+                "2026-01-15 10:20:30",
+                "Australia/Sydney"
+            ],
+            "call": [
+                "isDST"
+            ],
+            "expected": true
+        },
+        {
+            "id": "comparison-0602",
+            "date": [
+                "2026-01-15 10:20:30",
+                "Australia/Sydney"
+            ],
+            "call": [
+                "isUtc"
+            ],
+            "expected": false
+        }
+    ]
+}

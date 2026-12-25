@@ -4,3 +4,4 @@ coverage/
 tools/carbon-reference/vendor/
 *.log
 .DS_Store
+tests/compatibility/.report/

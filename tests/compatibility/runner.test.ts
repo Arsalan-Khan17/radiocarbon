@@ -1,0 +1,155 @@
+/**
+ * PHP Carbon compatibility runner (spec §20, TECHNICAL-DECISIONS D-21).
+ *
+ * Replays tests/fixtures/expected/*.json — inputs written by us, expected values produced by real
+ * PHP Carbon 3.16.1 — against radiocarbon. A case passes when the encoded result is identical
+ * (floats: |Δ| ≤ 1e-9·max(1,|x|), D-11). Every mismatch is written to
+ * tests/compatibility/.report/<area>.json. Mismatches listed in known-divergences.json (each with
+ * a documented reason) do not fail the suite; all others do.
+ */
+import { describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { Carbon, CarbonImmutable, CarbonBase, CarbonTimeZone, setDefaultTimezone, WeekDay, Month, Unit, CarbonError } from '../../src/index.js';
+
+const ROOT = join(__dirname, '..', '..');
+const EXPECTED = join(ROOT, 'tests/fixtures/expected');
+const REPORT = join(ROOT, 'tests/compatibility/.report');
+const known: Record<string, string> = existsSync(join(__dirname, 'known-divergences.json'))
+  ? JSON.parse(readFileSync(join(__dirname, 'known-divergences.json'), 'utf8')).cases
+  : {};
+
+type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
+const CLASSES: Record<string, typeof Carbon | typeof CarbonImmutable> = { Carbon, CarbonImmutable };
+
+function decodeArg(arg: Json, dateClass: string): unknown {
+  if (arg !== null && typeof arg === 'object' && !Array.isArray(arg)) {
+    if ('$date' in arg) {
+      const cls = CLASSES[(arg.class as string) ?? dateClass] as typeof CarbonImmutable;
+      return cls.parse(arg.$date as string, (arg.tz as string | null) ?? null);
+    }
+    if ('$tz' in arg) return new CarbonTimeZone(arg.$tz as string);
+    if ('$enum' in arg) {
+      const [e, c] = (arg.$enum as string).split('::') as [string, string];
+      return ({ WeekDay, Month, Unit } as unknown as Record<string, Record<string, unknown>>)[e]?.[c];
+    }
+    return Object.fromEntries(Object.entries(arg).map(([k, v]) => [k, decodeArg(v, dateClass)]));
+  }
+  if (Array.isArray(arg)) return arg.map((a) => decodeArg(a, dateClass));
+  return arg;
+}
+
+function encode(value: unknown): Json {
+  if (value instanceof CarbonBase) {
+    return { $date: value.rawFormat('Y-m-d\\TH:i:s.uP'), tz: value.getTimezone().getName(), class: value.constructor.name };
+  }
+  if (value instanceof CarbonTimeZone) return { $tz: value.getName() };
+  if (value instanceof WeekDay || value instanceof Month || value instanceof Unit) return { $enum: `${value.constructor.name}::${value.name}` };
+  if (typeof value === 'number' && !Number.isFinite(value)) return { $float: Number.isNaN(value) ? 'NaN' : value > 0 ? 'INF' : '-INF' };
+  if (Array.isArray(value)) return value.map(encode);
+  if (value !== null && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, encode(v)]));
+  }
+  return (value ?? null) as Json;
+}
+
+function same(a: Json, b: Json): boolean {
+  if (typeof a === 'number' && typeof b === 'number') {
+    if (Number.isInteger(a) && Number.isInteger(b)) return a === b;
+    return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+  }
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => same(x, b[i] as Json));
+  if (a !== null && b !== null && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+    const ka = Object.keys(a).sort();
+    const kb = Object.keys(b).sort();
+    return ka.length === kb.length && ka.every((k, i) => k === kb[i] && same(a[k] as Json, b[k] as Json));
+  }
+  return a === b;
+}
+
+const METHOD_ALIASES: Record<string, string> = { __toString: 'toString' };
+
+interface Case {
+  id: string;
+  class?: string;
+  defaultTz?: string;
+  testNow?: string | null;
+  date?: [string, string | null];
+  settings?: Record<string, unknown>;
+  call?: Json[];
+  chain?: Json[][];
+  static?: Json[];
+  expected?: Json;
+  expectedError?: { class: string; message: string };
+}
+
+function run(c: Case, defaults: Record<string, unknown>): { actual?: Json; error?: { class: string; message: string } } {
+  const clsName = c.class ?? (defaults.class as string) ?? 'CarbonImmutable';
+  const cls = CLASSES[clsName] as typeof CarbonImmutable;
+  setDefaultTimezone(c.defaultTz ?? (defaults.defaultTz as string) ?? 'UTC');
+  const testNow = c.testNow ?? (defaults.testNow as string | null) ?? null;
+  CarbonImmutable.setTestNow(testNow === null ? null : CarbonImmutable.parse(testNow, 'UTC'));
+  try {
+    let result: unknown;
+    if (c.static) {
+      const [method, ...args] = c.static as [string, ...Json[]];
+      result = (cls as unknown as Record<string, (...a: unknown[]) => unknown>)[method]!(...args.map((a) => decodeArg(a, clsName)));
+    } else {
+      const [time, tz] = c.date as [string, string | null];
+      let receiver: CarbonBase = cls.parse(time, tz);
+      if (c.settings) receiver = (receiver as unknown as { settings(s: unknown): CarbonBase }).settings(c.settings);
+      result = receiver;
+      const chain = c.chain ?? (c.call ? [c.call] : []);
+      for (const call of chain) {
+        const [m, ...args] = call as [string, ...Json[]];
+        const method = Object.hasOwn(METHOD_ALIASES, m) ? (METHOD_ALIASES[m] as string) : m;
+        const target = result as Record<string, (...a: unknown[]) => unknown>;
+        if (typeof target[method] !== 'function') throw new Error(`NOT_IMPLEMENTED: ${method}`);
+        result = target[method]!(...args.map((a) => decodeArg(a, clsName)));
+      }
+    }
+    return { actual: encode(result) };
+  } catch (e) {
+    const err = e as Error & { carbonExceptionName?: string };
+    return { error: { class: err instanceof CarbonError ? (err.carbonExceptionName as string) : err.message.startsWith('NOT_IMPLEMENTED') ? 'NOT_IMPLEMENTED' : err.constructor.name, message: err.message } };
+  } finally {
+    CarbonImmutable.setTestNow(null);
+  }
+}
+
+/** PHP exception classes considered equivalent to the TS error (Carbon wraps some natives). */
+function sameError(php: string, ts: string): boolean {
+  if (php === ts) return true;
+  const equivalent: Record<string, string[]> = {
+    DateMalformedStringException: ['InvalidFormatException'],
+    InvalidArgumentException: ['InvalidArgumentException', 'InvalidFormatException', 'InvalidDateException', 'OutOfRangeException', 'UnitException', 'UnknownUnitException', 'BadComparisonUnitException', 'InvalidTimeZoneException', 'UnknownGetterException', 'UnknownSetterException', 'InvalidIntervalException'],
+  };
+  return equivalent[php]?.includes(ts) ?? false;
+}
+
+const files = existsSync(EXPECTED) ? readdirSync(EXPECTED).filter((f) => f.endsWith('.json')) : [];
+mkdirSync(REPORT, { recursive: true });
+
+describe('PHP Carbon 3.16.1 compatibility fixtures', () => {
+  for (const file of files) {
+    const spec = JSON.parse(readFileSync(join(EXPECTED, file), 'utf8')) as { area: string; defaults: Record<string, unknown>; cases: Case[]; tzdb_version: string };
+    it(`${spec.area} (${spec.cases.length} cases, tzdb ${spec.tzdb_version})`, () => {
+      const mismatches: unknown[] = [];
+      let pass = 0;
+      for (const c of spec.cases) {
+        const r = run(c, spec.defaults);
+        let ok: boolean;
+        if (c.expectedError) ok = !!r.error && sameError(c.expectedError.class, r.error.class);
+        else ok = !r.error && same(r.actual as Json, c.expected as Json);
+        if (ok) {
+          pass++;
+        } else {
+          mismatches.push({ id: c.id, input: c.static ?? { date: c.date, call: c.call ?? c.chain, settings: c.settings }, expected: c.expectedError ?? c.expected, actual: r.error ?? r.actual, known: known[c.id] ?? null });
+        }
+      }
+      writeFileSync(join(REPORT, `${spec.area}.json`), JSON.stringify({ pass, total: spec.cases.length, mismatches }, null, 1));
+      const unexplained = mismatches.filter((m) => !(m as { known: string | null }).known);
+      expect(unexplained.length, `${unexplained.length} unexplained mismatches (see tests/compatibility/.report/${spec.area}.json); first: ${JSON.stringify(unexplained[0])}`).toBe(0);
+    });
+  }
+});

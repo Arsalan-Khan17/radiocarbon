@@ -1,0 +1,467 @@
+/**
+ * Static API shared by Carbon and CarbonImmutable: creation (Traits/Creator.php, Timestamp.php),
+ * static options (Traits/StaticOptions.php minus the deprecated setters, D-23) and test clock
+ * (Traits/Test.php). Statics read/write the *active factory* (D-09).
+ */
+import { CarbonBase, type CarbonClass } from './CarbonBase.js';
+import { InvalidDateError, InvalidFormatError, OutOfRangeError } from '../errors/index.js';
+import { FactoryImmutable, type TestNowInput } from '../factory/Factory.js';
+import { CarbonTimeZone, type TimeZoneInput } from '../timezone/CarbonTimeZone.js';
+import { defaultTimezoneObject } from '../context/runtime.js';
+import { EMPTY_LOCAL } from '../context/settings.js';
+import { CONSTANTS, pluralUnit, singularUnit, isModifiableUnit, DAY_NAMES } from '../core/units/index.js';
+import { Month } from '../enums/index.js';
+import { createFromFormat as parseFromFormat, type LastErrors } from '../parsing/fromFormat.js';
+import { constructFrom, nowFor, hasMockedNow, isDateObject, toZdt, tzOf, zdtFromTimestamp, integerAndDecimalParts } from '../parsing/construct.js';
+import { fromEpochNs, wallOf, type Zdt } from '../core/wall.js';
+import { scanHasRelative } from '../parsing/timelib/apply.js';
+import { hasFormat, hasFormatWithModifiers } from '../parsing/hasFormat.js';
+
+let lastErrors: LastErrors | false = false;
+
+type Static<R extends CarbonBase> = CarbonClass<R> & { new (time?: unknown, tz?: TimeZoneInput | null): R };
+
+function setLastErrors(errors: LastErrors | false): void {
+  lastErrors = errors && (errors.warning_count > 0 || errors.error_count > 0) ? errors : false;
+}
+
+function factory() {
+  return FactoryImmutable.getInstance();
+}
+
+export abstract class CarbonStatics extends CarbonBase {
+  // --- core creation -------------------------------------------------------------------------
+
+  /** Get a Carbon instance for the current date and time. */
+  static now<R extends CarbonBase>(this: Static<R>, timezone?: TimeZoneInput | null): R {
+    return new this(null, timezone);
+  }
+
+  /** Create a Carbon instance for today (midnight). */
+  static today<R extends CarbonBase>(this: Static<R>, timezone?: TimeZoneInput | null): R {
+    return (this as unknown as typeof CarbonStatics).rawParse.call(this, 'today', timezone) as R;
+  }
+
+  /** Create a Carbon instance for tomorrow (midnight). */
+  static tomorrow<R extends CarbonBase>(this: Static<R>, timezone?: TimeZoneInput | null): R {
+    return (this as unknown as typeof CarbonStatics).rawParse.call(this, 'tomorrow', timezone) as R;
+  }
+
+  /** Create a Carbon instance for yesterday (midnight). */
+  static yesterday<R extends CarbonBase>(this: Static<R>, timezone?: TimeZoneInput | null): R {
+    return (this as unknown as typeof CarbonStatics).rawParse.call(this, 'yesterday', timezone) as R;
+  }
+
+  /**
+   * Create a carbon instance from a string (PHP strtotime grammar, D-10), a date object or a
+   * timestamp number.
+   */
+  static parse<R extends CarbonBase>(this: Static<R>, time?: unknown, timezone?: TimeZoneInput | null): R {
+    return (this as unknown as typeof CarbonStatics).rawParse.call(this, time, timezone) as R;
+  }
+
+  /** parse() without the custom parse function hook. */
+  static rawParse<R extends CarbonBase>(this: Static<R>, time?: unknown, timezone?: TimeZoneInput | null): R {
+    if (time !== null && time !== undefined && typeof time === 'object' && isDateObject(time)) {
+      return (this as unknown as typeof CarbonStatics).instance.call(this, time) as R;
+    }
+    try {
+      return new this(time, timezone);
+    } catch (e) {
+      if (e instanceof InvalidFormatError) throw new InvalidFormatError(`Could not parse '${String(time)}': ${e.message}`, { cause: e });
+      throw e;
+    }
+  }
+
+  /**
+   * Create a Carbon instance from a date object (Carbon, JS Date, Temporal), keeping its
+   * timezone and (for Carbon sources) its settings.
+   */
+  static instance<R extends CarbonBase>(this: Static<R>, date: unknown): R {
+    if (date instanceof CarbonBase) {
+      return this._wrap(date._z, date._tz, date._local, date._factory);
+    }
+    const tz = tzOf(date, defaultTimezoneObject());
+    const z = toZdt(date, tz);
+    return this._wrap(z, tz, EMPTY_LOCAL, FactoryImmutable.getCurrentClock());
+  }
+
+  /** Alias of instance() for any accepted date object (Carbon: createFromInterface). */
+  static createFromInterface<R extends CarbonBase>(this: Static<R>, date: unknown): R {
+    return (this as unknown as typeof CarbonStatics).instance.call(this, date) as R;
+  }
+
+  /**
+   * Carbon make(): instance for date objects, parse for non-empty strings, null otherwise.
+   */
+  static make<R extends CarbonBase>(this: Static<R>, value: unknown): R | null {
+    if (value !== null && typeof value === 'object' && isDateObject(value)) {
+      return (this as unknown as typeof CarbonStatics).instance.call(this, value) as R;
+    }
+    if (typeof value === 'string' && value.trim() !== '') {
+      return (this as unknown as typeof CarbonStatics).parse.call(this, value) as R;
+    }
+    return null;
+  }
+
+  /**
+   * Create a new instance from a specific date and time. Unset (null) parts default to "now";
+   * out-of-range values overflow like PHP (strict mode bounds 0..99 for month/day/hour/minute/second).
+   */
+  static create<R extends CarbonBase>(
+    this: Static<R>,
+    year: number | string | CarbonBase | Date | null = 0,
+    month: number | Month | string | null = 1,
+    day: number | null = 1,
+    hour: number | null = 0,
+    minute: number | null = 0,
+    second: number | null = 0,
+    timezone: TimeZoneInput | null = null,
+  ): R | null {
+    let mo: number | string | null = month instanceof Month ? month.value : month;
+    if ((typeof year === 'string' && !/^\s*[+-]?\d+(\.\d+)?\s*$/.test(year)) || (year !== null && typeof year === 'object')) {
+      const tz = timezone ?? (typeof mo === 'string' ? mo : null);
+      return (this as unknown as typeof CarbonStatics).parse.call(this, year, tz) as R;
+    }
+    let defaults: ReturnType<typeof wallOf> | null = null;
+    const tzObj = CarbonTimeZone.instance(timezone);
+    const getDefault = () => (defaults ??= wallOf(nowFor(tzObj ?? defaultTimezoneObject())));
+    const y = year === null ? getDefault().year : Number(year);
+    mo = mo === null ? getDefault().month : Number(mo);
+    const d = day === null ? getDefault().day : day;
+    const h = hour === null ? getDefault().hour : hour;
+    const i = minute === null ? getDefault().minute : minute;
+    const s = second === null ? getDefault().second + getDefault().microsecond / 1e6 : Number(second);
+    const strict = factory().isStrictModeEnabled();
+    const assertBetween = (unit: string, value: number, min: number, max: number) => {
+      if (strict && (value < min || value > max)) {
+        throw new OutOfRangeError(`${unit} must be between ${min} and ${max}, ${value} given`);
+      }
+    };
+    assertBetween('month', mo, 0, 99);
+    assertBetween('day', d, 0, 99);
+    assertBetween('hour', h, 0, 99);
+    assertBetween('minute', i, 0, 99);
+    assertBetween('second', s, 0, 99);
+    let fixYear: number | null = null;
+    let yy = y;
+    if (yy < 0) {
+      fixYear = yy;
+      yy = 0;
+    } else if (yy > 9999) {
+      fixYear = yy - 9999;
+      yy = 9999;
+    }
+    const secondStr = `${s < 10 ? '0' : ''}${s.toFixed(6)}`;
+    const text = `${yy}-${mo}-${d} ${h}:${String(i).padStart(2, '0')}:${secondStr.padStart(2, '0')}`;
+    let instance = (this as unknown as typeof CarbonStatics).rawCreateFromFormat.call(this, '!Y-n-j G:i:s.u', text, timezone) as R | null;
+    if (instance && fixYear !== null) {
+      instance = (instance as unknown as { addYears(n: number): R }).addYears(fixYear);
+    }
+    return instance;
+  }
+
+  /**
+   * Like create() but throws InvalidDateError for any component outside its valid range
+   * (or returns null when strict mode is disabled).
+   */
+  static createSafe<R extends CarbonBase>(
+    this: Static<R>,
+    year: number | null = null, month: number | Month | null = null, day: number | null = null,
+    hour: number | null = null, minute: number | null = null, second: number | null = null,
+    timezone: TimeZoneInput | null = null,
+  ): R | null {
+    const mo = month instanceof Month ? month.value : month;
+    const fields: Array<[string, number | null, number, number]> = [
+      // Carbon getRangesByUnit() (Traits/Date.php)
+      ['year', year, 1, 9999], ['month', mo, 1, 12], ['day', day, 1, 31],
+      ['hour', hour, 0, 23], ['minute', minute, 0, 59], ['second', second, 0, 59],
+    ];
+    const strict = factory().isStrictModeEnabled();
+    for (const [field, value, min, max] of fields) {
+      if (value !== null && (!Number.isInteger(value) || value < min || value > max)) {
+        if (strict) throw new InvalidDateError(`${field} : ${value} is not a valid value.`);
+        return null;
+      }
+    }
+    const instance = (this as unknown as typeof CarbonStatics).create.call(this, year, mo, day, hour, minute, second, timezone) as R | null;
+    if (instance === null) return null;
+    const actual: Record<string, number> = {
+      year: instance._z.year, month: instance._z.month, day: instance._z.day,
+      hour: instance._z.hour, minute: instance._z.minute, second: instance._z.second,
+    };
+    for (const [field, value] of [...fields].reverse()) {
+      if (value !== null && value !== actual[field]) {
+        if (strict) throw new InvalidDateError(`${field} : ${value} is not a valid value.`);
+        return null;
+      }
+    }
+    return instance;
+  }
+
+  /** create() with strict mode forced on for the call. */
+  static createStrict<R extends CarbonBase>(
+    this: Static<R>, year: number | null = 0, month: number | null = 1, day: number | null = 1,
+    hour: number | null = 0, minute: number | null = 0, second: number | null = 0, timezone: TimeZoneInput | null = null,
+  ): R {
+    const f = factory();
+    const initial = f.isStrictModeEnabled();
+    f.useStrictMode(true);
+    try {
+      return (this as unknown as typeof CarbonStatics).create.call(this, year, month, day, hour, minute, second, timezone) as R;
+    } finally {
+      f.useStrictMode(initial);
+    }
+  }
+
+  static createFromDate<R extends CarbonBase>(this: Static<R>, year: number | null = null, month: number | Month | null = null, day: number | null = null, timezone: TimeZoneInput | null = null): R {
+    return (this as unknown as typeof CarbonStatics).create.call(this, year, month, day, null, null, null, timezone) as R;
+  }
+
+  static createMidnightDate<R extends CarbonBase>(this: Static<R>, year: number | null = null, month: number | Month | null = null, day: number | null = null, timezone: TimeZoneInput | null = null): R {
+    return (this as unknown as typeof CarbonStatics).create.call(this, year, month, day, 0, 0, 0, timezone) as R;
+  }
+
+  static createFromTime<R extends CarbonBase>(this: Static<R>, hour: number | null = 0, minute: number | null = 0, second: number | null = 0, timezone: TimeZoneInput | null = null): R {
+    return (this as unknown as typeof CarbonStatics).create.call(this, null, null, null, hour, minute, second, timezone) as R;
+  }
+
+  static createFromTimeString<R extends CarbonBase>(this: Static<R>, time: string, timezone: TimeZoneInput | null = null): R {
+    const today = (this as unknown as typeof CarbonStatics).today.call(this, timezone) as unknown as { setTimeFromTimeString(t: string): R };
+    return today.setTimeFromTimeString(time);
+  }
+
+  // --- createFromFormat -------------------------------------------------------------------
+
+  /** PHP createFromFormat() grammar; returns null on failure when strict mode is off. */
+  static createFromFormat<R extends CarbonBase>(this: Static<R>, format: string, time: string | number, timezone: TimeZoneInput | null = null): R | null {
+    return (this as unknown as typeof CarbonStatics).rawCreateFromFormat.call(this, format, String(time), timezone) as R | null;
+  }
+
+  static rawCreateFromFormat<R extends CarbonBase>(this: Static<R>, format: string, time: string, timezone: TimeZoneInput | null = null): R | null {
+    let fmt = format;
+    let txt = time;
+    // Work-around for https://bugs.php.net/bug.php?id=80141 (Carbon): expand "c"
+    if (fmt.includes('c')) fmt = fmt.replace(/(?<!\\)((?:\\{2})*)c/g, '$1Y-m-d\\TH:i:sP');
+    // Carbon moves a meridiem placed before the hour to after it
+    const aMatch = /(?<!\\)(?:\\{2})*(a|A)/.exec(fmt);
+    const hMatch = /(?<!\\)(?:\\{2})*(h|g|H|G)/.exec(fmt);
+    const mMatch = /am|pm|AM|PM/.exec(txt);
+    if (aMatch && hMatch && mMatch) {
+      const aIdx = aMatch.index + aMatch[0].length - 1;
+      const hIdx = hMatch.index + hMatch[0].length - 1;
+      if (aIdx < hIdx) {
+        fmt = `${fmt.slice(0, aIdx)}${fmt.slice(aIdx + 1)} ${fmt[aIdx]}`;
+        txt = `${txt.slice(0, mMatch.index)}${txt.slice(mMatch.index + mMatch[0].length)} ${mMatch[0]}`;
+      }
+    }
+    let tz = CarbonTimeZone.instance(timezone);
+    // With a test clock and no timezone given (neither argument nor in the format), Carbon uses the mock's timezone.
+    if (tz === null && hasMockedNow()) {
+      const nonIgnored = fmt.replace(/^.*(?<!\\)(?:\\{2})*!/s, '');
+      if (!/(?<!\\)(?:\\{2})*[eOPT]/.test(nonIgnored)) {
+        const mock = nowFor(defaultTimezoneObject());
+        tz = tzOfMock() ?? new CarbonTimeZone(mock.timeZoneId);
+      }
+    }
+    const result = parseFromFormat(fmt, txt, tz, defaultTimezoneObject(), nowFor, hasMockedNow());
+    setLastErrors(result.lastErrors);
+    if (result.zdt !== null && result.tz !== null) {
+      return this._wrap(result.zdt, result.tz, EMPTY_LOCAL, FactoryImmutable.getCurrentClock());
+    }
+    if (factory().isStrictModeEnabled()) {
+      throw new InvalidFormatError(Object.values(result.lastErrors.errors).join('\n'));
+    }
+    return null;
+  }
+
+  /** Whether createFromFormat() would succeed for this input. */
+  static canBeCreatedFromFormat(date: string | null, format: string): boolean {
+    if (date === null) return false;
+    try {
+      if (parseFromFormat(format, date, null, defaultTimezoneObject(), nowFor).zdt === null) return false;
+    } catch {
+      return false;
+    }
+    return hasFormatWithModifiers(date, format);
+  }
+
+  /** Carbon hasFormat(): strict regex validation of `date` against PHP `format`. */
+  static hasFormat(date: string, format: string): boolean {
+    return hasFormat(date, format);
+  }
+
+  static hasFormatWithModifiers(date: string | null, format: string): boolean {
+    return hasFormatWithModifiers(date, format);
+  }
+
+  /** PHP DateTime::getLastErrors() of the last createFromFormat() call. */
+  static getLastErrors(): LastErrors | false {
+    return lastErrors;
+  }
+
+  // --- timestamps -------------------------------------------------------------------------
+
+  static createFromTimestampUTC<R extends CarbonBase>(this: Static<R>, timestamp: number | string): R {
+    const { z, tz } = zdtFromTimestamp(timestamp);
+    return this._wrap(z, tz, EMPTY_LOCAL, FactoryImmutable.getCurrentClock());
+  }
+
+  static createFromTimestamp<R extends CarbonBase>(this: Static<R>, timestamp: number | string, timezone: TimeZoneInput | null = null): R {
+    const date = (this as unknown as typeof CarbonStatics).createFromTimestampUTC.call(this, timestamp) as unknown as { setTimezone(tz: TimeZoneInput): R } & R;
+    return timezone === null || timezone === undefined ? date : date.setTimezone(timezone);
+  }
+
+  static createFromTimestampMsUTC<R extends CarbonBase>(this: Static<R>, timestamp: number | string): R {
+    let [milliseconds, microseconds] = integerAndDecimalParts(timestamp, 3);
+    const sign = milliseconds < 0 || (milliseconds === 0 && microseconds < 0) ? -1 : 1;
+    milliseconds = Math.abs(milliseconds);
+    microseconds = sign * (Math.abs(microseconds) + 1000 * (milliseconds % 1000));
+    let seconds = sign * Math.floor(milliseconds / 1000);
+    const delta = Math.floor(microseconds / 1_000_000);
+    seconds = Math.trunc(seconds + delta);
+    microseconds -= delta * 1_000_000;
+    const tz = new CarbonTimeZone('+00:00');
+    const z = fromEpochNs(BigInt(seconds) * 1_000_000_000n + BigInt(Math.trunc(microseconds)) * 1000n, tz);
+    return this._wrap(z, tz, EMPTY_LOCAL, FactoryImmutable.getCurrentClock());
+  }
+
+  static createFromTimestampMs<R extends CarbonBase>(this: Static<R>, timestamp: number | string, timezone: TimeZoneInput | null = null): R {
+    const date = (this as unknown as typeof CarbonStatics).createFromTimestampMsUTC.call(this, timestamp) as unknown as { setTimezone(tz: TimeZoneInput): R } & R;
+    return timezone === null || timezone === undefined ? date : date.setTimezone(timezone);
+  }
+
+  // --- static options (read the active factory) -------------------------------------------
+
+  static isStrictModeEnabled(): boolean {
+    return factory().isStrictModeEnabled();
+  }
+
+  static shouldOverflowMonths(): boolean {
+    return factory().shouldOverflowMonths();
+  }
+
+  static shouldOverflowYears(): boolean {
+    return factory().shouldOverflowYears();
+  }
+
+  static getHumanDiffOptions(): number {
+    return factory().getHumanDiffOptions();
+  }
+
+  static resetToStringFormat(): void {
+    factory().resetToStringFormat();
+  }
+
+  static getWeekendDays(): number[] {
+    return factory().getWeekendDays();
+  }
+
+  /** Carbon getMidDayAt(): 12 (the deprecated setter is not provided, D-23). */
+  static getMidDayAt(): number {
+    return 12;
+  }
+
+  static getDays(): string[] {
+    return [...DAY_NAMES];
+  }
+
+  static singularUnit(unit: string): string {
+    return singularUnit(unit);
+  }
+
+  static pluralUnit(unit: string): string {
+    return pluralUnit(unit);
+  }
+
+  static isModifiableUnit(unit: string): boolean {
+    return isModifiableUnit(unit);
+  }
+
+  /** Carbon hasRelativeKeywords(): whether the time string contains relative parts. */
+  static hasRelativeKeywords(time: string | null): boolean {
+    if (!time || time.trim() === '') return false;
+    if (/^\d{4}-\d{2}-\d{2}(\s|T|$)/.test(time.trim())) {
+      // Carbon fast path: an ISO date never has relative keywords unless followed by text
+      return scanHasRelative(time);
+    }
+    try {
+      return scanHasRelative(time);
+    } catch {
+      return false;
+    }
+  }
+
+  // --- macros (factory-scoped) ------------------------------------------------------------
+
+  static macro(name: string, macro: ((...args: never[]) => unknown) | null): void {
+    factory().macro(name, macro as never);
+  }
+
+  static hasMacro(name: string): boolean {
+    return factory().hasMacro(name);
+  }
+
+  static getMacro(name: string): ((...args: never[]) => unknown) | null {
+    return factory().getMacro(name) as never;
+  }
+
+  static resetMacros(): void {
+    factory().resetMacros();
+  }
+
+  static genericMacro(macro: (...args: never[]) => unknown, priority = 0): void {
+    factory().genericMacro(macro as never, priority);
+  }
+
+  // --- test clock ---------------------------------------------------------------------------
+
+  /**
+   * Set a test now (value, closure or null). Applies to the default factory; for isolated
+   * tests prefer `factory.setTestNow()` or `withTestNow()` (D-15).
+   */
+  static setTestNow(testNow: TestNowInput = null): void {
+    FactoryImmutable.getDefaultInstance().setTestNow(testNow);
+  }
+
+  static getTestNow(): TestNowInput {
+    return factory().getTestNow();
+  }
+
+  static hasTestNow(): boolean {
+    return factory().hasTestNow();
+  }
+
+  /** Run callback with a temporary test now (restored afterwards, also on throw/reject). */
+  static withTestNow<T>(testNow: TestNowInput, callback: () => T): T {
+    return FactoryImmutable.getDefaultInstance().withTestNow(testNow, callback);
+  }
+
+  /** Async in JS (D-15): advances the test clock when one is set, else waits. */
+  static async sleep(seconds: number): Promise<void> {
+    const f = factory();
+    const testNow = f.getTestNow();
+    if (testNow != null && typeof testNow !== 'function') {
+      f.setTestNow((testNow as { avoidMutation(): { addSeconds(s: number): unknown } }).avoidMutation().addSeconds(seconds));
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+  }
+
+  // --- constants ----------------------------------------------------------------------------
+  static readonly CONSTANTS = CONSTANTS;
+}
+
+function tzOfMock(): CarbonTimeZone | null {
+  const testNow = FactoryImmutable.getInstance().getTestNow();
+  if (testNow instanceof CarbonBase) return testNow._tz;
+  return null;
+}
+
+// Attach Carbon's class constants (SUNDAY, ATOM, …) as static properties.
+for (const [key, value] of Object.entries(CONSTANTS)) {
+  Object.defineProperty(CarbonStatics, key, { value, enumerable: true });
+}
+
+export type { LastErrors, Zdt };
+export { constructFrom };

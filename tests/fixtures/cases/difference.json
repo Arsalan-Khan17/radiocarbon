@@ -1,0 +1,10867 @@
+{
+ "defaults": {
+  "class": "CarbonImmutable",
+  "defaultTz": "UTC",
+  "testNow": "2026-06-15 10:20:30.123456"
+ },
+ "cases": [
+  {
+   "id": "difference-0001",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0002",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0003",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0004",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0005",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0006",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0007",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0008",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0009",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0010",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0011",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0012",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0013",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0014",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0015",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0016",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0017",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0018",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0019",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0020",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0021",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0022",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0023",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0024",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0025",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0026",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0027",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0028",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0029",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0030",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0031",
+   "date": [
+    "2024-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0032",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0033",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0034",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0035",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0036",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0037",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0038",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0039",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0040",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0041",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0042",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0043",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0044",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0045",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0046",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0047",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0048",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0049",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0050",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0051",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0052",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0053",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0054",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0055",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0056",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0057",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0058",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0059",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0060",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0061",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0062",
+   "date": [
+    "2024-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2024-02-15 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0063",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0064",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0065",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0066",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0067",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0068",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0069",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0070",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0071",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0072",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0073",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0074",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0075",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0076",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0077",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0078",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0079",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0080",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0081",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0082",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0083",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0084",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0085",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0086",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0087",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0088",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0089",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0090",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0091",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0092",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0093",
+   "date": [
+    "2024-01-31 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0094",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0095",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0096",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0097",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0098",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0099",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0100",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0101",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0102",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0103",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0104",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0105",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0106",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0107",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0108",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0109",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0110",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0111",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0112",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0113",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0114",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0115",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0116",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0117",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0118",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0119",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0120",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0121",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0122",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0123",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0124",
+   "date": [
+    "2024-01-31 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2024-03-01 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0125",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0126",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0127",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0128",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0129",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0130",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0131",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0132",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0133",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0134",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0135",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0136",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0137",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0138",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0139",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0140",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0141",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0142",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0143",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0144",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0145",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0146",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0147",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0148",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0149",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0150",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0151",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0152",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0153",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0154",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0155",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0156",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0157",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0158",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0159",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0160",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0161",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0162",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0163",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0164",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0165",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0166",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0167",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0168",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0169",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0170",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0171",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0172",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0173",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0174",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0175",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0176",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0177",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0178",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0179",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0180",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0181",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0182",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0183",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0184",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0185",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0186",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2025-02-28 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0187",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0188",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0189",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0190",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0191",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0192",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0193",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0194",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0195",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0196",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0197",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0198",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0199",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0200",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0201",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0202",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0203",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0204",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0205",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0206",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0207",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0208",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0209",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0210",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0211",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0212",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0213",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0214",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0215",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0216",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0217",
+   "date": [
+    "2024-02-29 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0218",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0219",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0220",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0221",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0222",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0223",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0224",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0225",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0226",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0227",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0228",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0229",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0230",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0231",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0232",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0233",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0234",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0235",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0236",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0237",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0238",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0239",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0240",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0241",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0242",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0243",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0244",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0245",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0246",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0247",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0248",
+   "date": [
+    "2024-02-29 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2028-02-29 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0249",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0250",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0251",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0252",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0253",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0254",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0255",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0256",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0257",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0258",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0259",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0260",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0261",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0262",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0263",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0264",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0265",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0266",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0267",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0268",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0269",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0270",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0271",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0272",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0273",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0274",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0275",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0276",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0277",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0278",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0279",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0280",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0281",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0282",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0283",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0284",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0285",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0286",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0287",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0288",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0289",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0290",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0291",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0292",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0293",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0294",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0295",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0296",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0297",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0298",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0299",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0300",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0301",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0302",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0303",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0304",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0305",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0306",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0307",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0308",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0309",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0310",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-15 09:30:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0311",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0312",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0313",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0314",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0315",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0316",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0317",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0318",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0319",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0320",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0321",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0322",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0323",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0324",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0325",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0326",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0327",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0328",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0329",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0330",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0331",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0332",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0333",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0334",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0335",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0336",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0337",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0338",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0339",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0340",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0341",
+   "date": [
+    "2026-03-07 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0342",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0343",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0344",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0345",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0346",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0347",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0348",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0349",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0350",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0351",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0352",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0353",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0354",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0355",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0356",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0357",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0358",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0359",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0360",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0361",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0362",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0363",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0364",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0365",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0366",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0367",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0368",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0369",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0370",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0371",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0372",
+   "date": [
+    "2026-03-07 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-03-09 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0373",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0374",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0375",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0376",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0377",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0378",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0379",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0380",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0381",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0382",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0383",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0384",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0385",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0386",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0387",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0388",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0389",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0390",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0391",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0392",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0393",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0394",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0395",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0396",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0397",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0398",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0399",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0400",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0401",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0402",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0403",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0404",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0405",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0406",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0407",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0408",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0409",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0410",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0411",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0412",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0413",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0414",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0415",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0416",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0417",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0418",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0419",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0420",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0421",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0422",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0423",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0424",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0425",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0426",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0427",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0428",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0429",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0430",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0431",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0432",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0433",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0434",
+   "date": [
+    "2026-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2025-12-25 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0435",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0436",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0437",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0438",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0439",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0440",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0441",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0442",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0443",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0444",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0445",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0446",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0447",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0448",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0449",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0450",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0451",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0452",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0453",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0454",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0455",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0456",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0457",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0458",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0459",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0460",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0461",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0462",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0463",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0464",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0465",
+   "date": [
+    "2000-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0466",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0467",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0468",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0469",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0470",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0471",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0472",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0473",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0474",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0475",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0476",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0477",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0478",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0479",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0480",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0481",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0482",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0483",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0484",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0485",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0486",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0487",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0488",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0489",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0490",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0491",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0492",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0493",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0494",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0495",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0496",
+   "date": [
+    "2000-01-01 00:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-15 10:20:30.5",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0497",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0498",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0499",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0500",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0501",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0502",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0503",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0504",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0505",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0506",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0507",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0508",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0509",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0510",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0511",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0512",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0513",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0514",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0515",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0516",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0517",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0518",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0519",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0520",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0521",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0522",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0523",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0524",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0525",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0526",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0527",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0528",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0529",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0530",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0531",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0532",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0533",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0534",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0535",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0536",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0537",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0538",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0539",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0540",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0541",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0542",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0543",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0544",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0545",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0546",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0547",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0548",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0549",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0550",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0551",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0552",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0553",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0554",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0555",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0556",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0557",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0558",
+   "date": [
+    "2026-06-15 23:59:59.999999",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-16 00:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0559",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0560",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0561",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0562",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0563",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0564",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0565",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0566",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0567",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0568",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0569",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0570",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0571",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0572",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0573",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0574",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0575",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0576",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0577",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0578",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0579",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0580",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0581",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0582",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0583",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0584",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0585",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0586",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0587",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0588",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0589",
+   "date": [
+    "2026-10-31 12:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0590",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0591",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0592",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0593",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0594",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0595",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0596",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0597",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0598",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0599",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0600",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0601",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0602",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0603",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0604",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0605",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0606",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0607",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0608",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0609",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0610",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0611",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0612",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0613",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0614",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0615",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0616",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0617",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0618",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0619",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0620",
+   "date": [
+    "2026-10-31 12:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-11-02 12:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0621",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0622",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0623",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0624",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0625",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0626",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0627",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0628",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0629",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0630",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0631",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0632",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0633",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0634",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0635",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0636",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0637",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0638",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0639",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0640",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0641",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0642",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0643",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0644",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0645",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0646",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0647",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0648",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0649",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0650",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0651",
+   "date": [
+    "2026-05-31 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0652",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0653",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0654",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0655",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0656",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0657",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0658",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0659",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0660",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0661",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0662",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0663",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0664",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0665",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0666",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0667",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0668",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0669",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0670",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0671",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0672",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0673",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0674",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0675",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0676",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0677",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0678",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0679",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0680",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0681",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0682",
+   "date": [
+    "2026-05-31 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-30 09:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0683",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0684",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0685",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0686",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0687",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0688",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0689",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0690",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0691",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0692",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0693",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0694",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0695",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0696",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0697",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0698",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0699",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0700",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0701",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0702",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0703",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0704",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0705",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0706",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0707",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0708",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0709",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0710",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0711",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0712",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0713",
+   "date": [
+    "2026-06-15 10:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "UTC"
+    }
+   ]
+  },
+  {
+   "id": "difference-0714",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0715",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInYears",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0716",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0717",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInQuarters",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0718",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0719",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0720",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0721",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInWeeks",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0722",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0723",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0724",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0725",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInHours",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0726",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0727",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMinutes",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0728",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0729",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInSeconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0730",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0731",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMilliseconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0732",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0733",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMicroseconds",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0734",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0735",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCYears",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0736",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0737",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0738",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0739",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0740",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0741",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUTCHours",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    },
+    true
+   ]
+  },
+  {
+   "id": "difference-0742",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInDays",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0743",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInMonths",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "Asia/Karachi"
+    }
+   ]
+  },
+  {
+   "id": "difference-0744",
+   "date": [
+    "2026-06-15 10:00:00",
+    "America/New_York"
+   ],
+   "call": [
+    "diffInUnit",
+    "week",
+    {
+     "$date": "2026-06-15 10:00:00",
+     "tz": "America/New_York"
+    }
+   ]
+  },
+  {
+   "id": "difference-0745",
+   "date": [
+    "2026-06-15 10:20:30",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays"
+   ]
+  },
+  {
+   "id": "difference-0746",
+   "date": [
+    "2026-06-15 10:20:30",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    "2026-06-15 00:00:00"
+   ]
+  },
+  {
+   "id": "difference-0747",
+   "date": [
+    "2026-06-15 10:20:30",
+    "UTC"
+   ],
+   "call": [
+    "secondsSinceMidnight"
+   ]
+  },
+  {
+   "id": "difference-0748",
+   "date": [
+    "2026-06-15 10:20:30",
+    "UTC"
+   ],
+   "call": [
+    "secondsUntilEndOfDay"
+   ]
+  },
+  {
+   "id": "difference-0749",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInDays"
+   ]
+  },
+  {
+   "id": "difference-0750",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "diffInHours",
+    "2026-06-15 00:00:00"
+   ]
+  },
+  {
+   "id": "difference-0751",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "secondsSinceMidnight"
+   ]
+  },
+  {
+   "id": "difference-0752",
+   "date": [
+    "2026-01-01 00:00:00",
+    "UTC"
+   ],
+   "call": [
+    "secondsUntilEndOfDay"
+   ]
+  }
+ ]
+}

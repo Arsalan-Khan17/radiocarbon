@@ -1,0 +1,61 @@
+{
+  "name": "radiocarbon",
+  "version": "0.0.0",
+  "description": "A TypeScript port of Laravel Carbon 3.x, built on the Temporal API",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./src/index.ts",
+    "./src/native.ts",
+    "./src/carbon/**",
+    "./src/parsing/construct.ts",
+    "./dist/index.js",
+    "./dist/index.cjs",
+    "./dist/native.js",
+    "./dist/native.cjs",
+    "./dist/chunk-*.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "import": "./dist/native.js",
+      "require": "./dist/native.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:engine-js-temporal": "RADIOCARBON_ENGINE=js-temporal vitest run",
+    "codegen": "node tools/codegen/generate.mjs",
+    "codegen:check": "node tools/codegen/generate.mjs --check",
+    "fixtures": "php -d date.timezone=UTC -d serialize_precision=-1 tools/fixtures/generate.php",
+    "inventory": "php tools/carbon-reference/dump-api.php > tools/carbon-reference/api-dump.json && node tools/inventory/generate-inventory.mjs",
+    "fixtures:cases": "node tools/fixtures/build-cases.mjs",
+    "check": "tsc --noEmit -p . && node tools/codegen/generate.mjs --check && vitest run"
+  },
+  "dependencies": {
+    "temporal-polyfill": "1.0.9"
+  },
+  "devDependencies": {
+    "@js-temporal/polyfill": "0.5.1",
+    "@types/node": "26.6.12",
+    "tsup": "9.0.0",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

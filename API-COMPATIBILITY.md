@@ -146,8 +146,31 @@ Equivalent family matrices for CarbonInterval and CarbonPeriod are at the top of
 | 13 | Symfony translator integration | any Symfony TranslatorInterface | TS translator with Carbon message syntax; custom translators implement a TS interface | no Symfony in JS |
 | 14 | `CarbonInterval` → `Temporal.Duration` | DateInterval allows mixed signs | `toDuration()` throws `UnsupportedOperationError` for mixed-sign intervals | Temporal.Duration requires uniform sign |
 | 15 | Float output | PHP `echo` shows 14 significant digits | JS shows shortest round-trip repr | presentation only; values compared as doubles |
+| 16 | `year()` / `month()` … without argument | sets the unit to 0 (measured) | returns the value | D-04, TECHNICAL-DECISIONS D-24 #1 |
+| 17 | `centuryOfMillennium`, `decadeOfCentury`, `diffInUTCMicros` and others | throw although documented | implemented as documented | D-24 #2, #3 |
+| 18 | `settings()` on CarbonImmutable | mutates the receiver | returns a new instance | D-24 #4 |
+| 19 | `toString()` | Carbon's method prints a JS-Date-like string | follows `__toString`/`toStringFormat`; the JS-Date-like form becomes `toJsDateString()` | D-24 #5 |
+| 20 | Timezone abbreviations with sub-minute offsets (e.g. `AMT` −03:50:40) | supported as fixed offsets | `UnsupportedOperationError` | Temporal offset zones have minute precision |
 
 ---
+
+## 5a. Implementation status (updated at the end of each milestone)
+
+**Milestone 2 (2026-12-25):** 5,972 PHP-generated fixture cases across arithmetic, parsing, creation, boundaries, rounding, calendar helpers, comparison, differences, formatting and getters/setters. **5,970 match exactly**. 2 are documented known divergences (timezone abbreviation `T` = `PKT` for identifier zones, pending WP18). Identical results on `temporal-polyfill`, `@js-temporal/polyfill` and the Node 24 flagged native build (which the probe rejects, falling back to the polyfill).
+
+| Area | Status | Not yet |
+|---|---|---|
+| Carbon / CarbonImmutable shell, mutability, copies | Implemented | macro invocation shims (M5) |
+| Creation (`now`, `parse`, `create*`, `createFromFormat`, timestamps, `make`, `instance`, `createSafe`, `createStrict`) | Implemented, fixture-verified | `createFromIsoFormat`, `createFromLocale*`, `parseFromLocale` (M4) |
+| Free-form parsing (timelib port), `modify()`, `change()` | Implemented (Partial: 215 parse cases + modify/change cases pass; the corpus does not yet cover the whole php.net grammar) | larger differential corpus (WP7b continues) |
+| Arithmetic (all 220 generated add/sub families, overflow modes, anchor day, weekdays, UTC units, `add`/`sub` forms, `plus`/`minus`) | Implemented, 2,578 cases pass | interval objects as arguments beyond ISO/Carbon strings and Temporal.Duration (M3) |
+| Boundaries, rounding (72 generated), calendar helpers (`next`/`previous`/`nthOf*`…), week functions | Implemented, 876 cases pass | — |
+| Comparisons and predicates (58 generated) incl. `is(string)` | Implemented, 602 cases pass | — |
+| `diffIn*` (Carbon 3 signed floats), `diffInUTC*`, `secondsSinceMidnight` | Implemented, 752 cases pass | `diff()`/`diffAsCarbonInterval`, filtered diffs, `diffForHumans` (M3/M4) |
+| PHP `format()` and the 25 `to*String` presets, `toArray`, `toJSON`, `toISOString` | Implemented, 214/216 (abbreviation gap) | `isoFormat`, `translatedFormat`, `calendar` (M4) |
+| Getters/setters (`get`/`set`, 151 generated xOfY/xInY, unit setters, `setUnitNoOverflow`…) | Implemented, 600 cases pass | localized names (`dayName`, `monthName`, M4) |
+| CarbonTimeZone | Constructors, types, names, offsets, transitions | abbreviation/location datasets (WP18) |
+| Factory / FactoryImmutable | Settings, creation methods with timezone injection, test clocks (scoped, async-aware) | AsyncLocalStorage propagation (WP17) |
 
 ## 6. Locale compatibility matrix (plan)
 
