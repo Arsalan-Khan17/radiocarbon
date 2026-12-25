@@ -17,7 +17,7 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M4 Localization | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
 | M5 Advanced Carbon features | **Complete — approved 2026-12-25, released as v0.5.0** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
 | M6 Compatibility and release | **Complete — approved 2026-12-25, released as v0.6.0** | 2026-12-25 | [below](#m6--compatibility-and-release-2026-12-25) |
-| M7 Hardening and 1.0.0-rc.1 | **Complete — awaiting review** (not merged, not tagged, not published) | 2026-12-25 | [below](#m7--hardening-and-100-rc1-2026-12-25) |
+| M7 Hardening and 1.0.0-rc.1 | **Complete — approved 2026-12-25, merged and tagged v1.0.0-rc.1** (not yet on npm) | 2026-12-25 | [below](#m7--hardening-and-100-rc1-2026-12-25) |
 
 ---
 
@@ -77,7 +77,7 @@ Both were measured by me in PHP 8.5.13 and in the TS build.
 
 ### Next steps (owner)
 
-1. Review, then merge `m7-hardening` to `main` and tag `v1.0.0-rc.1`.
+1. ~~Review, then merge `m7-hardening` to `main` and tag `v1.0.0-rc.1`.~~ Done 2026-12-25. CI on `main` and on the tag passed. The release workflow (run 51819604466) passed every step up to `npm publish`, which failed with `ENEEDAUTH`. That is expected: no trusted publisher can be configured until the package exists (step 2). Once step 3 is done, re-run that workflow run from the Actions tab.
 2. **First publish (by hand).** npm can only configure a trusted publisher for a package that already exists, so the first version cannot come from CI. From a clean checkout of the tag:
    `npm ci && npm run build && npm login && npm publish --tag next --access public`
    This version will have no provenance attestation.
