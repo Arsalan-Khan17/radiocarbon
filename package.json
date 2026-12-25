@@ -1,6 +1,6 @@
 {
   "name": "radiocarbon",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "A TypeScript port of Laravel Carbon 3.x, built on the Temporal API",
   "license": "MIT",
   "type": "module",

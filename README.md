@@ -10,7 +10,7 @@ CarbonImmutable.parse('2026-06-14 10:20:30').diffForHumans();           // '1 da
 CarbonImmutable.parse('2026-06-15 14:05').locale('fr').isoFormat('LLLL'); // 'lundi 15 juin 2026 14:05'
 ```
 
-> **Status: v0.5.0, pre-release.** radiocarbon is not on npm yet; install it from GitHub (see below). Progress is recorded milestone by milestone in [handoff.md](handoff.md). The API follows Carbon 3.16.1, and every behaviour that differs from PHP is listed in [API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Of 50,620 test cases whose expected output comes from real PHP Carbon, 50,478 match. The other 142 are documented one by one, and 112 of them come from differences between PHP's timezone database and the one the JavaScript engine uses. 95% of the public API members are tested against PHP ([docs/coverage.md](docs/coverage.md)).
+> **Status: v0.6.0, pre-release.** radiocarbon is not on npm yet; install it from GitHub (see below). Progress is recorded milestone by milestone in [handoff.md](handoff.md). The API follows Carbon 3.16.1, and every behaviour that differs from PHP is listed in [API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Of 50,620 test cases whose expected output comes from real PHP Carbon, 50,478 match. The other 142 are documented one by one, and 112 of them come from differences between PHP's timezone database and the one the JavaScript engine uses. 95% of the public API members are tested against PHP ([docs/coverage.md](docs/coverage.md)).
 
 The example outputs below are checked by `tests/unit/readme-examples.test.ts`. Unless stated otherwise, "now" is frozen at `2026-06-15 10:20:30` UTC.
 
@@ -44,10 +44,10 @@ radiocarbon needs Node.js 22 or later, or a modern browser or bundler. Its only 
 ### From GitHub (until the npm release)
 
 ```sh
-npm install github:Arsalan-Khan17/radiocarbon#v0.5.0
+npm install github:Arsalan-Khan17/radiocarbon#v0.6.0
 ```
 
-The package builds itself during installation (through its `prepare` script), so the first install takes a little longer. If your npm version blocks install scripts and `node_modules/radiocarbon/dist` is missing, run `npm install-scripts approve radiocarbon` (the command npm suggests), then install again. `#v0.5.0` pins the tagged release; use `#main` for the latest development version.
+The package builds itself during installation (through its `prepare` script), so the first install takes a little longer. If your npm version blocks install scripts and `node_modules/radiocarbon/dist` is missing, run `npm install-scripts approve radiocarbon` (the command npm suggests), then install again. `#v0.6.0` pins the tagged release; use `#main` for the latest development version.
 
 ### From npm (after release)
 

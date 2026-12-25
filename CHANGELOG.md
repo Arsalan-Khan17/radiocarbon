@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (Milestone 6)
+## v0.6.0 — 2026-12-25 (pre-release, not on npm)
 
 - **Compatibility:** 50,620 PHP-generated cases (50,478 identical; 142 documented by rule); 95.1% of public API members tested against PHP.
 - **Parser:** differentially tested on 4,438 inputs. Fixes to the timelib port:
