@@ -132,7 +132,7 @@ Each WP is done only when: code is in place; unit tests cover every public metho
 | WP18 tz datasets | `tools/data/extract-tz.php` → abbreviations, locations, per-country lists; optional entry points; `format('T')`, `getAbbr`, `listAbbreviations`, `getLocation`, `toRegionName` switch to dataset | WP4, WP6 | M |
 | WP8b Settings completion | instance `settings()`, deprecated static setters on default factory, `getSettings`, strict mode effects on string APIs | WP8 | S |
 
-### Milestone 6 — Compatibility and release
+### Milestone 6 — Compatibility and release — **complete 2026-12-25** (see handoff.md; npm publication pending the owner's decision)
 
 | WP | Content | Depends on | Size |
 |---|---|---|---|

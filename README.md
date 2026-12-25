@@ -10,7 +10,7 @@ CarbonImmutable.parse('2026-06-14 10:20:30').diffForHumans();           // '1 da
 CarbonImmutable.parse('2026-06-15 14:05').locale('fr').isoFormat('LLLL'); // 'lundi 15 juin 2026 14:05'
 ```
 
-> **Status: v0.5.0, pre-release.** radiocarbon is not on npm yet; install it from GitHub (see below). Progress is recorded milestone by milestone in [handoff.md](handoff.md). The API follows Carbon 3.16.1, and every behaviour that differs from PHP is listed in [API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Of 47,983 test cases whose expected output comes from real PHP Carbon, 47,869 match. The other 114 are documented: 112 come from differences between PHP's timezone database and the one the JavaScript engine uses.
+> **Status: v0.5.0, pre-release.** radiocarbon is not on npm yet; install it from GitHub (see below). Progress is recorded milestone by milestone in [handoff.md](handoff.md). The API follows Carbon 3.16.1, and every behaviour that differs from PHP is listed in [API-COMPATIBILITY.md §5](API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Of 50,620 test cases whose expected output comes from real PHP Carbon, 50,478 match. The other 142 are documented one by one, and 112 of them come from differences between PHP's timezone database and the one the JavaScript engine uses. 95% of the public API members are tested against PHP ([docs/coverage.md](docs/coverage.md)).
 
 The example outputs below are checked by `tests/unit/readme-examples.test.ts`. Unless stated otherwise, "now" is frozen at `2026-06-15 10:20:30` UTC.
 
@@ -397,7 +397,7 @@ Most code translates line by line: `$date->addDays(3)` becomes `date.addDays(3)`
 
 ```sh
 npm install
-npm run check                                   # type check, codegen check and all tests (47,983 PHP-generated cases)
+npm run check                                   # type check, codegen check and all tests (50,620 PHP-generated cases)
 npm run build                                   # dist/: ESM, CJS, .d.ts + .d.cts, locale modules, timezone data
 RADIOCARBON_ENGINE=js-temporal npx vitest run   # run the tests on @js-temporal/polyfill
 npm run check:package                           # pack, install in a clean project, smoke + type tests (needs network)
@@ -416,6 +416,7 @@ Regenerating the PHP reference data (`npm run fixtures`) needs PHP 8.2 or later 
 | [handoff.md](handoff.md) | Milestone log: status, verification, limitations, next steps |
 | [API-COMPATIBILITY.md](API-COMPATIBILITY.md) | Carbon API compatibility, known differences and implementation status |
 | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Known limitations and why they exist |
+| [docs/coverage.md](docs/coverage.md) | Which API members are tested against PHP |
 | [docs/bundle-size.md](docs/bundle-size.md), [docs/benchmarks.md](docs/benchmarks.md) | Measured bundle sizes and micro-benchmarks |
 | [examples/](examples/) | Runnable examples (JS, CommonJS, TypeScript) |
 | [docs/locales.md](docs/locales.md) | Generated locale compatibility matrix |

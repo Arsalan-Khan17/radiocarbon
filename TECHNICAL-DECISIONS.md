@@ -178,7 +178,7 @@ Covered by D-03. `endOf*` returns `.999999` in microsecond mode (default) and `.
 
 ## D-10 Free-form parsing: port PHP's documented grammar; strict and lenient modes ⚑ REVIEW (scope)
 
-**Status (Milestone 6).** Differentially tested on 4,438 inputs with PHP as the oracle: `parse` (215), `parse-corpus` (1,223, every php.net format family and their combinations), and `parse-random` (3,000 seeded combinations). All are identical. The corpus found 10 porting errors, fixed against timelib's own sources (`parse_date.re`, `tm2unixtime.c`); see handoff.md M6. Carbon's test-clock path (`mockConstructorParameters`, two-base `hasRelativeKeywords`) is ported exactly.
+**Status (Milestone 6).** Differentially tested on 4,438 inputs with PHP as the oracle: `parse` (215), `parse-corpus` (1,223, every php.net format family and their combinations), and `parse-random` (3,000 seeded combinations). All are identical. The corpora found 12 porting errors, fixed against timelib's own sources (`parse_date.re`, `tm2unixtime.c`); see handoff.md M6. Carbon's test-clock path (`mockConstructorParameters`, two-base `hasRelativeKeywords`) is ported exactly.
 
 **Context.** `parse()`, `make()`, `modify()`, `new Carbon(string)` and `CarbonInterval::createFromDateString()` rely on PHP's **timelib** parser (strtotime grammar). JS has no equivalent. `Date.parse` is implementation-defined and must not be used. **[measured]** `parse('last day of next month')` with now = 2026-01-15 10:00 → `2026-02-28 10:00:00`.
 

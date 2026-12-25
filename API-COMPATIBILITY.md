@@ -216,7 +216,11 @@ Members still missing from the inventory at the end of M4 (all implemented in M5
 | Timezone datasets: `T`/`I`, `getAbbr`, `getLocation`, `listIdentifiers`, `listAbbreviations`, `toRegionName`/`toRegionTimeZone`, `getTransitions` abbreviations | Implemented, 6,198/6,310 (112 documented database differences) | — |
 | Remaining statics/helpers: `carbonize`, `cast`, `getPaddedUnit`, `getTimeFormatByPrecision`, `getWeekStartsAt`/`EndsAt`, `startOfTime`/`endOfTime`, `getClock`, translator directories, `addResource` | Implemented | — |
 
-**Milestone 6 (2026-12-25):** **47,983 cases, 47,869 identical**; the 114 documented differences are unchanged. Two new parser areas, `parse-corpus` (1,223) and `parse-random` (3,000), are both at 100% after 10 fixes in the timelib port. The free-form parser moves from *Partial* to *differentially tested on 4,438 inputs* (D-10). Packaging is verified by `arethetypeswrong` (no problems) and a clean-install check of ESM, CommonJS and TypeScript 5/7 consumers.
+**Milestone 6 (2026-12-25):** **50,620 cases, 50,478 identical**. The 142 documented differences are explained by explicit rules (`tools/fixtures/classify-divergences.mjs`). The new rows 29–31 in §5 were found by the every-member area.
+
+- **Parser:** two new areas, `parse-corpus` (1,223) and `parse-random` (3,000), are both at 100% after 12 fixes in the timelib port. The free-form parser moves from *Partial* to *differentially tested on 4,438 inputs* (D-10).
+- **Every member:** the `members` area (2,581 generated calls) and `members-extra` (56) call every public member with arguments derived from its PHP signature. This found 9 more bugs, all fixed. **95.1% of public API members are tested against PHP** ([docs/coverage.md](docs/coverage.md)).
+- **Packaging:** verified by `arethetypeswrong` (no problems) and a clean-install check of ESM, CommonJS, a minified application bundle, and TypeScript 5/7 consumers.
 
 ## 6. Locale compatibility matrix
 

@@ -2,7 +2,7 @@
 
 The current limits of radiocarbon v0.5.0, collected from the milestone log ([handoff.md](../handoff.md)). Behaviours that differ from PHP Carbon *on purpose* are listed separately in [API-COMPATIBILITY.md §5](../API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Each entry says why the limit exists and whether it is planned to change.
 
-Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 47,869 of 47,983 fixture cases identical to PHP Carbon 3.16.1. Each of the 114 differences is documented in `tests/compatibility/known-divergences.json`.
+Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 50,478 of 50,620 fixture cases identical to PHP Carbon 3.16.1. Each of the 142 differences is explained by a rule in `tools/fixtures/classify-divergences.mjs`, which names the decision behind it. 95.1% of the public API members are called by a PHP-checked case; 2.1% by unit tests only; 2.8% (80 members, mostly ones that take callbacks or translator objects) by no test ([coverage.md](coverage.md)).
 
 ## Language and runtime limits (cannot be removed)
 

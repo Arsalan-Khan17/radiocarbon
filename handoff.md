@@ -16,7 +16,75 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M3 Advanced date functionality | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m3--advanced-date-functionality-2026-12-25) |
 | M4 Localization | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
 | M5 Advanced Carbon features | **Complete — approved 2026-12-25, released as v0.5.0** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
-| M6 Compatibility and release | In progress | — | — |
+| M6 Compatibility and release | **Complete — awaiting review** | 2026-12-25 | [below](#m6--compatibility-and-release-2026-12-25) |
+
+---
+
+## M6 — Compatibility and release (2026-12-25)
+
+Branch `m6-release` (from `main` at `v0.5.0`), pushed; CI run 51812368058 green (8 jobs).
+
+### Requests handled first
+
+- `m2-core-engine` merged into `main` (fast-forward).
+- MIT `LICENSE` and `THIRD-PARTY-NOTICES.md` added. The notices cover the Carbon and Symfony MIT texts for redistributed data, and state that IANA tz data is public domain. The copyright holder is the git identity configured in this repository.
+- Limitations consolidated in `docs/LIMITATIONS.md`.
+- Release **v0.5.0** tagged on `main`. Installing from `github:Arsalan-Khan17/radiocarbon#v0.5.0` was tested in a clean project.
+
+### What was built
+
+| Area | Files |
+|---|---|
+| Parser differential corpus | `parse-corpus` (1,223), `parse-random` (3,000) in `tools/fixtures/build-cases.mjs`; `tools/research/probe-date-parse.php` |
+| Every-member fixtures | `members` (generated from the inventory), `members-extra`; `tools/fixtures/prune-members.mjs` |
+| Documented divergences by rule | `tools/fixtures/classify-divergences.mjs`; stable input-hash keys in `runner.test.ts` |
+| Release checks | `tools/release/{check-package,bundle-size,bench,run-examples,coverage}.mjs`, `typedoc.json`, CI jobs `package` and `api-docs` |
+| Docs and examples | `examples/`, `docs/{coverage,bundle-size,benchmarks}.md`, README development section, `CHANGELOG.md` |
+| Packaging | `.d.cts` generation, nested export conditions, `typesVersions`, `keepNames`, pinned class names (`src/core/classNames.ts`), `engines` ≥ 22 |
+
+### Verification (measured on this machine and in CI)
+
+- **Fixtures:** 50,620 cases in 17 areas; **50,478 identical**. 142 documented differences are explained by explicit rules; the classifier fails on any unexplained mismatch.
+- **Coverage:** 95.1% of 2,854 public API members are called by a PHP-checked case. 2.1% are covered by unit tests only. 80 members (2.8%) have no test, mostly ones taking callbacks or translator objects (listed in `docs/coverage.md`).
+- **Unit tests:** 137, on both engines. CI matrix: Node 22/24/26 × 2 engines.
+- **`arethetypeswrong`:** no problems in any resolution mode.
+- **Package check:** ESM, CJS, a minified application bundle, and TypeScript 5 and 7 consumers, all passing; the examples run.
+- **Bundle (main entry):** 100.9 KiB gzipped without the polyfill, 119.6 KiB with it, 1.1 KiB per extra locale, 47.7 KiB for the timezone data.
+- **Benchmarks:** recorded in `docs/benchmarks.md` (i9-11900H, Node 24.21). The default engine is 10–50× faster than `@js-temporal/polyfill`.
+- **Bugs found and fixed:**
+  - **Parser:** 12 differences, found by the corpus and fixed against timelib's `parse_date.re` / `tm2unixtime.c`.
+  - **Members:** 9 found by the every-member area:
+    - `add('day')`;
+    - the `dayOfWeek(value)` setter;
+    - `getPaddedUnit` constants;
+    - the `xOfY` getters;
+    - `canBeCreatedFromFormat` with objects;
+    - `Factory.make` timezone;
+    - lazy `Factory.getTranslator`;
+    - timezone defaults ignored the test clock;
+    - the PHP-native interval error.
+  - **Packaging:** 3, caught by the release checks:
+    - CJS types missing the augmented methods;
+    - `testing.cjs` with its own factory;
+    - class names renamed by the bundler.
+- **Harness fix:** documented divergences were keyed by sequential case IDs, which shift when cases are added, so a stale ID could hide a real mismatch. They're now keyed by a stable hash of each case's input and produced by rules.
+
+### Deviations decided in M6 (D-24 #12–#14)
+
+- `toDuration()` converts date units to `Temporal.Duration`; PHP throws.
+- `Translator::getMessages()` returns flattened dot keys.
+- `CarbonPeriodImmutable::resetDateInterval()` really resets the interval; Carbon's immutable class keeps the old one.
+
+### Not done / limitations
+
+- **npm:** the package is not published. Publishing (and whether to call it 1.0) is the owner's decision.
+- **Tooling:** ESLint is not set up. Safari native Temporal and test262 runs are unverified.
+- **Untested members:** the 80 listed in `docs/coverage.md`.
+- The rest of `docs/LIMITATIONS.md` still applies.
+
+### Next (after review)
+
+Owner decisions: merge `m6-release` into `main`, tag a release (suggested `v0.6.0`, or `v1.0.0-rc.1`), and publish to npm. Then update the README's install section.
 
 ---
 
