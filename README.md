@@ -47,7 +47,7 @@ radiocarbon needs Node.js 20 or later, or a modern browser or bundler. Its only 
 npm install github:Arsalan-Khan17/radiocarbon#m2-core-engine
 ```
 
-The package builds itself during installation (through its `prepare` script), so the first install takes a little longer. Once the work is merged into `main`, the `#m2-core-engine` suffix will no longer be needed.
+The package builds itself during installation (through its `prepare` script), so the first install takes a little longer. If your npm version blocks install scripts and `node_modules/radiocarbon/dist` is missing, run `npm install-scripts approve radiocarbon` (the command npm suggests), then install again. Once the work is merged into `main`, the `#m2-core-engine` suffix will no longer be needed.
 
 ### From npm (after release)
 
