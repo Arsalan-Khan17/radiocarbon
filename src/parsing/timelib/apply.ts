@@ -6,8 +6,9 @@
  * timelib_update_ts order: do_adjust_special_early → do_adjust_relative (weekday, normalise,
  * add relative, first/last day of, normalise) → do_adjust_special (weekday counting) → local→UTC.
  */
+import { CarbonTimeZone } from '../../timezone/CarbonTimeZone.js';
+import { T } from '../../engine/index.js';
 import { InvalidFormatError } from '../../errors/index.js';
-import type { CarbonTimeZone } from '../../timezone/CarbonTimeZone.js';
 import { dayOfWeek, daysFromCivil, civilFromDays, normalizeFields } from '../../core/calendar.js';
 import { fromWall, wallOf, type Zdt } from '../../core/wall.js';
 import {
@@ -95,6 +96,15 @@ function updateFields(f: F, t: TimelibTime): void {
       r.m = 0;
     }
   }
+  // timelib applies "first/last day of" here AND again at the end of do_adjust_relative (tm2unixtime.c).
+  // The early pass sets the day before normalising (last day of february from the 31st → Feb 28), and
+  // the second pass counts again after a weekday adjustment ("last day of sat 13 jun 26" → July 31).
+  if (r.firstLastDayOf === 1) {
+    f.d = 1;
+  } else if (r.firstLastDayOf === 2) {
+    f.d = 0;
+    f.m++;
+  }
   normalize(f);
   // do_adjust_relative
   if (r.haveWeekdayRelative) adjustForWeekday(f, t);
@@ -156,8 +166,9 @@ export function constructFromString(input: string, defaultTz: CarbonTimeZone, no
     h: isSet(t.h) ? t.h : now.hour,
     i: isSet(t.i) ? t.i : now.minute,
     s: isSet(t.s) ? t.s : now.second,
-    // timelib_fill_holes: unset µs come from now; HAVE_TIME/UNHAVE_TIME macros set 0 explicitly
-    us: isSet(t.us) ? t.us : now.microsecond,
+    // timelib_fill_holes: µs come from now only when no date or time field was parsed at all
+    // (measured: "0408", "2008-06-30 t0408" → .000000; "+1 day" → now's µs)
+    us: isSet(t.us) ? t.us : [t.y, t.m, t.d, t.h, t.i, t.s].some(isSet) ? 0 : now.microsecond,
   };
   updateFields(f, t);
   const zdt = fromWall({ year: f.y, month: f.m, day: f.d, hour: f.h, minute: f.i, second: f.s, microsecond: f.us }, tz);
@@ -195,10 +206,27 @@ export function modifyWithString(base: Zdt, baseTz: CarbonTimeZone, input: strin
   return { zdt: fromWall({ year: f.y, month: f.m, day: f.d, hour: f.h, minute: f.i, second: f.s, microsecond: f.us }, tz), tz };
 }
 
-/** Carbon hasRelativeKeywords() helper: does the string contain relative parts? */
-export function scanHasRelative(input: string): boolean {
+/**
+ * Carbon hasRelativeKeywords(): false for an empty or unparsable string (strtotime() === false); otherwise
+ * whether the string gives different instants when applied with modify() to two different base dates
+ * (2000-01-01T00:00:00Z and 2001-12-25T00:00:00Z). A time without a date, or a date without a year,
+ * therefore counts as relative.
+ */
+export function hasRelativeKeywords(input: string | null | undefined): boolean {
+  if (!input) return false;
   const t = scan(input);
-  return t.haveRelative;
+  if (t.errors.length) return false;
+  const utc = new CarbonTimeZone('UTC');
+  try {
+    const a = modifyWithString(T().Instant.from('2000-01-01T00:00:00Z').toZonedDateTimeISO('UTC'), utc, input).zdt;
+    const b = modifyWithString(T().Instant.from('2001-12-25T00:00:00Z').toZonedDateTimeISO('UTC'), utc, input).zdt;
+    return a.epochNanoseconds !== b.epochNanoseconds;
+  } catch {
+    return false;
+  }
 }
+
+/** @deprecated internal name kept for callers: see hasRelativeKeywords(). */
+export const scanHasRelative = hasRelativeKeywords;
 
 export { scan };

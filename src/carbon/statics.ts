@@ -14,7 +14,7 @@ import { Month } from '../enums/index.js';
 import { createFromFormat as parseFromFormat, type LastErrors } from '../parsing/fromFormat.js';
 import { constructFrom, nowFor, hasMockedNow, isDateObject, toZdt, tzOf, zdtFromTimestamp, integerAndDecimalParts } from '../parsing/construct.js';
 import { fromEpochNs, wallOf, type Zdt } from '../core/wall.js';
-import { scanHasRelative } from '../parsing/timelib/apply.js';
+import { hasRelativeKeywords } from '../parsing/timelib/apply.js';
 import { hasFormat, hasFormatWithModifiers } from '../parsing/hasFormat.js';
 import * as L from './localeStatics.js';
 import { mixinMacros, macroContext, type MacroFunction } from '../macros/core.js';
@@ -400,18 +400,9 @@ export abstract class CarbonStatics extends CarbonBaseWithConstants {
     return isModifiableUnit(unit);
   }
 
-  /** Carbon hasRelativeKeywords(): whether the time string contains relative parts. */
+  /** Carbon hasRelativeKeywords(): whether the string's result depends on the base date (see the timelib port). */
   static hasRelativeKeywords(time: string | null): boolean {
-    if (!time || time.trim() === '') return false;
-    if (/^\d{4}-\d{2}-\d{2}(\s|T|$)/.test(time.trim())) {
-      // Carbon fast path: an ISO date never has relative keywords unless followed by text
-      return scanHasRelative(time);
-    }
-    try {
-      return scanHasRelative(time);
-    } catch {
-      return false;
-    }
+    return hasRelativeKeywords(time);
   }
 
   /** Carbon getTimeFormatByPrecision(): 'H:i', 'H:i:s', 'H:i:s.v' or 'H:i:s.u'. */

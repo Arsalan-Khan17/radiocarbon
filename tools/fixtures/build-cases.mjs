@@ -101,6 +101,85 @@ function area(name, defaults = {}) {
   }
 }
 
+// ---------------------------------------------------------------- parse corpus (M6, WP19): php.net "Supported Date and Time Formats"
+{
+  const pc = area('parse-corpus');
+  const times = [
+    '4 am', '4A.M.', '4 a.m.', '4:08 am', '4:08:37 am', '4:08:37.81412 pm', '12am', '12:00 am', '12 pm', '12:30 p.m.', '11pm',
+    '04:08', '04.08', '0408', '04:08:37', '04.08.37', '040837', '04:08:37.81412', '04.08.37.81412', 't0408', 'T04:08:37', 'T040837',
+    '24:00', '23:59:59', '23:59:60', '00:00', '4:08 GMT+2', '04:08 +05:30', '04:08:37 -0330', '04:08 CEST', '04:08 Europe/Amsterdam',
+    'T04:08:37+0200', '04:08:37Z', '04:08 pst', '13:00 America/New_York', '4pm UTC', '04:08:37.5+01:00',
+  ];
+  const dates = [
+    '12/22/78', '1/17/2006', '1/17', '2008-06-30', '08-06-30', '2008/06/30', '2008-6-30', '78-12-22', '1978-12-22', '30-6-2008',
+    '22.12.1978', '30.6.08', '30-June 2008', '22DEC78', '22 dec 1978', '30 June 2008', '1 jul', '17th Jan', 'June 2008', 'Jun 2008',
+    '2008 June', 'June 30th, 2008', 'Jun 30, 2008', 'June-30-2008', 'Dec 22 78', '1978-Dec-22', 'December 22, 1978', '22-Dec-1978',
+    'Dec 22nd 1978', 'Dec. 22 1978', 'Sept 22', 'June', '2008', 'XII 22 1978', 'IV-3-2026', '20080701', '2008-6', '2008-W27', '2008W27',
+    '2008-W27-3', '2008W273', '2008.197', '1 Jan 2000', 'Feb 29 2024', 'Feb 29 2023', '2026-02-30', '2026-04-31', '0001-01-01',
+    '9999-12-31', '69-01-01', '70-01-01', '00-01-01', '1st January', '2nd feb', '3rd march 2026', '22nd', 'Saturday 13 June 2026',
+    'Sat, 13 Jun 2026', 'sat 13 jun 26', '2026-06-13T', '13-Jun-2026', 'jUnE 13 2026', 'MAR 1 2026',
+  ];
+  const compound = [
+    '20080701T22:38:07', '20080701t223807', '2008-07-01T22:35:17.02', '2008-07-01T22:35:17.03+08:00', '@1215282385', '@1215282385.4',
+    '@-1215282385', '10/Oct/2000:13:55:36 -0700', '2008:08:07 18:11:31', '2008-08-07 18:11:31', '2008.197', '2008-7-1T9:3:37',
+    '2008-07-01T22:35:17Z', '2008-07-01 22:35:17.123456 Asia/Karachi', 'Mon, 15 Aug 2005 15:52:01 +0000', 'Monday, 15-Aug-05 15:52:01 UTC',
+    '2005-08-15T15:52:01+00:00', 'Mon, 15 Aug 05 15:52:01 +0000', 'Mon Aug 15 15:52:01 2005', 'Mon Aug 15 2005 15:52:01 GMT+0000',
+    '2026-06-15T10:20:30.123456789Z', '2026-06-15 10:20:30,5', '2026-06-15T10:20:30.5-03:30',
+  ];
+  const relative = [
+    'yesterday', 'midnight', 'today', 'now', 'noon', 'tomorrow', 'back of 7pm', 'back of 15', 'front of 7', 'front of 23',
+    'first day of', 'last day of', 'first day of next month', 'last day of next month', 'first day of last year', 'last day of february',
+    '+1 week', '+5 weeks', '12 days ago', '-1 day', '+1 week 2 days 4 hours 2 seconds', '-2 weeks 3 days', '+1 week -2 days',
+    'next Thursday', 'last Monday', 'this friday', 'previous sunday', 'first sat of July 2008', 'third monday of next month',
+    'last friday of this month', 'Monday next week', 'sunday this week', '+2 weekdays', '-5 weekdays', '+0 weekdays', 'saturday', 'sat',
+    'Sat 3pm', 'next month', 'last year', 'this year', 'next week', 'previous week', 'eighth sunday', 'twelfth day', '+1 fortnight',
+    '+1 forthnight', '+30 sec', '+30 secs', '+3 min', '+3 mins', '-90 minutes', '+2 hour', '+500 msec', '+500 ms', '+250 milliseconds',
+    '+10 usec', '+10 µs', '+10 microseconds', '+1 month -1 day', '1 year ago', '2 years ago 3 months', 'tomorrow noon', 'yesterday 14:00',
+    'midnight +1 hour', 'noon tomorrow', 'today 23:59:59', 'first monday of january', 'last day of', 'ago', '+1', 'next', 'week',
+    'next weekday', 'last weekday', 'weekday', 'weekdays', 'a week ago', 'an hour ago',
+  ];
+  const invalid = ['2026-13-01', '2026-00-10', 'Feb 30 2026 25:00', '31/12/2026', 'blah', '10:60', '24:01', '1234567', '++1 day', '2026-06-15 10:20 PM 10', '@', 'next nothing'];
+  const seen = new Set();
+  const add = (s, tz = null) => {
+    const key = `${s}|${tz}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    pc({ date: [s, tz], call: ['format', 'Y-m-d H:i:s.u e'] });
+  };
+  for (const s of [...times, ...dates, ...compound, ...relative, ...invalid]) {
+    add(s);
+    add(s, 'America/New_York');
+  }
+  // date × time combinations (every date with a rotating subset of times)
+  dates.forEach((d, i) => {
+    for (let k = 0; k < 5; k++) {
+      const t = times[(i * 5 + k) % times.length];
+      add(`${d} ${t}`);
+      if (k === 0) add(`${t} ${d}`);
+    }
+  });
+  // date + relative and relative + time
+  dates.forEach((d, i) => {
+    add(`${d} ${relative[(i * 3) % relative.length]}`);
+    add(`${relative[(i * 7) % relative.length]} ${d}`);
+  });
+  relative.forEach((r, i) => add(`${r} ${times[i % times.length]}`));
+  // timezone suffixes on full timestamps
+  for (const tz of ['UTC', 'Z', '+05:00', '-0330', 'PKT', 'EST', 'CEST', 'Asia/Karachi', 'America/Argentina/Buenos_Aires', 'GMT', 'gmt+1', 'UTC+05:30']) {
+    add(`2026-06-15 10:20:30 ${tz}`);
+    add(`2026-06-15 10:20:30 ${tz}`, 'Asia/Tokyo');
+  }
+  // the same set again from a different "now" (month end, leap year, DST day)
+  for (const now of ['2024-02-29 23:59:59.999999', '2026-03-08 01:59:59', '2026-12-31 12:00:00']) {
+    for (const s of [...relative.slice(0, 60), 'next month', 'last day of next month', 'first day of +1 month', '+1 month', '-1 month', 'tomorrow', 'noon', '02:30']) {
+      const key = `${s}|now:${now}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      pc({ testNow: now, date: [s, 'America/New_York'], call: ['format', 'Y-m-d H:i:s.u e'] });
+    }
+  }
+}
+
 // ---------------------------------------------------------------- creation / fromFormat
 {
   const c = area('creation');

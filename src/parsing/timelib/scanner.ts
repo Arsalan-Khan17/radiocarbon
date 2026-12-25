@@ -96,7 +96,7 @@ const secondlz = '(?:60|[0-5][0-9])';
 const meridian = '(?:[AaPp]\\.?[Mm]\\.?)(?=[\\t ]|$)';
 // longest alternative first: JS alternation is first-match, re2c is longest-match
 const tz = `(?:[A-Z][a-z]+(?:[_/-][A-Za-z]+)+|\\(?[A-Za-z]{1,6}\\)?)`;
-const tzcorrection = `(?:${ci('gmt')})?[+-]${hour24}:?(?:${minute})?(?::?[0-5][0-9])?`;
+const tzcorrection = `(?:GMT)?[+-]${hour24}:?(?:${minute})?(?::?[0-5][0-9])?`; // "GMT" is case-sensitive in timelib
 const daysuf = alt('st', 'nd', 'rd', 'th');
 const month = '(?:1[0-2]|0?[0-9])';
 const day = `(?:3[01]|[0-2]?[0-9])${daysuf}?`;
@@ -150,7 +150,7 @@ const pointeddate2 = `${day}[.\\t]${month}\\.${year2}`;
 const datefull = `${day}[ \\t.-]*${monthtext}[ \\t.-]*${year}`;
 const datenoday = `${monthtext}[ .\\t-]*${year4}`;
 const datenodayrev = `${year4}[ .\\t-]*${monthtext}`;
-const datetextual = `${monthtext}[ .\\t-]*${day}[,.stndrh\\t ]*${year}`;
+const datetextual = `${monthtext}[ .\\t-]*${day}[,.stndrh\\t ]+${year}`;
 const datenoyear = `${monthtext}[ .\\t-]*${day}(?:[,.stndrh\\t ]+|$)`;
 const datenoyearrev = `${day}[ .\\t-]*${monthtext}`;
 const datenocolon = `${year4}${monthlz}${daylz}`;
@@ -186,7 +186,7 @@ const reltextnumber = alt(...RELTEXTNUMBER.map(ci));
 const reltexttext = alt(...RELTEXTTEXT.map(ci));
 // longest first: JS alternation takes the first alternative that matches, re2c the longest
 const RELUNITWORDS = ['millisecond', 'microsecond', 'fortnight', 'forthnight', 'minute', 'second', 'month', 'hour', 'msec', 'µsec', 'usec', 'year', 'day', 'sec', 'min'];
-const reltextunit = alt(ci('ms'), 'µs', `${alt(...RELUNITWORDS.map(ci))}[sS]?`, ci('weeks'), daytext);
+const reltextunit = alt(`${alt(...RELUNITWORDS.map(ci))}[sS]?`, ci('weeks'), ci('ms'), 'µs', daytext);
 const relnumber = '[+-]*[ \\t]*[0-9]{1,13}';
 const relative = `${relnumber}(?:${space})?(?:${reltextunit}|${ci('week')})`;
 const relativetext = `${alt(reltextnumber, reltexttext)}${space}${reltextunit}`;
@@ -441,7 +441,7 @@ function haveTz(t: TimelibTime, pos: number, ch: string): boolean {
  */
 function parseZone(c: Cursor, t: TimelibTime): CarbonTimeZone | null {
   while (c.ch === ' ' || c.ch === '\t' || c.ch === '(') c.p++;
-  if (/^GMT[+-]/i.test(c.s.slice(c.p, c.p + 4))) c.p += 3;
+  if (/^GMT[+-]/.test(c.s.slice(c.p, c.p + 4))) c.p += 3;
   const start = c.p;
   if (c.ch === '+' || c.ch === '-') {
     const m = /^([+-])(\d{1,2})(?::?(\d{2}))?(?::?(\d{2}))?/.exec(c.s.slice(c.p));
@@ -475,6 +475,13 @@ function parseZone(c: Cursor, t: TimelibTime): CarbonTimeZone | null {
 }
 
 function zoneAction(c: Cursor, t: TimelibTime, pos: number): void {
+  // TIMELIB_HAVE_TZ runs first: a second zone is a warning and its text is skipped without a lookup
+  // (a third one is an error); measured: "a week ago" → zone "A", "week" ignored
+  if (t.haveZone) {
+    haveTz(t, pos, c.s[pos] ?? '');
+    c.p = c.s.length; // the cursor is bounded by the matched token
+    return;
+  }
   const z = parseZone(c, t);
   if (haveTz(t, pos, c.s[pos] ?? '') && z) t.zone = z;
 }
@@ -611,7 +618,8 @@ const time24Action: Action = (c, t, text, p) => {
 rule('timeshort24', timeshort24, time24Action);
 rule('timelong24', timelong24, time24Action);
 rule('iso8601long', iso8601long, time24Action);
-rule('iso8601normtz', iso8601normtz, time24Action);
+// iso8601normtz is not a rule of its own: timelib comments it out of the time rule (parse_date.re);
+// it only takes part in dateshortwithtimelongtz
 
 rule('gnunocolon', gnunocolon, (c, t, _x, p) => {
   if (c.ch === 't' || c.ch === 'T') c.p++;
@@ -975,3 +983,14 @@ export function scan(input: string): TimelibTime {
 
 /** For diagnostics/tests: names of the rules, in priority order. */
 export const RULE_NAMES = rules.map((r) => r.name);
+
+/** For diagnostics/tests: every rule matching at `position`, with the matched text (longest wins). */
+export function matchesAt(input: string, position = 0): Array<[string, string]> {
+  const out: Array<[string, string]> = [];
+  for (const r of rules) {
+    r.re.lastIndex = position;
+    const m = r.re.exec(input);
+    if (m) out.push([r.name, m[0]]);
+  }
+  return out.sort((a, b) => b[1].length - a[1].length);
+}

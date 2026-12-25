@@ -13,7 +13,7 @@ import { FactoryImmutable } from '../factory/Factory.js';
 import { CarbonTimeZone, type TimeZoneInput } from '../timezone/CarbonTimeZone.js';
 import { fromWall, wallOf, fromEpochNs, type Zdt } from '../core/wall.js';
 import { Month, WeekDay } from '../enums/index.js';
-import { constructFromString } from './timelib/apply.js';
+import { constructFromString, hasRelativeKeywords, modifyWithString } from './timelib/apply.js';
 import { CarbonBase, _installConstructFrom, type CarbonClass } from '../carbon/CarbonBase.js';
 
 /** Truncates a ZonedDateTime to microseconds (PHP precision). */
@@ -156,6 +156,17 @@ export function constructFrom(
   }
 
   const str = input === null || input === undefined ? 'now' : String(input);
+  const isNow = str === '' || str === 'now';
+  // Carbon mockConstructorParameters(): with a test clock, "now" and relative strings are applied to the
+  // mocked now with modify() and re-read as "Y-m-d H:i:s.u" in the target timezone (a timezone written in
+  // the string is therefore not kept), exactly as Carbon does.
+  if (hasMockedNow() && (isNow || hasRelativeKeywords(str))) {
+    const targetTz = tz ?? defaultTimezoneObject();
+    let mock = nowFor(targetTz);
+    if (!isNow) mock = modifyWithString(mock, targetTz, str).zdt;
+    const w = wallOf(mock);
+    return { _z: fromWall({ ...w, nanosecond: 0 }, targetTz), _tz: targetTz, _local: EMPTY_LOCAL };
+  }
   const outcome = constructFromString(str === '' ? 'now' : str, tz ?? defaultTimezoneObject(), nowFor);
   tz = outcome.tz;
   return { _z: outcome.zdt, _tz: tz, _local: EMPTY_LOCAL };
