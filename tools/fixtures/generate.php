@@ -56,6 +56,11 @@ function decodeArg(mixed $arg, string $dateClass): mixed
         if (array_key_exists('$interval', $arg)) {
             return CarbonInterval::make($arg['$interval']);
         }
+        if (array_key_exists('$intervalStatic', $arg)) {
+            $call = $arg['$intervalStatic'];
+            $method = array_shift($call);
+            return CarbonInterval::$method(...$call);
+        }
         if (array_key_exists('$tz', $arg)) {
             return new CarbonTimeZone($arg['$tz']);
         }
@@ -119,14 +124,25 @@ function runCase(array $case, array $defaults): array
 
     $factory = FactoryImmutable::getDefaultInstance();
     $testNow = $case['testNow'] ?? $defaults['testNow'] ?? null;
-    $fqcn::setTestNow($testNow === null ? null : \Carbon\CarbonImmutable::parse($testNow, 'UTC'));
+    \Carbon\CarbonImmutable::setTestNow($testNow === null ? null : \Carbon\CarbonImmutable::parse($testNow, 'UTC'));
 
     $locale = $case['locale'] ?? $defaults['locale'] ?? 'en';
     \Carbon\Carbon::setLocale($locale);
 
     $out = ['id' => $case['id']];
     try {
-        if (isset($case['static'])) {
+        if (isset($case['receiver'])) {
+            // static constructor, then chain (e.g. ["make", "P1D"] on CarbonInterval)
+            $call = $case['receiver'];
+            $method = array_shift($call);
+            $receiver = $fqcn::$method(...array_map(fn ($a) => decodeArg($a, $cls), $call));
+            $result = $receiver;
+            $chain = $case['chain'] ?? (isset($case['call']) ? [$case['call']] : []);
+            foreach ($chain as $call) {
+                $method = array_shift($call);
+                $result = $result->$method(...array_map(fn ($a) => decodeArg($a, 'CarbonImmutable'), $call));
+            }
+        } elseif (isset($case['static'])) {
             $call = $case['static'];
             $method = array_shift($call);
             $result = $fqcn::$method(...array_map(fn ($a) => decodeArg($a, $cls), $call));
@@ -152,7 +168,7 @@ function runCase(array $case, array $defaults): array
     } catch (Throwable $e) {
         $out['expectedError'] = ['class' => (new ReflectionClass($e))->getShortName(), 'message' => $e->getMessage()];
     } finally {
-        $fqcn::setTestNow(null);
+        \Carbon\CarbonImmutable::setTestNow(null);
     }
     return $out;
 }

@@ -263,6 +263,129 @@ function area(name, defaults = {}) {
   }
 }
 
+// ---------------------------------------------------------------- interval (M3)
+{
+  const iv = area('interval');
+  // diff()
+  const pairs = [
+    ['2023-01-31', '2023-02-28'], ['2023-01-31', '2023-03-01'], ['2024-01-31', '2024-03-01'], ['2023-03-31', '2023-04-30'], ['2023-05-31', '2023-03-01'],
+    ['2023-03-01', '2023-01-31'], ['2023-12-31 23:00', '2024-01-01 01:30'], ['2024-02-29', '2025-02-28'], ['2023-01-15 10:00', '2023-03-10 09:00'],
+    ['2026-03-07 12:00', '2026-03-08 12:00'], ['2026-03-08 01:30', '2026-03-08 03:30'], ['2026-10-31 12:00', '2026-11-01 12:00'], ['2026-03-07 23:00', '2026-03-08 03:00'],
+    ['2026-11-01 00:30', '2026-11-02 00:15'], ['2026-03-06 03:30', '2026-03-08 03:00'], ['2000-01-01 00:00:00.5', '2026-06-15 10:20:30.25'], ['2026-06-15 10:20:30.75', '2026-06-15 10:20:30.25'],
+    ['2026-03-29 00:30', '2026-03-29 03:30'], ['2026-10-25 00:30', '2026-10-25 02:30'], ['2026-04-05 01:00', '2026-04-05 04:00'], ['2026-10-04 01:00', '2026-10-04 04:00'],
+  ];
+  for (const [a, b] of pairs) {
+    for (const tz of ['UTC', 'America/New_York', 'Europe/London', 'Australia/Sydney']) {
+      iv({ date: [a, tz], call: ['diff', { $date: b, tz }] });
+      iv({ date: [b, tz], call: ['diff', { $date: a, tz }] });
+      iv({ date: [a, tz], call: ['diff', { $date: b, tz }, true] });
+    }
+    iv({ date: [a, 'UTC'], call: ['diff', { $date: b, tz: 'Asia/Karachi' }] });
+    iv({ date: [a, 'America/New_York'], chain: [['diff', { $date: b, tz: 'America/New_York' }], ['format', '%R %y %Y %m %M %d %D %a %h %H %i %I %s %S %f %F %r %%']] });
+    iv({ date: [a, 'UTC'], chain: [['diff', { $date: b, tz: 'UTC' }], ['get', 'totalDays']] });
+    iv({ date: [a, 'UTC'], chain: [['diff', { $date: b, tz: 'UTC' }, false, ['y', 'm']], ['spec']] });
+  }
+  // constructors
+  for (const args of [[1, 2, 3, 4, 5, 6, 7, 8], [0], [1.5], [0, 0, 1.5], [0, 0, 0, 2.25], [-1, 2], [0, -3], [0, 0, 0, -10, 5], [null, null, null, null, 25], [0, 0, 0, 0, 0, 0, 0, 1500000], [0, 0, 0, 0, 0, 0, 90.5]]) {
+    iv({ class: 'CarbonInterval', static: ['create', ...args] });
+  }
+  for (const spec of ['P1Y2M3DT4H5M6S', 'PT36H', 'P2W', 'P1W3D', 'PT0S', 'P1.5Y', 'PT1.5S', 'PT1.123456S', '-P1D', 'P-1D', 'PT90M']) iv({ class: 'CarbonInterval', static: ['create', spec] });
+  for (const s2 of ['1 day', '2 hours 30 minutes', '1.5 days', '3w 2d', '1y 2mo 3w 4d 5h 6m 7s 8ms 9µs', '1 decade', '2 centuries', '1 quarter', '0.5 hour', '-2 days 3 hours', '1 millennium']) {
+    iv({ class: 'CarbonInterval', static: ['fromString', s2] });
+    iv({ class: 'CarbonInterval', static: ['make', s2] });
+  }
+  for (const m of ['P1D', 'day', 'days', '3 days', 'PT5M', 'week', 'next monday', '+1 week 2 days']) iv({ class: 'CarbonInterval', static: ['make', m] });
+  for (const s2 of ['3 days 4 hours', '+1 week', '1 year, 2 months and 3 days', '2 weeks ago', '-5 minutes']) iv({ class: 'CarbonInterval', static: ['createFromDateString', s2] });
+  for (const [f, v] of [['H:i:s', '12:34:56'], ['y-m-d', '1-2-3'], ['d \\d\\a\\y\\s', '5 days'], ['H:i:s.u', '01:02:03.5'], ['H:i:s.v', '01:02:03.25'], ['W', '3'], ['h:i', '1:']]) iv({ class: 'CarbonInterval', static: ['createFromFormat', f, v] });
+  for (const u of ['years', 'year', 'months', 'weeks', 'week', 'days', 'day', 'dayz', 'hours', 'minutes', 'seconds', 'milliseconds', 'microseconds', 'daysExcludeWeeks', 'dayzExcludeWeeks']) {
+    iv({ class: 'CarbonInterval', static: [u, 3] });
+    iv({ class: 'CarbonInterval', static: [u] });
+  }
+  // operations on intervals
+  const R = (spec) => ['make', spec];
+  const ops = [
+    ['add', '2 days'], ['add', 3, 'hours'], ['add', { $interval: 'PT30M' }], ['sub', '1 day'], ['sub', 2, 'days'], ['addHours', 30], ['subMinutes', 90], ['addDays', -10],
+    ['times', 3], ['times', 1.5], ['times', -2], ['multiply', 1.5], ['multiply', 2.75], ['divide', 2], ['divide', 3], ['shares', 4],
+    ['cascade'], ['invert'], ['abs', true], ['spec'], ['spec', true], ['spec', false, true], ['toArray'], ['getNonZeroValues'], ['getValuesSequence'], ['isEmpty'], ['hasNegativeValues'], ['hasPositiveValues'],
+    ['get', 'totalHours'], ['get', 'totalDays'], ['get', 'totalWeeks'], ['get', 'totalMonths'], ['get', 'totalYears'], ['get', 'totalSeconds'], ['get', 'totalMicroseconds'], ['get', 'weeks'], ['get', 'dayz'], ['get', 'daysExcludeWeeks'], ['get', 'milliseconds'], ['get', 'microExcludeMilli'],
+    ['total', 'minutes'], ['format', '%d days %h hours %i min'], ['roundHour'], ['floorDay'], ['ceilMinute', 15], ['round', '1 day'], ['floor', 'hour'], ['ceil', '30 minutes'], ['roundUnit', 'week'],
+    ['eq', { $interval: 'P1DT12H' }], ['gt', { $interval: 'P1D' }], ['lt', { $interval: 'PT1H' }], ['compare', { $interval: 'P1D' }], ['between', { $interval: 'PT1H' }, { $interval: 'P3D' }], ['weeksAndDays', 2, 3],
+    ['set', 'hours', 10], ['set', { years: 1, months: 2 }], ['hours', 7], ['minutes', -5], ['addSeconds', 75], ['subMonths', 1], ['plus', 0, 0, 1, 2], ['minus', 0, 0, 0, 1, 1],
+  ];
+  for (const spec of ['P1DT12H', 'P1Y2M3DT4H5M6S', 'PT90M', 'P10D', 'PT36H', '-P2DT3H']) {
+    for (const op of ops) iv({ class: 'CarbonInterval', receiver: R(spec), call: op });
+  }
+  iv({ class: 'CarbonInterval', receiver: ['make', '2 days'], chain: [['add', '-3 days'], ['spec', false, true]] });
+  iv({ class: 'CarbonInterval', receiver: ['make', '1 hour'], chain: [['times', 0.5], ['cascade']] });
+  iv({ class: 'CarbonInterval', receiver: ['create', 0, 0, 0, 0, 25, 70, 70], call: ['cascade'] });
+  iv({ class: 'CarbonInterval', receiver: ['create', 0, 0, 0, 1, -3], call: ['cascade'] });
+  // date + interval
+  for (const date of ['2024-01-31 12:00:00', '2026-03-07 12:00:00', '2026-06-15 10:20:30.5']) {
+    for (const ivArg of ['P1M', 'PT24H', 'P1D', 'P1Y2M3DT4H5M6S', '-P1D', 'PT1.5S']) {
+      iv({ date: [date, 'America/New_York'], call: ['add', { $interval: ivArg }] });
+      iv({ date: [date, 'America/New_York'], call: ['sub', { $interval: ivArg }] });
+      iv({ date: [date, 'America/New_York'], call: ['add', { $interval: ivArg }, 3] });
+    }
+    for (const st of [['monthNoOverflow'], ['yearNoOverflow'], ['monthWithAnchorDay', 31], ['yearWithAnchorDay', 15]]) {
+      iv({ date: [date, 'UTC'], call: ['add', { $intervalStatic: st }] });
+      iv({ date: [date, 'UTC'], call: ['sub', { $intervalStatic: st }, 2] });
+    }
+  }
+}
+
+// ---------------------------------------------------------------- period (M3)
+{
+  const pd = area('period');
+  const creates = [
+    ['2026-01-01', '2026-01-10'], ['2026-01-01', '2026-01-10', '2 days'], ['2026-01-01', '3 days', '2026-01-20'], ['2026-01-10', '2026-01-01'],
+    ['2026-01-01', 5], ['2026-01-01', 'P1W', '2026-02-15'], ['R4/2026-01-01T00:00:00Z/P1D'], ['2026-01-01/P1W/2026-02-01'], ['R3/2026-01-01T10:00:00+05:00/PT6H'],
+    ['2026-03-07 12:00:00', 'PT12H', '2026-03-09 12:00:00'], ['2026-01-01', '2026-01-10', 1], ['2026-01-01', '2026-01-10', 8], ['2026-01-01', '2026-01-10', 9],
+    ['2026-01-31', '1 month', '2026-06-30'], ['2026-01-01 22:00', 'PT90M', '2026-01-02 03:00'], ['2026-01-01', '1 day', 0],
+  ];
+  for (const cls of ['CarbonPeriod', 'CarbonPeriodImmutable']) {
+    for (const c of creates) {
+      pd({ class: cls, receiver: ['create', ...c], call: ['toArray'] });
+      pd({ class: cls, receiver: ['create', ...c], call: ['count'] });
+      pd({ class: cls, receiver: ['create', ...c], call: ['toIso8601String'] });
+    }
+    for (const c of creates.slice(0, 9)) {
+      for (const call of [['first'], ['last'], ['getStartDate'], ['getEndDate'], ['getIncludedStartDate'], ['getIncludedEndDate'], ['calculateEnd'], ['getRecurrences'], ['getOptions'], ['isStartIncluded'], ['isEndExcluded'], ['contains', { $date: '2026-01-05', tz: 'UTC' }], ['startsBefore', { $date: '2026-01-02', tz: 'UTC' }], ['endsAfterOrAt', { $date: '2026-01-10', tz: 'UTC' }], ['isStarted'], ['isEnded'], ['isInProgress'], ['overlaps', '2026-01-05', '2026-01-20'], ['follows', '2025-12-20', '2025-12-31'], ['isConsecutiveWith', '2026-01-11', '2026-01-15'], ['eq', '2026-01-01', '2026-01-10'], ['spec']]) {
+        pd({ class: cls, receiver: ['create', ...c], call });
+      }
+    }
+    for (const chain of [
+      [['every', '3 days'], ['toArray']], [['excludeStartDate'], ['toArray']], [['excludeEndDate'], ['toArray']], [['excludeStartDate'], ['excludeEndDate'], ['count']],
+      [['filter', 'isWeekday'], ['toArray']], [['filter', 'isWeekend'], ['count']], [['setRecurrences', 3], ['toArray']], [['invert'], ['toArray']], [['setDateInterval', 'PT36H'], ['toArray']],
+      [['days', 2], ['toArray']], [['hours', 12], ['count']], [['setEndDate', '2026-01-04'], ['toArray']], [['setStartDate', '2026-01-08'], ['toArray']], [['setTimezone', 'Asia/Karachi'], ['toArray']],
+      [['shiftTimezone', 'Asia/Karachi'], ['toArray']], [['roundDay'], ['toArray']], [['until', '2026-01-03'], ['toArray']], [['since', '2026-01-07'], ['toArray']], [['times', 2], ['toArray']],
+      [['skip', 3]], [['toggleOptions', 8], ['getOptions']], [['resetFilters'], ['count']], [['getDateInterval']],
+    ]) {
+      pd({ class: cls, receiver: ['create', '2026-01-01', '2026-01-10'], chain });
+    }
+    for (const [m, args] of [['monthly', ['2024-01-31', null, 4]], ['monthly', ['2024-01-31', null, 4, null, { $enum: 'OverflowMode::NoOverflow' }]], ['monthly', ['2024-01-31', null, 4, null, { $enum: 'OverflowMode::Overflow' }]], ['quarterly', ['2024-01-31', null, 5]], ['yearly', ['2024-02-29', null, 4]], ['yearly', ['2024-02-29', '2028-03-01']]]) {
+      pd({ class: cls, receiver: [m, ...args], call: ['toArray'] });
+    }
+    pd({ class: cls, receiver: ['create', '2026-01-01'], call: ['toArray'] });
+    pd({ class: cls, receiver: ['create', 'P1D', '2026-01-01'], call: ['first'] });
+    pd({ class: cls, receiver: ['since', '2026-01-01'], chain: [['until', '2026-01-03'], ['toArray']] });
+    pd({ class: cls, receiver: ['every', '2 days'], chain: [['since', '2026-01-01'], ['times', 3], ['toArray']] });
+  }
+  // date side
+  for (const date of ['2026-01-01 10:00:00', '2026-03-07 12:00:00']) {
+    for (const tz of ['UTC', 'America/New_York']) {
+      for (const chain of [[['toPeriod', { $date: '2026-01-05', tz }], ['toArray']], [['toPeriod', 3], ['toArray']], [['toPeriod', { $date: '2026-04-01', tz }, 2, 'week'], ['toArray']], [['range', { $date: '2026-01-02', tz }, 6, 'hours'], ['toArray']],
+        [['daysUntil', { $date: '2026-01-04', tz }], ['toArray']], [['hoursUntil', { $date: '2026-03-08 06:00', tz }, 3], ['toArray']], [['weeksUntil', { $date: '2026-03-01', tz }], ['count']], [['monthsUntil', { $date: '2026-12-01', tz }], ['count']]]) {
+        pd({ date: [date, tz], chain });
+      }
+      for (const other of ['2026-01-20 09:00:00', '2025-12-20 11:00:00', '2026-01-01 10:00:00']) {
+        pd({ date: [date, tz], call: ['diffInWeekdays', { $date: other, tz }] });
+        pd({ date: [date, tz], call: ['diffInWeekendDays', { $date: other, tz }] });
+        pd({ date: [date, tz], call: ['diffInWeekdays', { $date: other, tz }, true] });
+      }
+    }
+  }
+}
+
 for (const [name, spec] of Object.entries(files)) {
   writeFileSync(join(OUT, `${name}.json`), JSON.stringify(spec, null, 1) + '\n');
   console.log(`${name.padEnd(14)} ${spec.cases.length} cases`);

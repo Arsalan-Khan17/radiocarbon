@@ -34,6 +34,22 @@ Script: `php -d date.timezone=Asia/Karachi tools/carbon-reference/probe-behaviou
 | CarbonPeriod 2026-01-01..2026-01-10 `every('2 days')` | 01-01, 01-03, 01-05, 01-07, 01-09 | WP11 |
 | `CarbonInterval::getCascadeFactors()` | ms=1000µs, s=1000ms, min=60s, h=60min, dayz=24h, weeks=7dayz, months=4weeks, years=12months | WP9 |
 
+## 1b. PHP `DateTime::diff` calibration (Milestone 3)
+
+Measured with PHP 8.5.13 to decide the day-borrowing direction of the timelib diff port (`src/core/timelibDiff.ts`):
+
+| one → two (UTC unless noted) | y m d h i s · invert · days |
+|---|---|
+| 2023-01-31 → 2023-02-28 | 0 0 28 0 0 0 · 0 · 28 |
+| 2023-01-31 → 2023-03-01 | 0 0 29 0 0 0 · 0 · 29 |
+| 2024-01-31 → 2024-03-01 | 0 0 30 0 0 0 · 0 · 30 |
+| 2023-03-01 → 2023-01-31 | 0 1 1 0 0 0 · 1 · 29 |
+| 2024-02-29 → 2025-02-28 | 0 11 30 0 0 0 · 0 · 365 |
+| NY 2026-03-08 01:30 → 03:30 | 0 0 0 1 0 0 · 0 · 0 |
+| NY 2026-11-01 00:30 → 01:30 EST | 0 0 0 2 0 0 · 0 · 0 |
+
+Conclusions: non-inverted diffs borrow from the months **before** the later date, walking backwards. Inverted diffs borrow forwards from the earlier date's month. The spring-forward correction looks up the transition at the later date's own instant; this was confirmed for both America/New_York and Australia/Sydney by fixture `interval.json`.
+
 ## 2. Temporal (native Node 24 flagged and polyfills)
 
 Scripts: `tools/research/temporal-parity.mjs`, `tools/research/measure-polyfills.cjs`.

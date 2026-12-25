@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { Carbon, CarbonImmutable, CarbonBase, CarbonTimeZone, setDefaultTimezone, WeekDay, Month, Unit, CarbonError } from '../../src/index.js';
+import { Carbon, CarbonImmutable, CarbonBase, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, OverflowMode, CarbonTimeZone, setDefaultTimezone, WeekDay, Month, Unit, CarbonError } from '../../src/index.js';
 
 const ROOT = join(__dirname, '..', '..');
 const EXPECTED = join(ROOT, 'tests/fixtures/expected');
@@ -20,7 +20,7 @@ const known: Record<string, string> = existsSync(join(__dirname, 'known-divergen
   : {};
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
-const CLASSES: Record<string, typeof Carbon | typeof CarbonImmutable> = { Carbon, CarbonImmutable };
+const CLASSES: Record<string, unknown> = { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable };
 
 function decodeArg(arg: Json, dateClass: string): unknown {
   if (arg !== null && typeof arg === 'object' && !Array.isArray(arg)) {
@@ -29,9 +29,14 @@ function decodeArg(arg: Json, dateClass: string): unknown {
       return cls.parse(arg.$date as string, (arg.tz as string | null) ?? null);
     }
     if ('$tz' in arg) return new CarbonTimeZone(arg.$tz as string);
+    if ('$interval' in arg) return CarbonInterval.make(arg.$interval);
+    if ('$intervalStatic' in arg) {
+      const [m, ...a] = arg.$intervalStatic as [string, ...Json[]];
+      return (CarbonInterval as unknown as Record<string, (...x: unknown[]) => unknown>)[m]!(...a);
+    }
     if ('$enum' in arg) {
       const [e, c] = (arg.$enum as string).split('::') as [string, string];
-      return ({ WeekDay, Month, Unit } as unknown as Record<string, Record<string, unknown>>)[e]?.[c];
+      return ({ WeekDay, Month, Unit, OverflowMode } as unknown as Record<string, Record<string, unknown>>)[e]?.[c];
     }
     return Object.fromEntries(Object.entries(arg).map(([k, v]) => [k, decodeArg(v, dateClass)]));
   }
@@ -44,6 +49,9 @@ function encode(value: unknown): Json {
     return { $date: value.rawFormat('Y-m-d\\TH:i:s.uP'), tz: value.getTimezone().getName(), class: value.constructor.name };
   }
   if (value instanceof CarbonTimeZone) return { $tz: value.getName() };
+  if (value instanceof CarbonInterval) {
+    return { $interval: { y: value.y, m: value.m, d: value.d, h: value.h, i: value.i, s: value.s, f: value.f, invert: value.inverted, days: value.daysTotal } };
+  }
   if (value instanceof WeekDay || value instanceof Month || value instanceof Unit) return { $enum: `${value.constructor.name}::${value.name}` };
   if (typeof value === 'number' && !Number.isFinite(value)) return { $float: Number.isNaN(value) ? 'NaN' : value > 0 ? 'INF' : '-INF' };
   if (Array.isArray(value)) return value.map(encode);
@@ -79,6 +87,7 @@ interface Case {
   call?: Json[];
   chain?: Json[][];
   static?: Json[];
+  receiver?: Json[];
   expected?: Json;
   expectedError?: { class: string; message: string };
 }
@@ -91,7 +100,18 @@ function run(c: Case, defaults: Record<string, unknown>): { actual?: Json; error
   CarbonImmutable.setTestNow(testNow === null ? null : CarbonImmutable.parse(testNow, 'UTC'));
   try {
     let result: unknown;
-    if (c.static) {
+    if (c.receiver) {
+      const [method, ...args] = c.receiver as [string, ...Json[]];
+      let r: unknown = (cls as unknown as Record<string, (...a: unknown[]) => unknown>)[method]!(...args.map((a) => decodeArg(a, clsName)));
+      const chain = c.chain ?? (c.call ? [c.call] : []);
+      for (const call of chain) {
+        const [m, ...a] = call as [string, ...Json[]];
+        const target = r as Record<string, (...x: unknown[]) => unknown>;
+        if (typeof target[m] !== 'function') throw new Error(`NOT_IMPLEMENTED: ${m}`);
+        r = target[m]!(...a.map((x) => decodeArg(x, 'CarbonImmutable')));
+      }
+      result = r;
+    } else if (c.static) {
       const [method, ...args] = c.static as [string, ...Json[]];
       result = (cls as unknown as Record<string, (...a: unknown[]) => unknown>)[method]!(...args.map((a) => decodeArg(a, clsName)));
     } else {

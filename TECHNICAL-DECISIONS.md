@@ -112,7 +112,9 @@ Decisions marked **⚑ REVIEW** depart from the project specification or are con
 | B. Properties for names with no method twin (`dayName`, `timezoneName`…), methods otherwise | Closer to PHP for about 20 names | Two rules to memorise; violates spec §17 "no multiple ways" |
 | C. Getter properties, with setters renamed (`d.year` read, `d.setYear(v)` write) and Carbon's `year(v)` methods dropped | `d.year` reads naturally | Breaks ~250 Carbon method signatures; loses getter/setter methods that Carbon documents |
 
-**Please approve A or pick B/C.**
+**Please approve A or pick B/C.** *(Approved A, 2026-12-25.)*
+
+**CarbonInterval naming (M3).** PHP DateInterval's native fields stay as properties with their PHP names (`y m d h i s f`), with two exceptions: `$invert` becomes `inverted`, because `invert()` is a Carbon method; and `$days` becomes `daysTotal`, because `days()` is a Carbon method. `days()` with no argument reads `d`, like `dayz()`.
 
 ---
 
@@ -352,6 +354,8 @@ Each one was found by reading Carbon 3.16.1 source and/or measuring it, and is r
 | 3 | `diffInUTCMicros`, `diffInUTCMillis`, `diffInUTCCenturies`… are listed in `@method` but do not resolve | Implemented (`micros` → microseconds etc.) | Same reasoning |
 | 4 | `settings()` on CarbonImmutable writes the local settings onto the receiver itself | Returns a new instance | Immutability guarantee (spec §3.2) |
 | 5 | PHP `toString()` (Carbon method) prints a JS-Date-like string, while `__toString` uses `toStringFormat` | `toString()` follows `__toString` (JS string conversion calls `toString`). The JS-Date-like format becomes `toJsDateString()` (Milestone 4, together with isoFormat) | JS language |
+
+| 6 | `CarbonPeriod::equalTo()` against a period without an end date raises a PHP `TypeError` (`Carbon::eq(null)`) | returns `false` | PHP type-system artefact |
 
 Reproduced on purpose (Carbon quirks that are well-defined, not bugs to fix): `addUTC*` drops microseconds (`setTimestamp(int)`); `addUTCMicroseconds(1.5)` throws because Carbon re-parses `@ts.µs.5`; negative timestamps apply the µs fraction backwards in that path; `closest()`/`farthest()` return the argument as given (possibly a string); `createFromTimestamp()` returns a `+00:00` offset zone, not `UTC`.
 

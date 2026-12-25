@@ -101,7 +101,7 @@ Each WP is done only when: code is in place; unit tests cover every public metho
 
 **Milestone 2 exit:** creating, parsing (structured), arithmetic, comparisons, boundaries, formatting (non-localized) and timezone basics work for both classes. English only. API matrix "implementation status" column filled for these families.
 
-### Milestone 3 — Advanced date functionality
+### Milestone 3 — Advanced date functionality — **complete 2026-12-25** (see handoff.md; deferred to M4: `forHumans`, localized period `toString`, locale-aware enum helpers)
 
 | WP | Content | Depends on | Size |
 |---|---|---|---|

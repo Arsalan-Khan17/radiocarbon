@@ -12,11 +12,50 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | Milestone | Status | Date | Entry |
 |---|---|---|---|
 | M1 Research and specification | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m1--research-and-specification-2026-12-25) |
-| M2 Core date engine | **Complete — awaiting review** | 2026-12-25 | [below](#m2--core-date-engine-2026-12-25) |
-| M3 Advanced date functionality | Not started | — | — |
+| M2 Core date engine | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m2--core-date-engine-2026-12-25) |
+| M3 Advanced date functionality | **Complete — awaiting review** | 2026-12-25 | [below](#m3--advanced-date-functionality-2026-12-25) |
 | M4 Localization | Not started | — | — |
 | M5 Advanced Carbon features | Not started | — | — |
 | M6 Compatibility and release | Not started | — | — |
+
+---
+
+## M3 — Advanced date functionality (2026-12-25)
+
+Branch: `m2-core-engine` (M2 and M3 both on this branch; `main` holds M1).
+
+### Goal
+
+Spec §25 Milestone 3: differences, relative dates, calendar helpers, intervals, periods, week calculations, business days.
+
+### What was built
+
+| Area | Files | Notes |
+|---|---|---|
+| timelib `diff` port | `src/core/timelibDiff.ts` | y/m/d/h/i/s/µs/invert/days, same-zone and cross-zone paths, DST corrections; borrowing direction calibrated against PHP (measured-behaviours §1b) |
+| CarbonInterval | `src/interval/CarbonInterval.ts` | mutable like Carbon; DateInterval fields (`inverted`, `daysTotal` naming, D-04 note); cascade/total with configurable factors; stepped intervals (`monthNoOverflow` …) |
+| CarbonPeriod / CarbonPeriodImmutable | `src/period/CarbonPeriod.ts` | Carbon's argument-sorting constructor, filter pipeline with `END_ITERATION`/attempt limits, lazy iterator (snapshot per `for…of`), `maxIterations` guard (D-16) |
+| Date integration | `src/carbon/methods/{intervals,periods}.ts` | `diff*`, `toPeriod`, `range`, `*Until` (now generated + typed), filtered diffs, `add(interval, n)` through `convertDate` |
+| Enum helpers | `src/enums/helpers.ts` | locale-free forms |
+
+### Verification (measured on this machine)
+
+- **Fixtures:** 7,488 PHP-generated cases (`interval` 890 and `period` 626 added). **7,484 identical**, 4 documented (`tests/compatibility/known-divergences.json`). Previous areas stay at 100% except the known `T` abbreviation cases.
+- Same results with `@js-temporal/polyfill` (`RADIOCARBON_ENGINE=js-temporal`).
+- 65 unit tests: added iteration (spread, nested iteration, endless/lazy, `maxIterations`, `END_ITERATION`), mutability of periods, `from`/`to`, interval mutability, Temporal.Duration round-trip, mixed-sign refusal, `%a`, stepped intervals, enum helpers.
+- `tsc` clean, codegen fresh (UNMAPPED = 0; `*Until` installed), build produces ESM/CJS/`.d.ts` and the dist smoke test passes.
+- Bugs found through fixtures: wrong receiver class in early fixture inputs, `make()` regex divergences (`-P…`, `µs`), and the spring-forward transition lookup (Sydney).
+
+### Not done / limitations
+
+- `forHumans()`, `diffForHumans()` family, localized `CarbonPeriod::toString()`, locale-aware enum helpers: Milestone 4. Until then `CarbonInterval.toString()` returns the ISO spec and `CarbonPeriod.toString()` the ISO 8601 form. Both are documented, neither is a placeholder.
+- Interval/period macros use a module-level registry, as in Carbon (static `$macros`), not the factory scope. To be revisited in WP15.
+- `CarbonInterval.setCascadeFactors()` is module-global (Carbon: static). Scoping is planned for WP8b.
+- Fixture coverage for periods uses the default `en` locale and UTC/New York only.
+
+### Next (after review)
+
+M4: translator (Symfony message selection), locale data conversion (824 files, 76 closures), `isoFormat`, `translatedFormat`, `calendar()`, `diffForHumans`/`forHumans`, localized names and parsing.
 
 ---
 

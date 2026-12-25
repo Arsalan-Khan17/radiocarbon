@@ -2,6 +2,8 @@
  * Public API surface shared by all entry points. Entry points install a Temporal engine first.
  */
 export { Carbon, CarbonImmutable, CarbonBase, type DateInput } from './carbon/index.js';
+export { CarbonInterval, type IntervalStepFn, type CascadeFactors } from './interval/CarbonInterval.js';
+export { CarbonPeriod, CarbonPeriodImmutable, END_ITERATION, type PeriodFilter } from './period/CarbonPeriod.js';
 export { CarbonTimeZone, type TimeZoneInput, type TimeZoneType } from './timezone/CarbonTimeZone.js';
 export { Factory, FactoryImmutable, type TestNowInput } from './factory/Factory.js';
 export { WeekDay, Month, Unit, OverflowMode, type UnitName, type WeekDayName, type MonthName, type UnitInput } from './enums/index.js';

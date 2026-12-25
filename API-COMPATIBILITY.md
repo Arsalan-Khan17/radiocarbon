@@ -172,6 +172,16 @@ Equivalent family matrices for CarbonInterval and CarbonPeriod are at the top of
 | CarbonTimeZone | Constructors, types, names, offsets, transitions | abbreviation/location datasets (WP18) |
 | Factory / FactoryImmutable | Settings, creation methods with timezone injection, test clocks (scoped, async-aware) | AsyncLocalStorage propagation (WP17) |
 
+**Milestone 3 (2026-12-25):** fixture corpus grown to **7,488 cases**, of which **7,484 are identical** to PHP Carbon 3.16.1. The 4 documented divergences are 2 × `T` abbreviation (WP18) and 2 × PHP `TypeError` artefact (D-24 #6). New areas: `interval` 890/890 and `period` 624/626.
+
+| Area | Status (M3) | Not yet |
+|---|---|---|
+| `diff()` / `diffAsCarbonInterval` / `diffAsDateInterval` (timelib port incl. DST corrections) | Implemented, fixture-verified in 4 zones | — |
+| CarbonInterval: constructors (positional, ISO incl. decimals/negatives, `fromString`, `make`, `createFromDateString`, `createFromFormat`), unit statics/setters, arithmetic, `times`/`multiply`/`divide`, `cascade`, `total*`, comparisons, `spec`, `format`, rounding, stepped intervals, `toDuration`/`fromDuration` | Implemented, 890 cases pass | `forHumans()`, locale (M4); `__toString` falls back to the ISO spec until `forHumans` exists |
+| CarbonPeriod / CarbonPeriodImmutable: argument-sorting constructor, ISO 8601 repeating intervals, recurrences, options, filters (incl. `END_ITERATION`, attempt limits), lazy iteration and PHP iterator API, monthly/quarterly/yearly, comparisons, rounding, timezone, `from`/`to` aliases | Implemented, 624/626 | localized `toString()` (M4); `toString()` returns the ISO form meanwhile |
+| Date ↔ period: `toPeriod`, `range`, 15 `*Until` methods, `diffFiltered`, `diffInDaysFiltered`, `diffInHoursFiltered`, `diffInWeekdays`, `diffInWeekendDays`; `add()`/`sub()` with intervals (incl. stepped) | Implemented, fixture-verified | — |
+| Enum helpers: `WeekDay.next`, `Month.ofTheYear`, `fromName` (English), `Unit.interval/toPeriod/stepBy/singular/plural` | Implemented | locale-aware variants (M4) |
+
 ## 6. Locale compatibility matrix (plan)
 
 - Source: 824 Carbon locale files (281 languages per Carbon's package description). 702 inherit from a parent; 76 contain closures **[measured]**.

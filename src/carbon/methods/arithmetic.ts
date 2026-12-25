@@ -14,6 +14,7 @@ import { addWall, subWall, fromEpochNs, type WallInterval } from '../../core/wal
 import { fromStringFields, getNumberAsString, isoDurationFields, toWallInterval, type IntervalFields } from '../../core/intervalFields.js';
 import { singularUnit } from '../../core/units/index.js';
 import { T } from '../../engine/index.js';
+import { CarbonInterval } from '../../interval/CarbonInterval.js';
 
 type OverflowArg = OverflowMode | boolean | null | undefined;
 
@@ -246,6 +247,11 @@ function addOrSub(self: CarbonBase, sign: 1 | -1, args: unknown[]): CarbonBase {
   if (typeof unit === 'string' && args.length === 1) {
     const iv = toInterval(unit);
     return sign === 1 ? rawAdd(self, iv) : rawSub(self, iv);
+  }
+  // Carbon: a CarbonConverterInterface (CarbonInterval) is applied `value` times through convertDate()
+  if (unit instanceof CarbonInterval) {
+    const interval = unit;
+    unit = (d: CarbonBase, inverted: boolean) => interval.convertDate(d, inverted);
   }
   if (unit !== null && typeof unit === 'object') {
     const iv = toInterval(unit as IntervalLike);
