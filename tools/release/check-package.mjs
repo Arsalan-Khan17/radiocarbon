@@ -69,10 +69,15 @@ const day: number = Carbon.FRIDAY;
 const iv: CarbonInterval = d.diff('2027-01-01');
 const p: CarbonPeriod = CarbonPeriod.create('2026-01-01', '2026-01-05');
 const human: string = d.diffForHumans({ parts: 2, short: true });
+// One call per generated family: these types come from dist/generated/magic.d.ts.
+const generated: CarbonImmutable = d.addMonthNoOverflow().subWeekdays(2).addUTCDays(1).floorMinutes(15);
+const checks: boolean[] = [d.isMonday(), d.isSameDay('2026-06-25'), d.isNextWeek()];
+const counts: number[] = [d.hourOfWeek(), d.daysInQuarter(), d.diffInUTCDays('2026-07-01')];
+const until: CarbonPeriod = Carbon.parse('2026-06-01').daysUntil('2026-06-05');
 // @ts-expect-error a CarbonImmutable is not a string
 const wrong: string = d;
 export type M = CarbonMacros;
-export { payday, day, iv, p, human, wrong };
+export { payday, day, iv, p, human, generated, checks, counts, until, wrong };
 `;
   writeFileSync(join(dir, 'consumer.mts'), consumer);
   writeFileSync(join(dir, 'consumer.cts'), consumer.replace("import { travelTo } from 'radiocarbon/testing';", "import { travelTo } from 'radiocarbon/testing';"));

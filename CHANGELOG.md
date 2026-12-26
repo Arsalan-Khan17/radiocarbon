@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Types:** the generated methods (`addMonthNoOverflow()`, `isMonday()`, `isSameDay()`, `floorMinutes()`, `daysUntil()`…) are now declared for TypeScript users. `dist/generated/magic.d.ts` was published, but no other declaration file referenced it, so calls to these methods failed to compile although they worked at run time. `npm run check:package` now covers every generated family.
+
 ## 1.0.0-rc.3 — 2026-12-26 (release candidate)
 
 Documentation only; the library code is unchanged from 1.0.0-rc.1.

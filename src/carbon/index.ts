@@ -22,6 +22,9 @@ import '../interval/humans.js';
 import '../period/humans.js';
 import '../serialization/index.js';
 import './methods/magic.js';
+// Types only: tsc drops the value imports of this module from the declarations, and with them its
+// CarbonBase augmentation (addMonthNoOverflow, isMonday, daysUntil…). A bare import is kept.
+import '../generated/magic.js';
 
 export { CarbonBase, type DateInput } from './CarbonBase.js';
 export { Carbon } from './Carbon.js';
