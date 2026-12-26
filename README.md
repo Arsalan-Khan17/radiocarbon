@@ -20,7 +20,7 @@ If you know Carbon from Laravel or PHP, you already know this library. The same 
 
 ## Credits
 
-radiocarbon would not exist without **[PHP Carbon](https://github.com/CarbonPHP/carbon)**, created by **[Brian Nesbitt](https://markido.com)** and maintained by **[kylekatarnls](https://github.com/kylekatarnls)**, with Carbon's many [contributors](https://github.com/CarbonPHP/carbon/graphs/contributors). The credit for what radiocarbon does belongs to them:
+radiocarbon would not exist without **[PHP Carbon](https://github.com/CarbonPHP/carbon)**, created by **[Brian Nesbitt](https://github.com/briannesbitt)** and maintained by **[kylekatarnls](https://github.com/kylekatarnls)**, with Carbon's many [contributors](https://github.com/CarbonPHP/carbon/graphs/contributors). The credit for what radiocarbon does belongs to them:
 
 - the API design: every method name, option and constant;
 - the behaviour, down to month overflow and rounding rules;
