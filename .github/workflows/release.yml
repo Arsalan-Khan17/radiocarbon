@@ -11,6 +11,8 @@ name: release
 on:
   push:
     tags: ['v*']
+  # Manual run = diagnostics only: checks the OIDC token exchange with npm, publishes nothing.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,7 +33,24 @@ jobs:
       - name: npm with trusted-publishing support (>= 11.5.1)
         run: npm install -g npm@11 && npm --version
 
+      - name: Diagnose trusted publishing (manual runs only; prints no token)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          id_token="$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=npm:registry.npmjs.org" | jq -r .value)"
+          echo "::add-mask::$id_token"
+          echo "Claims GitHub sends to npm:"
+          payload="$(echo "$id_token" | cut -d. -f2 | tr '_-' '/+')"
+          while [ $(( ${#payload} % 4 )) -ne 0 ]; do payload="$payload="; done
+          echo "$payload" | base64 -d | jq '{repository, repository_owner, workflow_ref, ref, environment}'
+          status="$(curl -sS -o resp.json -w '%{http_code}' -X POST -H "Authorization: Bearer $id_token" \
+            https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/radiocarbon)"
+          echo "npm token exchange: HTTP $status"
+          jq 'if .token then {token: "(received, not shown)"} else . end' resp.json || cat resp.json
+          rm -f resp.json
+
       - name: Tag must match package.json version
+        if: github.event_name == 'push'
         run: |
           version="$(node -p "require('./package.json').version")"
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
@@ -39,20 +58,28 @@ jobs:
             exit 1
           fi
 
-      - run: npm ci
-      - run: npx tsc --noEmit -p .
-      - run: npm run lint
-      - run: node tools/codegen/generate.mjs --check
-      - run: npx vitest run
-      - run: npm run build
-      - run: npm run check:package
+      - if: github.event_name == 'push'
+        run: npm ci
+      - if: github.event_name == 'push'
+        run: npx tsc --noEmit -p .
+      - if: github.event_name == 'push'
+        run: npm run lint
+      - if: github.event_name == 'push'
+        run: node tools/codegen/generate.mjs --check
+      - if: github.event_name == 'push'
+        run: npx vitest run
+      - if: github.event_name == 'push'
+        run: npm run build
+      - if: github.event_name == 'push'
+        run: npm run check:package
 
       # Prerelease versions (containing "-", e.g. 1.0.0-rc.2) go to the "next" dist-tag, so that
       # `npm install radiocarbon` keeps installing the latest stable release.
       - name: Publish
+        if: github.event_name == 'push'
         run: |
           version="$(node -p "require('./package.json').version")"
           case "$version" in
-            *-*) npm publish --tag next ;;
-            *)   npm publish ;;
+            *-*) npm publish --tag next --loglevel verbose ;;
+            *)   npm publish --loglevel verbose ;;
           esac
