@@ -145,7 +145,7 @@
     "type": "git",
     "url": "git+https://github.com/Arsalan-Khan17/radiocarbon.git"
   },
-  "homepage": "https://github.com/Arsalan-Khan17/radiocarbon#readme",
+  "homepage": "https://radiocarbon.js.org",
   "publishConfig": {
     "access": "public"
   },

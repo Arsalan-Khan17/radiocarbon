@@ -17,7 +17,7 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M4 Localization | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
 | M5 Advanced Carbon features | **Complete — approved 2026-12-25, released as v0.5.0** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
 | M6 Compatibility and release | **Complete — approved 2026-12-25, released as v0.6.0** | 2026-12-25 | [below](#m6--compatibility-and-release-2026-12-25) |
-| v1.0.0 Stable release | **Prepared 2026-12-26, awaiting owner confirmation** (not tagged, not published) | 2026-12-26 | [below](#v100--stable-release-2026-12-26) |
+| v1.0.0 Stable release | **Released 2026-12-26: tagged v1.0.0, published to npm; docs site at radiocarbon.js.org** | 2026-12-26 | [below](#v100--stable-release-2026-12-26) |
 | M7 Hardening and 1.0.0-rc.1 | **Complete — approved 2026-12-25; v1.0.0-rc.1 tagged and published to npm (2026-12-26)** | 2026-12-25 | [below](#m7--hardening-and-100-rc1-2026-12-25) |
 
 ---
@@ -120,6 +120,8 @@ Both were measured by me in PHP 8.5.13 and in the TS build.
   - Measured on the registry: `gitHead` is 345c27a, the tagged commit; 2,762 files; `next` → 1.0.0-rc.2; no provenance, because it was published by hand.
   - npmjs.com shows the README of the version tagged `latest`. The owner moved `latest` to rc.2 at 09:04 UTC; measured on the registry: `latest` and `next` both → 1.0.0-rc.2.
 - **1.0.0-rc.3** (documentation only): the Brian Nesbitt credit links to github.com/briannesbitt instead of markido.com, which is now an unrelated product site. Published by hand at 09:15 UTC; CI publishing failed as before (run 51925935696). Measured: `gitHead` 7c518d4 = the `v1.0.0-rc.3` tag; `latest` and `next` → 1.0.0-rc.3; a plain `npm install radiocarbon` installs it.
+- **1.0.0** published by hand on 2026-12-26 (built from `v1.0.0`, f0fd5a8); `latest` and `next` → 1.0.0.
+- **Documentation site** (`Arsalan-Khan17/radio-carbon`): deployed to GitHub Pages by its own workflow (build, test, deploy); custom domain set in the Pages settings. The js.org pull request https://github.com/js-org/js.org/pull/13265 was merged on 2026-12-26; https://radiocarbon.js.org serves the site over HTTPS through js.org's Cloudflare (measured: HTTP 200, HTTP and github.io redirect to it). GitHub's "Enforce HTTPS" cannot be switched on ("The certificate does not exist yet"), which does not affect visitors. The README links the site; `homepage` in package.json points to it from the next published version.
 - **CI publishing is blocked by an npm registry bug.** The token exchange is refused with `404 OIDC token exchange error - package not found`. This was measured with the diagnostic step in `release.yml` (manual run 51924155617). The claims GitHub sends are exactly right (repository `Arsalan-Khan17/radiocarbon`, workflow `release.yml`, no environment).
   - The repository was created on 2026-12-25 and uses GitHub's immutable OIDC subject format (`use_immutable_subject: true`, from the GitHub API). This matches the open npm issue https://github.com/npm/cli/issues/9969: repositories created after 2026-07-15 are refused, and the format cannot be switched off.
   - Two workflow fixes were made on the way, both needed regardless: `registry-url` is set as in npm's own example, and publish runs with verbose logging.
