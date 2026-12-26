@@ -81,6 +81,14 @@ Both were measured by me in PHP 8.5.13 and in the TS build.
 - **Trusted publisher:** configured (`npm trust list radiocarbon`: github, `arsalan-khan17/radiocarbon`, `release.yml`, permissions publish / stage publish / manageDistTags). Future versions are published by pushing a tag.
 - **README:** badges added (npm@next, CI, port of PHP Carbon 3.16.1, Node, license). The Credits section now covers Carbon's authors, its documentation and its funding links, taken from Carbon's composer.json. The GitHub installation guide covers tags, commits and `package.json`; installs from `#v1.0.0-rc.1` and `#main` were tested (about 33 s each, built by `prepare`). npmjs.com shows the README of the published version, so these changes appear there with the next publish.
 - **GitHub Release:** a pre-release page for `v1.0.0-rc.1`, with the changelog notes.
+- **1.0.0-rc.2** (documentation only, so npm shows the new README):
+  - Tagged `v1.0.0-rc.2`. CI publishing failed, so the owner published it by hand and approved it on npmjs.com, at 09:00 UTC.
+  - Measured on the registry: `gitHead` is 345c27a, the tagged commit; 2,762 files; `next` → 1.0.0-rc.2; no provenance, because it was published by hand.
+  - npmjs.com shows the README of the version tagged `latest`, so moving `latest` to rc.2 is needed for the new README to appear there (`npm dist-tag add radiocarbon@1.0.0-rc.2 latest`; owner, needs a one-time password).
+- **CI publishing is blocked by an npm registry bug.** The token exchange is refused with `404 OIDC token exchange error - package not found`. This was measured with the diagnostic step in `release.yml` (manual run 51924155617). The claims GitHub sends are exactly right (repository `Arsalan-Khan17/radiocarbon`, workflow `release.yml`, no environment).
+  - The repository was created on 2026-12-25 and uses GitHub's immutable OIDC subject format (`use_immutable_subject: true`, from the GitHub API). This matches the open npm issue https://github.com/npm/cli/issues/9969: repositories created after 2026-07-15 are refused, and the format cannot be switched off.
+  - Two workflow fixes were made on the way, both needed regardless: `registry-url` is set as in npm's own example, and publish runs with verbose logging.
+  - Until npm fixes the bug, publish by hand from a tag checkout (`npm ci && npm run build && npm publish --tag next`, then approve the staged version). Tag pushes will fail at the publish step. To check whether it is fixed: Actions → release → Run workflow; the diagnostic step prints `HTTP 201` when the exchange works.
 
 ### Next steps (owner)
 
