@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.2 — 2026-12-26 (release candidate, npm dist-tag `next`)
+
+Documentation only; the library code is unchanged from 1.0.0-rc.1.
+
+- README: badges, an expanded Credits section for PHP Carbon (authors, documentation, Carbon's funding links), and a GitHub installation guide (tags, commits, `package.json`).
+- First release published by CI through npm trusted publishing, with a provenance attestation.
+
 ## 1.0.0-rc.1 — 2026-12-25 (release candidate, npm dist-tag `next`)
 
 The first version prepared for npm. The API is intended to be final for 1.0.0.

@@ -1,6 +1,6 @@
 # Known limitations
 
-The current limits of radiocarbon 1.0.0-rc.1, collected from the milestone log ([handoff.md](../handoff.md)). Behaviours that differ from PHP Carbon *on purpose* are listed separately in [API-COMPATIBILITY.md §5](../API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Each entry says why the limit exists and whether it is planned to change.
+The current limits of radiocarbon 1.0.0-rc.2, collected from the milestone log ([handoff.md](../handoff.md)). Behaviours that differ from PHP Carbon *on purpose* are listed separately in [API-COMPATIBILITY.md §5](../API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Each entry says why the limit exists and whether it is planned to change.
 
 Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 50,494 of 50,636 fixture cases identical to PHP Carbon 3.16.1. Each of the 142 differences is explained by a rule in `tools/fixtures/classify-divergences.mjs`, which names the decision behind it. 95.1% of the public API members are called by a PHP-checked case; 2.1% by unit tests only; 2.8% (80 members, mostly ones that take callbacks or translator objects) by no test ([coverage.md](coverage.md)).
 
@@ -40,6 +40,6 @@ Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 
 
 | Item | Status |
 |---|---|
-| npm | 1.0.0-rc.1 is the first version prepared for npm (`next` dist-tag) |
+| npm | Published on the `next` dist-tag (1.0.0-rc.1, 1.0.0-rc.2); new versions are published by CI when a version tag is pushed |
 | CI | Tests on Node 22/24/26 × two engines, browser tests (Chromium, Firefox, WebKit × native/polyfill), lint, package check, `arethetypeswrong`, examples, bundle size, API reference |
 | Linting | oxlint, zero warnings (`npm run lint`). ESLint with typescript-eslint cannot run: it does not support TypeScript 7 (D-25) |

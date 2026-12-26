@@ -1,8 +1,21 @@
 {
   "name": "radiocarbon",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "description": "Carbon, the PHP date library used by Laravel, ported to TypeScript and built on the Temporal API",
-  "keywords": ["carbon", "laravel", "php", "date", "time", "datetime", "timezone", "temporal", "i18n", "diffForHumans", "moment", "typescript"],
+  "keywords": [
+    "carbon",
+    "laravel",
+    "php",
+    "date",
+    "time",
+    "datetime",
+    "timezone",
+    "temporal",
+    "i18n",
+    "diffForHumans",
+    "moment",
+    "typescript"
+  ],
   "license": "MIT",
   "type": "module",
   "sideEffects": [
