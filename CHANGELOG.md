@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc.3 — 2026-12-26 (release candidate)
+
+Documentation only; the library code is unchanged from 1.0.0-rc.1.
+
+- README: the Brian Nesbitt credit now links to his GitHub profile. The homepage listed in Carbon's package metadata, markido.com, is now an unrelated product site.
+
 ## 1.0.0-rc.2 — 2026-12-26 (release candidate, npm dist-tag `next`)
 
 Documentation only; the library code is unchanged from 1.0.0-rc.1.
