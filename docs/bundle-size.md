@@ -1,6 +1,6 @@
 # Bundle size
 
-Measured by `tools/release/bundle-size.mjs` for radiocarbon 1.0.0-rc.1 (esbuild 0.28.2, `minify`, `platform: browser`, ESM). Regenerate after `npm run build`.
+Measured by `tools/release/bundle-size.mjs` for radiocarbon 1.0.0 (esbuild 0.28.2, `minify`, `platform: browser`, ESM). Regenerate after `npm run build`.
 
 | What is imported | Minified | gzip -9 | brotli |
 |---|---|---|---|
