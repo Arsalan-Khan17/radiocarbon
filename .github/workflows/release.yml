@@ -4,6 +4,7 @@
 # One-time setup on npmjs.com, after the package exists (the first version is published by hand):
 #   package settings → Trusted publisher → GitHub Actions →
 #   owner Arsalan-Khan17, repository radiocarbon, workflow filename release.yml
+#   (all fields are case-sensitive: the owner is `Arsalan-Khan17`, not `arsalan-khan17`)
 # Docs: https://docs.npmjs.com/trusted-publishers
 # Trusted publishing also attaches a provenance attestation automatically.
 name: release
@@ -20,11 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # No registry-url here: it would make setup-node write an .npmrc that expects NODE_AUTH_TOKEN,
-      # which takes precedence over OIDC.
+      # registry-url as in npm's own example (https://docs.npmjs.com/trusted-publishers);
+      # without it the publish failed with ENEEDAUTH (run 51922975589). No token is set: npm uses OIDC.
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
       - name: npm with trusted-publishing support (>= 11.5.1)
         run: npm install -g npm@11 && npm --version
 
