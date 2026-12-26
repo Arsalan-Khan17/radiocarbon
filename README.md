@@ -1,6 +1,12 @@
 # radiocarbon
 
-**Carbon for JavaScript and TypeScript.** radiocarbon is a port of [Carbon](https://carbonphp.github.io/carbon/), the PHP date library that Laravel uses for every date (`Illuminate\Support\Carbon` extends it), to TypeScript. It is built on the ECMAScript [Temporal](https://tc39.es/proposal-temporal/docs/) API.
+[![npm (next)](https://img.shields.io/npm/v/radiocarbon/next?label=npm%40next)](https://www.npmjs.com/package/radiocarbon)
+[![CI](https://github.com/Arsalan-Khan17/radiocarbon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Arsalan-Khan17/radiocarbon/actions/workflows/ci.yml)
+[![Port of PHP Carbon 3.16.1](https://img.shields.io/badge/port%20of-PHP%20Carbon%203.16.1-blue)](https://github.com/CarbonPHP/carbon)
+[![Node.js](https://img.shields.io/node/v/radiocarbon)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/npm/l/radiocarbon)](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/LICENSE)
+
+**PHP Carbon for JavaScript and TypeScript.** radiocarbon is a port of [Carbon](https://carbonphp.github.io/carbon/) to TypeScript. Carbon is the PHP date library by Brian Nesbitt, kylekatarnls and contributors, and Laravel uses it for every date (`Illuminate\Support\Carbon` extends it). radiocarbon is built on the ECMAScript [Temporal](https://tc39.es/proposal-temporal/docs/) API.
 
 ```ts
 import { Carbon } from 'radiocarbon';
@@ -14,7 +20,18 @@ If you know Carbon from Laravel or PHP, you already know this library. The same 
 
 ## Credits
 
-radiocarbon would not exist without **[Carbon](https://github.com/CarbonPHP/carbon)** by **Brian Nesbitt** and **kylekatarnls** ([@kylekatarnls](https://github.com/kylekatarnls)) and Carbon's many contributors. Its API design, its behaviour and its 824 locale files are the work of the Carbon project. radiocarbon reproduces them in JavaScript and checks itself against Carbon 3.16.1. Carbon is MIT-licensed; its notice is in [THIRD-PARTY-NOTICES.md](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/THIRD-PARTY-NOTICES.md).
+radiocarbon would not exist without **[PHP Carbon](https://github.com/CarbonPHP/carbon)**, created by **[Brian Nesbitt](https://markido.com)** and maintained by **[kylekatarnls](https://github.com/kylekatarnls)**, with Carbon's many [contributors](https://github.com/CarbonPHP/carbon/graphs/contributors). The credit for what radiocarbon does belongs to them:
+
+- the API design: every method name, option and constant;
+- the behaviour, down to month overflow and rounding rules;
+- the 824 translated locale files;
+- the documentation that this port follows.
+
+radiocarbon reproduces that work in JavaScript and checks itself against Carbon 3.16.1. Carbon is MIT-licensed; its license notice is in [THIRD-PARTY-NOTICES.md](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/THIRD-PARTY-NOTICES.md).
+
+- Carbon's documentation: [carbonphp.github.io/carbon](https://carbonphp.github.io/carbon/). Most of it applies to radiocarbon too; [Coming from PHP Carbon](#coming-from-php-carbon) lists the differences.
+- If radiocarbon is useful to you, consider supporting Carbon through [GitHub Sponsors](https://github.com/sponsors/kylekatarnls) or [Open Collective](https://opencollective.com/Carbon#sponsor). These are the funding links in Carbon's own package metadata.
+- Please report radiocarbon problems [here](https://github.com/Arsalan-Khan17/radiocarbon/issues), not to the Carbon project.
 
 Also credited:
 - [Symfony Translation](https://github.com/symfony/translation): the message-selection rules and the parent-locale map, which Carbon uses (MIT).
@@ -63,15 +80,45 @@ radiocarbon is an independent project. It is not affiliated with or endorsed by 
 
 ## Installation
 
+### From npm
+
 ```sh
 npm install radiocarbon@next     # the 1.0.0 release candidate
 ```
 
-Once 1.0.0 is released, `npm install radiocarbon` will install it. To install directly from GitHub instead:
+```sh
+pnpm add radiocarbon@next
+yarn add radiocarbon@next
+bun add radiocarbon@next
+```
+
+Only the npm command is tested by this project; the others are the standard commands of those package managers. Once 1.0.0 is released, `npm install radiocarbon` will install it.
+
+### From GitHub
+
+You can also install straight from the [GitHub repository](https://github.com/Arsalan-Khan17/radiocarbon), for example to try a fix before it is published:
 
 ```sh
-npm install github:Arsalan-Khan17/radiocarbon#main
+npm install github:Arsalan-Khan17/radiocarbon#v1.0.0-rc.1   # a release tag (recommended)
+npm install github:Arsalan-Khan17/radiocarbon#main          # the latest commit on main
+npm install github:Arsalan-Khan17/radiocarbon#<commit-sha>  # one exact commit
 ```
+
+In `package.json`, the same reference looks like this:
+
+```json
+{
+  "dependencies": {
+    "radiocarbon": "github:Arsalan-Khan17/radiocarbon#v1.0.0-rc.1"
+  }
+}
+```
+
+- **What happens:** npm clones the repository and builds the package on install (the `prepare` script). This takes about half a minute and needs Git. Measured with npm 11.19 on Node 24, from both the tag and `main`.
+- **Warnings:** npm may print an `install-scripts` warning during the build; the install still completes.
+- **Tags and versions:** each [release](https://github.com/Arsalan-Khan17/radiocarbon/releases) has a tag. Pin a tag or commit rather than `main` so installs are reproducible.
+
+### Requirements
 
 radiocarbon needs **Node.js 22 or later**, or any current browser or bundler. Its only runtime dependency is [`temporal-polyfill`](https://www.npmjs.com/package/temporal-polyfill), which is used when the runtime has no usable native Temporal.
 

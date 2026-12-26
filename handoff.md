@@ -17,7 +17,7 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M4 Localization | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
 | M5 Advanced Carbon features | **Complete — approved 2026-12-25, released as v0.5.0** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
 | M6 Compatibility and release | **Complete — approved 2026-12-25, released as v0.6.0** | 2026-12-25 | [below](#m6--compatibility-and-release-2026-12-25) |
-| M7 Hardening and 1.0.0-rc.1 | **Complete — approved 2026-12-25, merged and tagged v1.0.0-rc.1** (not yet on npm) | 2026-12-25 | [below](#m7--hardening-and-100-rc1-2026-12-25) |
+| M7 Hardening and 1.0.0-rc.1 | **Complete — approved 2026-12-25; v1.0.0-rc.1 tagged and published to npm (2026-12-26)** | 2026-12-25 | [below](#m7--hardening-and-100-rc1-2026-12-25) |
 
 ---
 
@@ -74,6 +74,13 @@ Both were measured by me in PHP 8.5.13 and in the TS build.
 - Nothing is merged to `main`, tagged or published.
 - The polyfills are still not run against test262.
 - Browser versions other than the three measured above are untested.
+
+### After release (2026-12-26)
+
+- **npm:** the owner published `1.0.0-rc.1` by hand. npm's staged publishing first showed a placeholder version, `0.0.0-stage`; after approval, `1.0.0-rc.1` was live. Measured with `npm view`: dist-tags `latest` and `next` both point to `1.0.0-rc.1`, because npm sets `latest` on the first real version. 2,762 files, 15.5 MB unpacked. A clean `npm install radiocarbon@1.0.0-rc.1` works.
+- **Trusted publisher:** configured (`npm trust list radiocarbon`: github, `arsalan-khan17/radiocarbon`, `release.yml`, permissions publish / stage publish / manageDistTags). Future versions are published by pushing a tag.
+- **README:** badges added (npm@next, CI, port of PHP Carbon 3.16.1, Node, license). The Credits section now covers Carbon's authors, its documentation and its funding links, taken from Carbon's composer.json. The GitHub installation guide covers tags, commits and `package.json`; installs from `#v1.0.0-rc.1` and `#main` were tested (about 33 s each, built by `prepare`). npmjs.com shows the README of the published version, so these changes appear there with the next publish.
+- **GitHub Release:** a pre-release page for `v1.0.0-rc.1`, with the changelog notes.
 
 ### Next steps (owner)
 
