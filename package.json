@@ -1,6 +1,6 @@
 {
   "name": "radiocarbon",
-  "version": "1.0.0-rc.3",
+  "version": "1.0.0",
   "description": "Carbon, the PHP date library used by Laravel, ported to TypeScript and built on the Temporal API",
   "keywords": [
     "carbon",

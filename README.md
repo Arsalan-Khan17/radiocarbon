@@ -1,6 +1,6 @@
 # radiocarbon
 
-[![npm (next)](https://img.shields.io/npm/v/radiocarbon/next?label=npm%40next)](https://www.npmjs.com/package/radiocarbon)
+[![npm](https://img.shields.io/npm/v/radiocarbon)](https://www.npmjs.com/package/radiocarbon)
 [![CI](https://github.com/Arsalan-Khan17/radiocarbon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Arsalan-Khan17/radiocarbon/actions/workflows/ci.yml)
 [![Port of PHP Carbon 3.16.1](https://img.shields.io/badge/port%20of-PHP%20Carbon%203.16.1-blue)](https://github.com/CarbonPHP/carbon)
 [![Node.js](https://img.shields.io/node/v/radiocarbon)](https://nodejs.org/)
@@ -43,7 +43,7 @@ radiocarbon is an independent project. It is not affiliated with or endorsed by 
 
 ## Status
 
-**Version 1.0.0-rc.3 (release candidate).** The API is intended to be final for 1.0.0. Please report anything that should change before then on the [issue tracker](https://github.com/Arsalan-Khan17/radiocarbon/issues).
+**Version 1.0.0.** The public API is stable and follows [semantic versioning](https://semver.org/): breaking changes only in a new major version. Please report problems on the [issue tracker](https://github.com/Arsalan-Khan17/radiocarbon/issues).
 
 - **Compatibility:** 50,494 of 50,636 test cases give exactly PHP Carbon's output. Each of the other 142 is a documented difference with a stated reason, and 112 of them come from differences between PHP's timezone database and the JavaScript engine's ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated)).
 - **Coverage:** every public API member has a test. 95% are compared directly with PHP output ([coverage](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/coverage.md)).
@@ -83,23 +83,23 @@ radiocarbon is an independent project. It is not affiliated with or endorsed by 
 ### From npm
 
 ```sh
-npm install radiocarbon@next     # the 1.0.0 release candidate
+npm install radiocarbon
 ```
 
 ```sh
-pnpm add radiocarbon@next
-yarn add radiocarbon@next
-bun add radiocarbon@next
+pnpm add radiocarbon
+yarn add radiocarbon
+bun add radiocarbon
 ```
 
-Only the npm command is tested by this project; the others are the standard commands of those package managers. Once 1.0.0 is released, `npm install radiocarbon` will install it.
+Only the npm command is tested by this project; the others are the standard commands of those package managers.
 
 ### From GitHub
 
 You can also install straight from the [GitHub repository](https://github.com/Arsalan-Khan17/radiocarbon), for example to try a fix before it is published:
 
 ```sh
-npm install github:Arsalan-Khan17/radiocarbon#v1.0.0-rc.3   # a release tag (recommended)
+npm install github:Arsalan-Khan17/radiocarbon#v1.0.0   # a release tag (recommended)
 npm install github:Arsalan-Khan17/radiocarbon#main          # the latest commit on main
 npm install github:Arsalan-Khan17/radiocarbon#<commit-sha>  # one exact commit
 ```
@@ -109,7 +109,7 @@ In `package.json`, the same reference looks like this:
 ```json
 {
   "dependencies": {
-    "radiocarbon": "github:Arsalan-Khan17/radiocarbon#v1.0.0-rc.3"
+    "radiocarbon": "github:Arsalan-Khan17/radiocarbon#v1.0.0"
   }
 }
 ```

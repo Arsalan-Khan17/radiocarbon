@@ -17,7 +17,41 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M4 Localization | **Complete — approved 2026-12-25** | 2026-12-25 | [below](#m4--localization-2026-12-25) |
 | M5 Advanced Carbon features | **Complete — approved 2026-12-25, released as v0.5.0** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
 | M6 Compatibility and release | **Complete — approved 2026-12-25, released as v0.6.0** | 2026-12-25 | [below](#m6--compatibility-and-release-2026-12-25) |
+| v1.0.0 Stable release | **Prepared 2026-12-26, awaiting owner confirmation** (not tagged, not published) | 2026-12-26 | [below](#v100--stable-release-2026-12-26) |
 | M7 Hardening and 1.0.0-rc.1 | **Complete — approved 2026-12-25; v1.0.0-rc.1 tagged and published to npm (2026-12-26)** | 2026-12-25 | [below](#m7--hardening-and-100-rc1-2026-12-25) |
+
+---
+
+## v1.0.0 — Stable release (2026-12-26)
+
+Branch `release-1.0.0`, from `main` plus the TypeScript fix.
+
+### The fix
+
+- **The bug:** in 1.0.0-rc.1 to rc.3, TypeScript users could not compile calls to the generated methods (`addMonthNoOverflow()`, `isMonday()`, `daysUntil()`…). `dist/generated/magic.d.ts` was published, but no other declaration file referenced it.
+  - Reproduced against the published rc.3 with TypeScript 5.9 and 7.
+  - It was found while building the documentation site, and fixed in commit 5d33565 (owner, in the site work).
+- **The fix:** a bare `import '../generated/magic.js'` in `src/carbon/index.ts`. tsc keeps bare imports in declarations, unlike value imports.
+- **The check:** `check:package` now calls one method of each generated family. Verified both ways: it fails on the old code (all three type checks) and passes on the fix. A packed 1.0.0 tarball also compiles the reproduction with TypeScript 5.9 and 7.
+
+### Release changes
+
+- Version 1.0.0.
+- README: the status section describes a stable API under semantic versioning; install with `npm install radiocarbon`; the npm badge shows `latest`; GitHub tag examples use `v1.0.0`.
+- CHANGELOG 1.0.0 section; LIMITATIONS version.
+
+### Verification (measured)
+
+- `tsc`, oxlint and the codegen check pass.
+- 178/178 tests on the default engine and on `@js-temporal/polyfill`; 126/126 browser tests (Chromium, Firefox, WebKit).
+- `check:package` passes 6/6; `arethetypeswrong` finds no problems; 7/7 examples run.
+
+### Release steps
+
+1. Merge into `main` and tag `v1.0.0` (on the owner's confirmation).
+2. The owner publishes by hand from the tag, because CI publishing is blocked by npm/cli#9969: `npm ci && npm run build && npm publish`. Versions without `-` go to `latest`. Then approve the staged version on npmjs.com.
+3. Optional: `npm dist-tag add radiocarbon@1.0.0 next`, so `next` does not keep pointing to rc.3.
+4. Documentation site (`Arsalan-Khan17/radio-carbon`): update it to 1.0.0 and deploy it (see the site's own commit).
 
 ---
 
