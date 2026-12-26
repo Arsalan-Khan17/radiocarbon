@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 2026-12-27
+
+Documentation only; the library code is unchanged from 1.0.0.
+
+- README: links the documentation site, [radiocarbon.js.org](https://radiocarbon.js.org).
+- `package.json`: `homepage` points to the documentation site, so npm links it.
+
 ## 1.0.0 — 2026-12-26
 
 The first stable release. The public API follows semantic versioning from here on. Changes since 1.0.0-rc.3:
