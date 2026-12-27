@@ -45,7 +45,7 @@ radiocarbon is an independent project. It is not affiliated with or endorsed by 
 
 ## Status
 
-**Version 1.1.0.** The public API is stable and follows [semantic versioning](https://semver.org/): breaking changes only in a new major version. Please report problems on the [issue tracker](https://github.com/Arsalan-Khan17/radiocarbon/issues).
+**Version 1.2.0.** The public API is stable and follows [semantic versioning](https://semver.org/): breaking changes only in a new major version. Please report problems on the [issue tracker](https://github.com/Arsalan-Khan17/radiocarbon/issues).
 
 - **Compatibility:** 50,494 of 50,636 test cases give exactly PHP Carbon's output. Each of the other 142 is a documented difference with a stated reason, and 112 of them come from differences between PHP's timezone database and the JavaScript engine's ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated)).
 - **Coverage:** every public API member has a test. 95% are compared directly with PHP output ([coverage](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/coverage.md)).
@@ -101,7 +101,7 @@ Only the npm command is tested by this project; the others are the standard comm
 You can also install straight from the [GitHub repository](https://github.com/Arsalan-Khan17/radiocarbon), for example to try a fix before it is published:
 
 ```sh
-npm install github:Arsalan-Khan17/radiocarbon#v1.1.0   # a release tag (recommended)
+npm install github:Arsalan-Khan17/radiocarbon#v1.2.0   # a release tag (recommended)
 npm install github:Arsalan-Khan17/radiocarbon#main          # the latest commit on main
 npm install github:Arsalan-Khan17/radiocarbon#<commit-sha>  # one exact commit
 ```
@@ -111,7 +111,7 @@ In `package.json`, the same reference looks like this:
 ```json
 {
   "dependencies": {
-    "radiocarbon": "github:Arsalan-Khan17/radiocarbon#v1.1.0"
+    "radiocarbon": "github:Arsalan-Khan17/radiocarbon#v1.2.0"
   }
 }
 ```

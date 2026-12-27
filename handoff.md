@@ -23,7 +23,7 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 
 ---
 
-## radiocarbon/lite, planned as 1.2.0 (2026-12-28, branch `lite`, waiting for review)
+## radiocarbon/lite, planned as 1.2.0 (2026-12-28, branch `lite`, pull request open)
 
 ### Goal
 
@@ -52,7 +52,7 @@ The full library puts about 100 KiB gzipped into a web bundle. Its methods sit o
 
 ### Not done
 
-- No version change, tag or release. The comparison page on the documentation site is to be rewritten when lite ships.
+- Not tagged or published. Version set to 1.2.0 in the pull request; the owner publishes to npm by hand. The documentation site has its own pull request, to merge after 1.2.0 is on npm.
 
 ## 1.1.0: size reduction and bundler fixes (2026-12-28)
 

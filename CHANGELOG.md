@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (planned as 1.2.0)
+## 1.2.0 — 2026-12-28
 
 - **New: `radiocarbon/lite`** for web pages: the common Carbon methods in 8.7 KiB gzipped, where the full library is 106 KiB. Same names, arguments and results, all 824 locales, no Temporal polyfill. What it leaves out throws an error. See [docs/LITE.md](docs/LITE.md).
 - `radiocarbon` and `radiocarbon/native` are unchanged.
