@@ -45,7 +45,7 @@ radiocarbon is an independent project. It is not affiliated with or endorsed by 
 
 ## Status
 
-**Version 1.0.1.** The public API is stable and follows [semantic versioning](https://semver.org/): breaking changes only in a new major version. Please report problems on the [issue tracker](https://github.com/Arsalan-Khan17/radiocarbon/issues).
+**Version 1.1.0.** The public API is stable and follows [semantic versioning](https://semver.org/): breaking changes only in a new major version. Please report problems on the [issue tracker](https://github.com/Arsalan-Khan17/radiocarbon/issues).
 
 - **Compatibility:** 50,494 of 50,636 test cases give exactly PHP Carbon's output. Each of the other 142 is a documented difference with a stated reason, and 112 of them come from differences between PHP's timezone database and the JavaScript engine's ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated)).
 - **Coverage:** every public API member has a test. 95% are compared directly with PHP output ([coverage](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/coverage.md)).
@@ -101,7 +101,7 @@ Only the npm command is tested by this project; the others are the standard comm
 You can also install straight from the [GitHub repository](https://github.com/Arsalan-Khan17/radiocarbon), for example to try a fix before it is published:
 
 ```sh
-npm install github:Arsalan-Khan17/radiocarbon#v1.0.1   # a release tag (recommended)
+npm install github:Arsalan-Khan17/radiocarbon#v1.1.0   # a release tag (recommended)
 npm install github:Arsalan-Khan17/radiocarbon#main          # the latest commit on main
 npm install github:Arsalan-Khan17/radiocarbon#<commit-sha>  # one exact commit
 ```
@@ -111,7 +111,7 @@ In `package.json`, the same reference looks like this:
 ```json
 {
   "dependencies": {
-    "radiocarbon": "github:Arsalan-Khan17/radiocarbon#v1.0.1"
+    "radiocarbon": "github:Arsalan-Khan17/radiocarbon#v1.1.0"
   }
 }
 ```
@@ -471,7 +471,7 @@ WeekDay.fromName('mercredi', 'fr');                            // WeekDay.Wednes
 **Loading locales**
 
 - **Node.js:** nothing to do. A locale is read from the package the first time it is used.
-- **Browsers and bundlers:** import each locale you use once, for example in your entry file. Each one adds about 1 KiB gzipped.
+- **Browsers and bundlers:** import each locale you use once, for example in your entry file. Each one adds 1 to 2 KiB gzipped for most languages (French: 1.5 KiB).
 
   ```ts
   import 'radiocarbon/locales/fr';
@@ -656,7 +656,7 @@ radiocarbon runs in every current browser engine. CI runs the test suite in Chro
 - **`radiocarbon/native`:** includes no polyfill. It throws at import time if the runtime has no usable Temporal.
 - **`configureEngine(TemporalImplementation, 'name')`:** switches to another implementation, such as `@js-temporal/polyfill`.
 
-**Bundle size.** The main entry is about 101 KiB gzipped, plus 19 KiB for the polyfill. Each extra locale adds about 1 KiB, and the timezone dataset 48 KiB ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md)). Carbon's methods live on the class prototypes, so unused methods cannot be tree-shaken.
+**Bundle size.** The main entry is about 87 KiB gzipped, plus 19 KiB for the polyfill. An extra locale such as French adds 1.5 KiB, and the timezone dataset 48 KiB ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md)). Carbon's methods live on the class prototypes, so unused methods cannot be tree-shaken.
 
 ## Coming from PHP Carbon
 

@@ -7,6 +7,7 @@
  * `interval`, `toPeriod`, `fromName`) are attached by the modules that own those features, so
  * this module has no dependency on them.
  */
+import { pinClassName } from '../core/classNames.js';
 import { ValueError } from '../errors/index.js';
 
 abstract class BackedEnum<V extends string | number> {
@@ -216,3 +217,8 @@ export class OverflowMode {
 
 /** Accepted wherever Carbon accepts a unit. */
 export type UnitInput = Unit | string;
+
+pinClassName(WeekDay, 'WeekDay');
+pinClassName(Month, 'Month');
+pinClassName(Unit, 'Unit');
+pinClassName(OverflowMode, 'OverflowMode');

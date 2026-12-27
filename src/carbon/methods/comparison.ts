@@ -9,7 +9,7 @@ import { daysInMonth, isLeapYear, isoWeek } from '../../core/calendar.js';
 import { FactoryImmutable } from '../../factory/Factory.js';
 import { toInterval } from './arithmetic.js';
 import type { CarbonClass } from '../CarbonBase.js';
-import weekData from '../../data/locale-week.json' with { type: 'json' };
+import localeIndex from '../../data/locale-index.json' with { type: 'json' };
 
 type D = unknown;
 
@@ -403,7 +403,9 @@ P.endOf = function (unit, ...params) { return boundary(this, 'end', unit, params
  * (tools/data/extract-locale-week.php). Locales without a value fall back to "en", like Carbon's
  * translator fallback. Replaced by the full locale registry in Milestone 4.
  */
-const WEEK_DATA = (weekData as unknown as { locales: Record<string, [number | null, number | null]> }).locales;
+const WEEK_DATA: Record<string, [number | null, number | null]> = Object.fromEntries(
+  localeIndex.locales.split(' ').map((id, i) => [id, localeIndex.pairs[parseInt(localeIndex.week[i] as string, 36)] as [number | null, number | null]]),
+);
 export function localeWeekData(locale: string): [number, number] {
   const entry = WEEK_DATA[locale] ?? WEEK_DATA[locale.split(/[-]/).join('_')] ?? WEEK_DATA[locale.split(/[_-]/)[0] as string];
   const en = WEEK_DATA.en as [number, number];

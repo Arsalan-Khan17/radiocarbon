@@ -6,12 +6,15 @@
  * - "en" is bundled.
  * - Other locales: registerLocale(data), `import 'radiocarbon/locales/fr'` (bundlers / browsers; the
  *   module stores its data in a globalThis registry shared by every copy of the library), or
- *   on Node the JSON files are read synchronously on first use (process.getBuiltinModule('node:fs')).
+ *   on Node the same module is loaded synchronously on first use. The module also carries the
+ *   locale's ported functions, so an application bundle only contains those of the locales it uses.
  * - setLocaleLoader(fn) installs a custom synchronous loader.
  */
 import enData from '../locales/data/en.json' with { type: 'json' };
-import indexData from '../locales/index.json' with { type: 'json' };
-import { LOCALE_FUNCTIONS } from '../locales/functions/index.js';
+import indexData from '../data/locale-index.json' with { type: 'json' };
+import { fns as enFunctions } from '../locales/functions/en.js';
+import type { LocaleFunctions } from '../locales/functions/types.js';
+import { requireBeside } from '../core/nodeRequire.js';
 import { normalizeLocale, type MessageValue } from './Translator.js';
 
 export type Messages = Record<string, MessageValue>;
@@ -22,13 +25,34 @@ export interface LocaleData {
 }
 
 const resolved = new Map<string, Messages>();
-/** Shared by every copy of the library (ESM/CJS builds, native entry); locale modules write here. */
-const GLOBAL_KEY = Symbol.for('radiocarbon.localeData');
-const shared = (): Map<string, LocaleData> => {
-  const g = globalThis as unknown as Record<symbol, Map<string, LocaleData> | undefined>;
+/** A shipped locale as its module stores it: lists and groups are nested (tools/locales/pack.mjs). */
+interface PackedLocale { packed: Record<string, unknown> }
+/**
+ * Shared by every copy of the library (ESM/CJS builds, native entry); locale modules write here.
+ * The key names the format: versions up to 1.0.1 use another one and cannot read packed data.
+ */
+const GLOBAL_KEY = Symbol.for('radiocarbon.locales.2');
+const shared = (): Map<string, LocaleData | PackedLocale> => {
+  const g = globalThis as unknown as Record<symbol, Map<string, LocaleData | PackedLocale> | undefined>;
   return (g[GLOBAL_KEY] ??= new Map());
 };
-const KNOWN = new Set<string>((indexData as { locales: string[] }).locales);
+/** months: [a, b] → months.0, months.1; formats: {LT} → formats.LT. References ({$fn}, {$float}) stay. */
+export function unpackMessages(packed: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(packed)) {
+    if (value === null || typeof value !== 'object' || '$fn' in value || '$float' in value) out[key] = value;
+    else for (const [k, v] of Object.entries(value)) out[`${key}.${k}`] = v;
+  }
+  return out;
+}
+/** Ported closures by "<locale>:<line>". Only English is bundled; each locale module adds its own. */
+const FUNCTIONS_KEY = Symbol.for('radiocarbon.localeFunctions');
+const localeFunctions = (): LocaleFunctions => {
+  const g = globalThis as unknown as Record<symbol, LocaleFunctions | undefined>;
+  return (g[FUNCTIONS_KEY] ??= {});
+};
+Object.assign(localeFunctions(), enFunctions);
+const KNOWN = new Set<string>(indexData.locales.split(' '));
 const SHIPPED = new Set<string>(KNOWN);
 let customLoader: ((locale: string) => LocaleData | null) | null = null;
 
@@ -37,7 +61,7 @@ function resolveFns(messages: Record<string, unknown>): Messages {
   for (const [k, v] of Object.entries(messages)) {
     if (v !== null && typeof v === 'object' && '$fn' in (v as object)) {
       const id = (v as { $fn: string }).$fn;
-      const fn = LOCALE_FUNCTIONS[id];
+      const fn = localeFunctions()[id];
       if (fn) out[k] = fn as MessageValue;
       // a closure without a port is left out (key then falls back), never faked
     } else if (v !== null && typeof v === 'object' && '$float' in (v as object)) {
@@ -65,27 +89,14 @@ export function setLocaleLoader(loader: ((locale: string) => LocaleData | null) 
   customLoader = loader;
 }
 
+function fromStore(locale: string): LocaleData | null {
+  const data = shared().get(locale);
+  if (!data) return null;
+  return 'packed' in data ? { locale, messages: unpackMessages(data.packed) } : data;
+}
+
 function nodeLoad(locale: string): LocaleData | null {
-  const proc = (globalThis as { process?: { getBuiltinModule?: (m: string) => unknown } }).process;
-  const fs = proc?.getBuiltinModule?.('node:fs') as { readFileSync(p: string | URL, e: string): string; existsSync(p: string | URL): boolean } | undefined;
-  if (!fs) return null;
-  const candidates: Array<string | URL> = [];
-  try {
-    candidates.push(new URL(`../locales/data/${locale}.json`, import.meta.url));
-    candidates.push(new URL(`./locales/data/${locale}.json`, import.meta.url));
-  } catch {
-    // import.meta.url unavailable (CJS): try relative to cwd-independent __dirname
-  }
-  const dirname = (globalThis as { __dirname?: string }).__dirname;
-  if (dirname) candidates.push(`${dirname}/locales/data/${locale}.json`);
-  for (const c of candidates) {
-    try {
-      if (fs.existsSync(c)) return JSON.parse(fs.readFileSync(c, 'utf8')) as LocaleData;
-    } catch {
-      // try next
-    }
-  }
-  return null;
+  return requireBeside('./locales/load.cjs', locale) ? fromStore(locale) : null;
 }
 
 registerLocale(enData as unknown as LocaleData);
@@ -95,7 +106,7 @@ export function getLocaleMessages(locale: string): Messages | null {
   const have = resolved.get(locale);
   if (have) return have;
   if (!/^[A-Za-z0-9_@-]+$/.test(locale)) return null;
-  const data = shared().get(locale) ?? customLoader?.(locale) ?? (KNOWN.has(locale) ? nodeLoad(locale) : null);
+  const data = fromStore(locale) ?? customLoader?.(locale) ?? (KNOWN.has(locale) ? nodeLoad(locale) : null);
   if (!data) return null;
   registerLocale(data);
   return resolved.get(locale) ?? null;

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 — 2026-12-28
+
+A smaller package and bundle, and fixes for bundlers and CommonJS. The public API is unchanged.
+
+- **Fixed: webpack** could not build an application that imports radiocarbon (`Can't resolve '../data/tz.json'`).
+- **Fixed: Next.js** server components rendered empty or English text for locales other than English, because the locale files were not found.
+- **Fixed: Vite** copied dozens of unused locale and timezone files into the build output.
+- **Fixed: `require('radiocarbon')`** failed with `ERR_REQUIRE_ESM` in Jest and on early Node 22 versions (measured on 22.3), because `temporal-polyfill` is published as ES modules only. The CommonJS build now contains it.
+
+- **npm package:** 2.9 MB unpacked instead of 15.5 MB, 0.55 MB to download instead of 2.1 MB, 702 files instead of 2,762. Each locale and the timezone dataset ship once instead of three times, the 411 locales whose messages equal another locale's share its file, the two CommonJS entries share one core, and source maps are no longer included.
+- **Application bundle:** 87 KiB gzipped instead of 101 KiB without the polyfill (106 KiB instead of 120 KiB with it). The ported functions of other languages moved from the main bundle into their `radiocarbon/locales/<id>` modules, so French is now 1.5 KiB instead of 1.1 KiB.
+- **`registerLocale()`:** raw Carbon locale data with `{"$fn": …}` references resolves only for English and for locales already loaded. Importing `radiocarbon/locales/<id>` is unaffected.
+- **CommonJS:** `radiocarbon` and `radiocarbon/native` now share factories and macros when both are loaded.
+
 ## 1.0.1 — 2026-12-27
 
 Documentation only; the library code is unchanged from 1.0.0.

@@ -1,45 +1,66 @@
 #!/usr/bin/env node
 /**
  * Post-build step: ships locale data (TECHNICAL-DECISIONS D-13) and the timezone dataset (D-12).
- * - dist/locales/data/<id>.json — read synchronously by the Node loader on first use of a locale
- * - dist/locales/<id>.js / .cjs — `import 'radiocarbon/locales/<id>'` registers the locale
- *   (bundlers, browsers, runtimes without node:fs); data is inlined into a globalThis store shared by
- *   every copy of the library, closures resolve to the functions bundled in the main entry.
+ * - dist/locales/<id>.js: registers the messages and ported functions of a locale, under every id
+ *   with the same messages (package.json "exports" sends those ids to this file)
+ * - dist/locales/load.cjs: the Node loader's id → file lookup
+ * - dist/data/tz.js: registers the timezone dataset
+ * Each is a plain script without imports or exports that writes to a globalThis store shared by every
+ * copy of the library. One file therefore serves `import`, `require()`, bundlers and the Node loader;
+ * the package.json beside it ("type": "commonjs") lets require() read it on every Node version.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
+import { localeExports, localeFiles, packMessages } from './pack.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SRC = join(ROOT, 'src/locales/data');
+const FUNCTIONS = join(ROOT, 'src/locales/functions');
 const OUT = join(ROOT, 'dist/locales');
-mkdirSync(join(OUT, 'data'), { recursive: true });
-let n = 0;
-for (const file of readdirSync(SRC).filter((f) => f.endsWith('.json'))) {
-  const id = file.slice(0, -5);
-  const json = readFileSync(join(SRC, file), 'utf8');
-  JSON.parse(json); // fail the build on a broken file
-  copyFileSync(join(SRC, file), join(OUT, 'data', file));
-  // no import of the library: the data goes to the globalThis store read by src/i18n/registry.ts
-  const body = `const k = Symbol.for('radiocarbon.localeData');\n(globalThis[k] ??= new Map()).set(${JSON.stringify(id)}, ${json});\n`;
-  writeFileSync(join(OUT, `${id}.js`), `${body}export {};\n`);
-  writeFileSync(join(OUT, `${id}.cjs`), `'use strict';\n${body}`);
-  n++;
-}
-writeFileSync(join(OUT, 'locale.d.ts'), '// Registers a locale as a side effect.\nexport {};\n');
-console.log(`locales: ${n} modules + data files`);
+const SCRIPT_PACKAGE = '{"type":"commonjs"}\n';
+mkdirSync(OUT, { recursive: true });
 
-// timezone dataset (D-12): dist/data/tz.json for the Node loader, radiocarbon/data/tz for other runtimes
+/** "<locale>" of a "<locale>:<line>" id → minified code that adds that file's functions to the store. */
+const functionCode = new Map();
+for (const file of readdirSync(FUNCTIONS).filter((f) => f.endsWith('.ts') && !['index.ts', 'types.ts'].includes(f))) {
+  const id = file.slice(0, -3);
+  const { outputFiles } = await build({
+    stdin: { contents: `import { fns } from './${file}'; Object.assign(globalThis[Symbol.for('radiocarbon.localeFunctions')] ??= {}, fns);`, resolveDir: FUNCTIONS, loader: 'ts' },
+    bundle: true, minify: true, charset: 'utf8', format: 'iife', target: 'es2022', write: false,
+  });
+  functionCode.set(id, outputFiles[0].text.trim());
+}
+
+const { exports } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+const shipped = Object.fromEntries(Object.entries(exports).filter(([k]) => k.startsWith('./locales/')));
+if (!isDeepStrictEqual(shipped, localeExports())) throw new Error('package.json "exports" is stale: run node tools/locales/build-locale-index.mjs');
+
+const files = localeFiles();
+const aliases = {};
+for (const { file, ids, messages } of files) {
+  const owners = new Set(Object.values(messages).filter((v) => v?.$fn).map((v) => v.$fn.split(':')[0]));
+  const code = [...owners].map((owner) => {
+    if (!functionCode.has(owner)) throw new Error(`${file}: no ported functions for "${owner}"`);
+    return `${functionCode.get(owner)}\n`;
+  });
+  const packed = JSON.stringify(packMessages(messages));
+  writeFileSync(join(OUT, `${file}.js`), `${code.join('')}for(const id of ${JSON.stringify(ids)})(globalThis[Symbol.for('radiocarbon.locales.2')]??=new Map).set(id,{packed:${packed}});\n`);
+  for (const id of ids) if (id !== file) aliases[id] = file;
+}
+writeFileSync(join(OUT, 'load.cjs'), `const files=${JSON.stringify(aliases)};module.exports=id=>require('./'+(files[id]??id)+'.js');\n`);
+writeFileSync(join(OUT, 'package.json'), SCRIPT_PACKAGE);
+writeFileSync(join(OUT, 'locale.d.ts'), '// Registers a locale as a side effect.\nexport {};\n');
+console.log(`locales: ${files.length} modules for ${files.length + Object.keys(aliases).length} locales`);
+
 const DATA = join(ROOT, 'dist/data');
 mkdirSync(DATA, { recursive: true });
-const tzJson = readFileSync(join(ROOT, 'src/data/tz.json'), 'utf8');
-JSON.parse(tzJson);
-copyFileSync(join(ROOT, 'src/data/tz.json'), join(DATA, 'tz.json'));
-const tzBody = `const k = Symbol.for('radiocarbon.tzData');\n(globalThis[k] ??= {}).data = ${tzJson};\n`;
-writeFileSync(join(DATA, 'tz.js'), `${tzBody}export {};\n`);
-writeFileSync(join(DATA, 'tz.cjs'), `'use strict';\n${tzBody}`);
+const tz = JSON.parse(readFileSync(join(ROOT, 'src/data/tz.json'), 'utf8'));
+writeFileSync(join(DATA, 'tz.js'), `(globalThis[Symbol.for('radiocarbon.tzData')]??={}).data=${JSON.stringify(tz)};\n`);
+writeFileSync(join(DATA, 'package.json'), SCRIPT_PACKAGE);
 writeFileSync(join(DATA, 'tz.d.ts'), '// Registers the PHP timezone dataset (abbreviations, locations, identifier lists) as a side effect.\nexport {};\n');
-console.log('timezone dataset: dist/data/tz.{json,js,cjs}');
+console.log('timezone dataset: dist/data/tz.js');
 
 // radiocarbon/testing: wrappers over the main entry, so they share its default factory in ESM and CJS
 // (the same functions as src/testing.ts, whose declarations tsc emits as dist/testing.d.ts)

@@ -8,7 +8,7 @@
  * Exit code 1 on any failure. Needs network access for the tarball's dependencies.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import * as nodeModule from 'node:module';
 const require_ = () => nodeModule;
@@ -58,6 +58,36 @@ travelBack();
 if (out.join('|') !== '2026-02-28|4 Tage zuvor') { console.error(out); process.exit(1); }
 console.log('cjs ok', out.join(' | '));
 `);
+  // every shipped locale, loaded on demand by the ESM and the CommonJS build, against src/
+  const expected = {};
+  for (const f of readdirSync(join(ROOT, 'src/locales/data'))) {
+    const { messages } = JSON.parse(readFileSync(join(ROOT, 'src/locales/data', f), 'utf8'));
+    expected[f.slice(0, -5)] = Object.values(messages).filter((v) => v?.$fn).map((v) => v.$fn);
+  }
+  writeFileSync(join(dir, 'expected.json'), JSON.stringify(expected));
+  const autoload = `
+const expected = JSON.parse(require('node:fs').readFileSync('expected.json', 'utf8'));
+const store = (n) => globalThis[Symbol.for('radiocarbon.' + n)];
+const ids = Object.keys(expected);
+for (const id of ids) {
+  Carbon.parse('2026-06-15', 'UTC').locale(id).isoFormat('LLLL');
+  if (!store('locales.2').has(id)) throw new Error('locale not loaded: ' + id);
+  for (const fn of expected[id]) if (typeof store('localeFunctions')[fn] !== 'function') throw new Error(id + ': missing ' + fn);
+}
+const ru = Carbon.parse('2026-06-15 10:00', 'UTC').locale('ru').diffForHumans('2026-06-22 10:00');
+const tz = Carbon.parse('2026-06-15', 'Asia/Karachi').format('T');
+if (ru !== 'неделю до' && ru !== '1 неделю до') throw new Error(ru);
+if (tz !== 'PKT') throw new Error(tz);
+console.log(ids.length + ' locales and the timezone dataset loaded on demand');
+`;
+  writeFileSync(join(dir, 'autoload.cjs'), `const { Carbon } = require('radiocarbon');${autoload}`);
+  writeFileSync(join(dir, 'autoload.mjs'), `import { createRequire } from 'node:module';import { Carbon } from 'radiocarbon';const require = createRequire(import.meta.url);${autoload}`);
+  writeFileSync(join(dir, 'names.cjs'), `
+const lib = require('radiocarbon');
+for (const n of ['Carbon', 'CarbonImmutable', 'CarbonBase', 'CarbonError', 'InvalidFormatError', 'Unit', 'WeekDay', 'Month', 'OverflowMode']) if (lib[n].name !== n) throw new Error(n + ' is named ' + lib[n].name);
+console.log('class names ok');
+`);
+
   const consumer = `
 import { CarbonImmutable, Carbon, CarbonInterval, CarbonPeriod, type CarbonMacros } from 'radiocarbon';
 import { travelTo } from 'radiocarbon/testing';
@@ -86,6 +116,21 @@ export { payday, day, iv, p, human, generated, checks, counts, until, wrong };
   writeFileSync(join(dir, 'tsconfig.bundler.json'), tsconfig({ module: 'esnext', moduleResolution: 'bundler' }).replace('}}', '},"files":["consumer.mts"]}'));
 
   check('ESM smoke (main, locale module, data/tz, testing)', () => run('node', ['esm.mjs']));
+  check('ESM: locales and timezone data load on demand', () => run('node', ['autoload.mjs']));
+  check('CommonJS: locales and timezone data load on demand', () => run('node', ['autoload.cjs']));
+  check('public class names', () => run('node', ['names.cjs']));
+  // a fresh process per format: every documented import path registers its own id
+  const paths = Object.keys(expected).map((id) => `radiocarbon/locales/${id}`);
+  const registered = `
+const store = globalThis[Symbol.for('radiocarbon.locales.2')];
+const missing = ${JSON.stringify(Object.keys(expected))}.filter((id) => !store.has(id));
+if (missing.length > 0) throw new Error('not registered: ' + missing);
+console.log(store.size + ' import paths');
+`;
+  writeFileSync(join(dir, 'paths.mjs'), `${paths.map((p) => `import ${JSON.stringify(p)};`).join('\n')}${registered}`);
+  writeFileSync(join(dir, 'paths.cjs'), `${paths.map((p) => `require(${JSON.stringify(p)});`).join('\n')}${registered}`);
+  check('ESM: every locale import path', () => run('node', ['paths.mjs']));
+  check('CommonJS: every locale import path', () => run('node', ['paths.cjs']));
   // an application bundle minified without keepNames must still serialize the right class
   writeFileSync(join(dir, 'minified-entry.mjs'), `
 import { CarbonImmutable, Carbon } from 'radiocarbon';
@@ -101,6 +146,15 @@ console.log('minified bundle ok', JSON.parse(s).class);
     return run('node', ['minified-out.mjs']);
   });
   check('CommonJS smoke (main, locale module, testing)', () => run('node', ['cjs.cjs']));
+  // Node before 22.12 and Jest cannot require() ES modules
+  check('CommonJS without require(esm)', () => run('node', ['--no-experimental-require-module', 'cjs.cjs']));
+  // webpack, Vite and Next.js treat `new URL(…, import.meta.url)` as an asset to resolve and emit
+  check('no asset URLs for bundlers to follow', () => {
+    const dist = join(dir, 'node_modules/radiocarbon/dist');
+    const bad = readdirSync(dist).filter((f) => /\.c?js$/.test(f) && /new URL\([^)]*import\.meta\.url/.test(readFileSync(join(dist, f), 'utf8')));
+    if (bad.length > 0) throw new Error(bad.join(', '));
+    return 'ok';
+  });
   const projectTsc = join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'tsc.cmd' : 'tsc');
   check('types: TypeScript 5, nodenext, ESM + CJS consumers', () => run('npx', ['--yes', '-p', 'typescript@5', 'tsc', '-p', 'tsconfig.node.json']) || 'ok');
   check('types: TypeScript 5, bundler resolution', () => run('npx', ['--yes', '-p', 'typescript@5', 'tsc', '-p', 'tsconfig.bundler.json']) || 'ok');

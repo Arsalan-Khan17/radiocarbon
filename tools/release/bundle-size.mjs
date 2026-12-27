@@ -35,7 +35,7 @@ Measured by \`tools/release/bundle-size.mjs\` for radiocarbon ${pkg.version} (es
 ${rows.join('\n')}
 
 Notes:
-- The main bundle always contains English and the 142 ported locale functions (see docs/LIMITATIONS.md). Other locales and the timezone dataset are separate, opt-in imports.
+- The main bundle always contains English. Other locales, each with its own ported functions, and the timezone dataset are separate, opt-in imports.
 - Tree-shaking cannot drop unused Carbon methods: they are installed on the class prototypes as a side effect, as Carbon exposes them all on every instance.
 `;
 writeFileSync(join(ROOT, 'docs/bundle-size.md'), md);
