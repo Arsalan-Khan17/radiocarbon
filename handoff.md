@@ -19,11 +19,12 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M6 Compatibility and release | **Complete — approved 2026-12-25, released as v0.6.0** | 2026-12-25 | [below](#m6--compatibility-and-release-2026-12-25) |
 | v1.0.0 Stable release | **Released 2026-12-26: tagged v1.0.0, published to npm; docs site at radiocarbon.js.org** | 2026-12-26 | [below](#v100--stable-release-2026-12-26) |
 | v1.1.0 Smaller package, bundler fixes | **Released 2026-12-27 (UTC): tagged v1.1.0, published to npm** | 2026-12-28 | [below](#110-size-reduction-and-bundler-fixes-2026-12-28) |
+| v1.2.0 `radiocarbon/lite` | **Released 2026-12-27 (UTC): tagged v1.2.0, published to npm** | 2026-12-28 | below |
 | M7 Hardening and 1.0.0-rc.1 | **Complete — approved 2026-12-25; v1.0.0-rc.1 tagged and published to npm (2026-12-26)** | 2026-12-25 | [below](#m7--hardening-and-100-rc1-2026-12-25) |
 
 ---
 
-## radiocarbon/lite, planned as 1.2.0 (2026-12-28, branch `lite`, pull request open)
+## 1.2.0: radiocarbon/lite (2026-12-28)
 
 ### Goal
 
@@ -50,9 +51,10 @@ The full library puts about 100 KiB gzipped into a web bundle. Its methods sit o
 - 216/216 tests on both Temporal engines, 135/135 browser tests, 15/15 package checks. Vite and webpack pages built from the packed tarball give the full library's text in Chromium, Firefox and WebKit.
 - Speed on 5,000 different dates: `isoFormat` 21 µs (full 11), `diffForHumans` 21 µs (full 31), `addMonth` 15 µs (full 6), `diffInMonths` 34 µs (full 51).
 
-### Not done
+### Release
 
-- Not tagged or published. Version set to 1.2.0 in the pull request; the owner publishes to npm by hand. The documentation site has its own pull request, to merge after 1.2.0 is on npm.
+- Merged (4cf1cee) and tagged `v1.2.0`. CI publishing failed with the known npm 404, so the owner published by hand. The npm package's `dist` is identical to the tested build.
+- The documentation site uses 1.2.0 and has the page "Lite or full".
 
 ## 1.1.0: size reduction and bundler fixes (2026-12-28)
 

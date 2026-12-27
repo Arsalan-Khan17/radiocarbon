@@ -41,6 +41,6 @@ Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 
 
 | Item | Status |
 |---|---|
-| npm | Published: 1.1.0 (`latest`), 1.0.1, 1.0.0 and the release candidates 1.0.0-rc.1 to rc.3. CI publishing (trusted publishing) is blocked by an npm registry bug for repositories that use GitHub's immutable OIDC subject format ([npm/cli#9969](https://github.com/npm/cli/issues/9969)), so versions are published by hand and have no provenance attestation |
+| npm | Published: 1.2.0 (`latest`), 1.1.0, 1.0.1, 1.0.0 and the release candidates 1.0.0-rc.1 to rc.3. CI publishing (trusted publishing) is blocked by an npm registry bug for repositories that use GitHub's immutable OIDC subject format ([npm/cli#9969](https://github.com/npm/cli/issues/9969)), so versions are published by hand and have no provenance attestation |
 | CI | Tests on Node 22/24/26 × two engines, browser tests (Chromium, Firefox, WebKit × native/polyfill), lint, package check, `arethetypeswrong`, examples, bundle size, API reference |
 | Linting | oxlint, zero warnings (`npm run lint`). ESLint with typescript-eslint cannot run: it does not support TypeScript 7 (D-25) |
