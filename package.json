@@ -1804,6 +1804,9 @@
       "native": [
         "dist/native.d.ts"
       ],
+      "lite": [
+        "dist/lite/index.d.ts"
+      ],
       "testing": [
         "dist/testing.d.ts"
       ],
