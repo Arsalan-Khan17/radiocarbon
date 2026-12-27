@@ -23,6 +23,37 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 
 ---
 
+## radiocarbon/lite, planned as 1.2.0 (2026-12-28, branch `lite`, pull request open)
+
+### Goal
+
+The full library puts about 100 KiB gzipped into a web bundle. Its methods sit on prototypes, so bundlers cannot drop them, and removing every optional part still left about 39 KiB. Lite is a separate small core on `Date` and `Intl`.
+
+### What was built
+
+- `src/lite/`: `zone.ts` (offsets, wall clock, differences), `locale.ts` (messages and plural rules from the shared locale store), `index.ts` (the classes), `methods.ts` (types of the generated methods).
+- Its own tsup build, so it shares no chunk with the full library. New `./lite` export and `sideEffects` entries.
+- Tests: `tests/compatibility/lite.test.ts` (PHP results), `tests/unit/lite.test.ts` (random comparison with the full library), `tests/browser/lite.browser.test.ts`, two more package checks, lite types in the package consumers, a 9 KiB limit in `npm run size`.
+- `tests/compatibility/known.ts`: the documented differences, moved out of the runner so that both suites use them.
+
+### Decisions
+
+- Unsupported input throws. An argument that only the full library understands throws too; it is not ignored.
+- Milliseconds only. Languages are never loaded automatically.
+- `format('I')` and the zones CET, EET, MET and WET are refused, because Intl cannot give PHP's answer.
+
+### Verification (measured on this machine)
+
+- Size: 8.7 KiB gzipped, 10.0 KiB with French. The estimate given before the build was 6 to 8 KiB.
+- PHP Carbon results: 22,053 cases run, 21,950 identical, 103 documented differences shared with the full library (102 from the platform's timezone database, 1 `toString()`).
+- Against the full library: 15 groups of methods, 4,000 random samples each, no difference.
+- 216/216 tests on both Temporal engines, 135/135 browser tests, 15/15 package checks. Vite and webpack pages built from the packed tarball give the full library's text in Chromium, Firefox and WebKit.
+- Speed on 5,000 different dates: `isoFormat` 21 µs (full 11), `diffForHumans` 21 µs (full 31), `addMonth` 15 µs (full 6), `diffInMonths` 34 µs (full 51).
+
+### Not done
+
+- Not tagged or published. Version set to 1.2.0 in the pull request; the owner publishes to npm by hand. The documentation site has its own pull request, to merge after 1.2.0 is on npm.
+
 ## 1.1.0: size reduction and bundler fixes (2026-12-28)
 
 Branch `reduce-size`, from `main` at 1.0.1. Pull request https://github.com/Arsalan-Khan17/radiocarbon/pull/1. The owner chose to skip the release candidate after trials in throwaway projects.

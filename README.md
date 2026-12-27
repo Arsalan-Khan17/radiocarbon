@@ -45,7 +45,7 @@ radiocarbon is an independent project. It is not affiliated with or endorsed by 
 
 ## Status
 
-**Version 1.1.0.** The public API is stable and follows [semantic versioning](https://semver.org/): breaking changes only in a new major version. Please report problems on the [issue tracker](https://github.com/Arsalan-Khan17/radiocarbon/issues).
+**Version 1.2.0.** The public API is stable and follows [semantic versioning](https://semver.org/): breaking changes only in a new major version. Please report problems on the [issue tracker](https://github.com/Arsalan-Khan17/radiocarbon/issues).
 
 - **Compatibility:** 50,494 of 50,636 test cases give exactly PHP Carbon's output. Each of the other 142 is a documented difference with a stated reason, and 112 of them come from differences between PHP's timezone database and the JavaScript engine's ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated)).
 - **Coverage:** every public API member has a test. 95% are compared directly with PHP output ([coverage](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/coverage.md)).
@@ -101,7 +101,7 @@ Only the npm command is tested by this project; the others are the standard comm
 You can also install straight from the [GitHub repository](https://github.com/Arsalan-Khan17/radiocarbon), for example to try a fix before it is published:
 
 ```sh
-npm install github:Arsalan-Khan17/radiocarbon#v1.1.0   # a release tag (recommended)
+npm install github:Arsalan-Khan17/radiocarbon#v1.2.0   # a release tag (recommended)
 npm install github:Arsalan-Khan17/radiocarbon#main          # the latest commit on main
 npm install github:Arsalan-Khan17/radiocarbon#<commit-sha>  # one exact commit
 ```
@@ -111,7 +111,7 @@ In `package.json`, the same reference looks like this:
 ```json
 {
   "dependencies": {
-    "radiocarbon": "github:Arsalan-Khan17/radiocarbon#v1.1.0"
+    "radiocarbon": "github:Arsalan-Khan17/radiocarbon#v1.2.0"
   }
 }
 ```
@@ -133,6 +133,19 @@ const { Carbon } = require('radiocarbon');
 ```
 
 TypeScript declarations are included, for both ES modules and CommonJS. They do not require `@types/node`.
+
+### In a web page
+
+`radiocarbon/lite` has the methods most pages need in 8.7 KiB gzipped, with the same names and results:
+
+```ts
+import { CarbonImmutable } from 'radiocarbon/lite';
+
+CarbonImmutable.parse('2026-03-29T09:00:00Z').setTimezone('Asia/Karachi').isoFormat('LLLL');
+// Sunday, March 29, 2026 2:00 PM
+```
+
+It leaves out periods, intervals, macros and phrases such as `next friday`. [What it has and what it does not](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/LITE.md).
 
 ## Quick start
 
@@ -656,7 +669,7 @@ radiocarbon runs in every current browser engine. CI runs the test suite in Chro
 - **`radiocarbon/native`:** includes no polyfill. It throws at import time if the runtime has no usable Temporal.
 - **`configureEngine(TemporalImplementation, 'name')`:** switches to another implementation, such as `@js-temporal/polyfill`.
 
-**Bundle size.** The main entry is about 87 KiB gzipped, plus 19 KiB for the polyfill. An extra locale such as French adds 1.5 KiB, and the timezone dataset 48 KiB ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md)). Carbon's methods live on the class prototypes, so unused methods cannot be tree-shaken.
+**Bundle size.** `radiocarbon/lite` is 8.7 KiB gzipped. The main entry is about 87 KiB gzipped, plus 19 KiB for the polyfill. An extra locale such as French adds 1.5 KiB, and the timezone dataset 48 KiB ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md)). Carbon's methods live on the class prototypes, so unused methods cannot be tree-shaken.
 
 ## Coming from PHP Carbon
 

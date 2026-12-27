@@ -1,6 +1,6 @@
 {
   "name": "radiocarbon",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Carbon, the PHP date library used by Laravel, ported to TypeScript and built on the Temporal API",
   "keywords": [
     "carbon",
@@ -21,6 +21,9 @@
   "sideEffects": [
     "./src/index.ts",
     "./src/native.ts",
+    "./src/lite/index.ts",
+    "./dist/lite/index.js",
+    "./dist/lite/index.cjs",
     "./src/carbon/**",
     "./src/parsing/construct.ts",
     "./dist/index.js",
@@ -65,6 +68,16 @@
       "require": {
         "types": "./dist/native.d.cts",
         "default": "./dist/native.cjs"
+      }
+    },
+    "./lite": {
+      "import": {
+        "types": "./dist/lite/index.d.ts",
+        "default": "./dist/lite/index.js"
+      },
+      "require": {
+        "types": "./dist/lite/index.d.cts",
+        "default": "./dist/lite/index.cjs"
       }
     },
     "./testing": {
@@ -1790,6 +1803,9 @@
     "*": {
       "native": [
         "dist/native.d.ts"
+      ],
+      "lite": [
+        "dist/lite/index.d.ts"
       ],
       "testing": [
         "dist/testing.d.ts"

@@ -10,15 +10,12 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { createHash } from 'node:crypto';
+import { known, stableKey } from './known.js';
 import { Carbon, CarbonImmutable, CarbonBase, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, OverflowMode, CarbonTimeZone, setDefaultTimezone, WeekDay, Month, Unit, CarbonError, Translator, Language, FactoryImmutable, MessageCatalogue } from '../../src/index.js';
 
 const ROOT = join(__dirname, '..', '..');
 const EXPECTED = join(ROOT, 'tests/fixtures/expected');
 const REPORT = join(ROOT, 'tests/compatibility/.report');
-const known: Record<string, string> = existsSync(join(__dirname, 'known-divergences.json'))
-  ? JSON.parse(readFileSync(join(__dirname, 'known-divergences.json'), 'utf8')).cases
-  : {};
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 const CLASSES: Record<string, unknown> = { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, CarbonPeriodImmutable, CarbonTimeZone, WeekDay, Month, Unit, FactoryImmutable, Translator, Language };
@@ -84,13 +81,6 @@ function encode(value: unknown): Json {
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, encode(v)]));
   }
   return (value ?? null) as Json;
-}
-
-/** A case's identity that survives regeneration (sequential ids shift when cases are added). */
-function stableKey(area: string, caseInput: object): string {
-  const c = caseInput as Record<string, unknown>;
-  const input = ['class', 'date', 'receiver', 'call', 'chain', 'static', 'settings', 'locale', 'testNow', 'defaultTz'].map((k) => c[k] ?? null);
-  return `${area}:${createHash('sha1').update(JSON.stringify(input)).digest('hex').slice(0, 16)}`;
 }
 
 function same(a: Json, b: Json): boolean {

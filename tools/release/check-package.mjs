@@ -58,6 +58,22 @@ travelBack();
 if (out.join('|') !== '2026-02-28|4 Tage zuvor') { console.error(out); process.exit(1); }
 console.log('cjs ok', out.join(' | '));
 `);
+  // radiocarbon/lite alone, then beside the full library, which rewrites the shared locale store
+  const lite = (load, format) => `
+${load('radiocarbon/locales/fr')}
+${load('radiocarbon/lite', '{ Carbon, CarbonImmutable }')}
+const d = CarbonImmutable.parse('2026-03-29 00:30', 'Europe/London').locale('fr');
+const run = () => [d.addHour().toIso8601String(), d.isoFormat('LLLL'), d.diffForHumans('2026-02-01 00:30', { parts: 2 }), Carbon.name].join('|');
+const expected = '2026-03-29T02:30:00+01:00|dimanche 29 mars 2026 00:30|1 mois 4 semaines après|Carbon';
+if (run() !== expected) { console.error(run()); process.exit(1); }
+${format === 'esm' ? "const full = await import('radiocarbon');" : "const full = require('radiocarbon');"}
+if (full.Carbon === Carbon) throw new Error('lite must not contain the full library');
+const same = full.CarbonImmutable.parse('2026-03-29 00:30', 'Europe/London').locale('fr');
+if (run() !== expected || same.isoFormat('LLLL') !== d.isoFormat('LLLL') || CarbonImmutable.parse(same).toJSON() !== same.toJSON()) { console.error(run()); process.exit(1); }
+console.log('lite ${format} ok');
+`;
+  writeFileSync(join(dir, 'lite.mjs'), lite((id, names) => (names ? `import ${names} from '${id}';` : `import '${id}';`), 'esm'));
+  writeFileSync(join(dir, 'lite.cjs'), lite((id, names) => (names ? `const ${names} = require('${id}');` : `require('${id}');`), 'cjs'));
   // every shipped locale, loaded on demand by the ESM and the CommonJS build, against src/
   const expected = {};
   for (const f of readdirSync(join(ROOT, 'src/locales/data'))) {
@@ -91,6 +107,7 @@ console.log('class names ok');
   const consumer = `
 import { CarbonImmutable, Carbon, CarbonInterval, CarbonPeriod, type CarbonMacros } from 'radiocarbon';
 import { travelTo } from 'radiocarbon/testing';
+import { CarbonImmutable as Lite, type HumanDiffOptions } from 'radiocarbon/lite';
 declare module 'radiocarbon' { interface CarbonMacros { isPayday(): boolean } }
 travelTo('2026-01-01');
 const d: CarbonImmutable = CarbonImmutable.parse('2026-06-25');
@@ -106,6 +123,14 @@ const counts: number[] = [d.hourOfWeek(), d.daysInQuarter(), d.diffInUTCDays('20
 const until: CarbonPeriod = Carbon.parse('2026-06-01').daysUntil('2026-06-05');
 // @ts-expect-error a CarbonImmutable is not a string
 const wrong: string = d;
+const liteDate: Lite = Lite.parse('2026-06-25').addMonthsNoOverflow(2).startOfWeek(1).locale('fr').setTimezone('UTC').year(2027);
+const options: HumanDiffOptions = { parts: 2, join: true };
+const liteResults: [string, number, boolean] = [liteDate.diffForHumans(d, options), liteDate.diffInMonths(new Date()), liteDate.isMonday()];
+// @ts-expect-error periods are not in lite
+liteDate.daysUntil('2026-07-01');
+// @ts-expect-error not a unit
+liteDate.add(1, 'fortnight');
+export { liteDate, liteResults };
 export type M = CarbonMacros;
 export { payday, day, iv, p, human, generated, checks, counts, until, wrong };
 `;
@@ -116,6 +141,8 @@ export { payday, day, iv, p, human, generated, checks, counts, until, wrong };
   writeFileSync(join(dir, 'tsconfig.bundler.json'), tsconfig({ module: 'esnext', moduleResolution: 'bundler' }).replace('}}', '},"files":["consumer.mts"]}'));
 
   check('ESM smoke (main, locale module, data/tz, testing)', () => run('node', ['esm.mjs']));
+  check('ESM: radiocarbon/lite', () => run('node', ['lite.mjs']));
+  check('CommonJS: radiocarbon/lite', () => run('node', ['--no-experimental-require-module', 'lite.cjs']));
   check('ESM: locales and timezone data load on demand', () => run('node', ['autoload.mjs']));
   check('CommonJS: locales and timezone data load on demand', () => run('node', ['autoload.cjs']));
   check('public class names', () => run('node', ['names.cjs']));

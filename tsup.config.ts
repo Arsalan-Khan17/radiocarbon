@@ -19,6 +19,8 @@ const shared: Options = {
 };
 
 export default defineConfig([
+  // On its own, without the chunk that index and native share: that chunk is most of the full library
+  { ...shared, entry: { 'lite/index': 'src/lite/index.ts' }, splitting: false, shims: false, format: ['esm', 'cjs'] },
   { ...shared, format: ['esm'] },
   // temporal-polyfill is published as ES modules only. require() of an ES module fails on Node before
   // 22.12 and in Jest, so the CommonJS build contains it.

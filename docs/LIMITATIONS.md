@@ -1,6 +1,6 @@
 # Known limitations
 
-The current limits of radiocarbon 1.1.0, collected from the milestone log ([handoff.md](../handoff.md)). Behaviours that differ from PHP Carbon *on purpose* are listed separately in [API-COMPATIBILITY.md §5](../API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Each entry says why the limit exists and whether it is planned to change.
+The current limits of radiocarbon 1.2.0, collected from the milestone log ([handoff.md](../handoff.md)). Behaviours that differ from PHP Carbon *on purpose* are listed separately in [API-COMPATIBILITY.md §5](../API-COMPATIBILITY.md#5-behavioural-differences-that-cannot-be-eliminated). Each entry says why the limit exists and whether it is planned to change.
 
 Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 50,494 of 50,636 fixture cases identical to PHP Carbon 3.16.1. Each of the 142 differences is explained by a rule in `tools/fixtures/classify-divergences.mjs`, which names the decision behind it. 95.1% of the public API members are called by a PHP-checked case and the other 4.9% by unit tests only ([coverage.md](coverage.md)).
 
@@ -14,6 +14,8 @@ Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 
 | `==` compares object identity | JS semantics | `eq()`, `gt()`, `lt()` …; `<` and `>` work through `valueOf()` |
 | Dates are limited to ±271,821 years; `startOfTime()`/`endOfTime()` return Temporal's limits | Temporal's representable range | — |
 | Precision is microseconds by default (nanoseconds stored; D-03) | Carbon/PHP precision | `settings({ precision: 'nanosecond' })` |
+
+- **`radiocarbon/lite`** covers part of the API, to the millisecond. Its limits are listed in [LITE.md](LITE.md).
 
 ## Data sources
 
