@@ -1,19 +1,22 @@
 #!/usr/bin/env node
 /**
  * Post-build step: ships locale data (TECHNICAL-DECISIONS D-13) and the timezone dataset (D-12).
- * - dist/locales/<id>.js: registers the locale's messages and its ported functions
+ * - dist/locales/<id>.js: registers the messages and ported functions of a locale, under every id
+ *   with the same messages (package.json "exports" sends those ids to this file)
+ * - dist/locales/load.cjs: the Node loader's id → file lookup
  * - dist/data/tz.js: registers the timezone dataset
  * Each is a plain script without imports or exports that writes to a globalThis store shared by every
  * copy of the library. One file therefore serves `import`, `require()`, bundlers and the Node loader;
  * the package.json beside it ("type": "commonjs") lets require() read it on every Node version.
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
+import { localeExports, localeFiles, packMessages } from './pack.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SRC = join(ROOT, 'src/locales/data');
 const FUNCTIONS = join(ROOT, 'src/locales/functions');
 const OUT = join(ROOT, 'dist/locales');
 const SCRIPT_PACKAGE = '{"type":"commonjs"}\n';
@@ -30,21 +33,26 @@ for (const file of readdirSync(FUNCTIONS).filter((f) => f.endsWith('.ts') && !['
   functionCode.set(id, outputFiles[0].text.trim());
 }
 
-let n = 0;
-for (const file of readdirSync(SRC).filter((f) => f.endsWith('.json'))) {
-  const id = file.slice(0, -5);
-  const data = JSON.parse(readFileSync(join(SRC, file), 'utf8')); // fail the build on a broken file
-  const owners = new Set(Object.values(data.messages).filter((v) => v?.$fn).map((v) => v.$fn.split(':')[0]));
+const { exports } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+const shipped = Object.fromEntries(Object.entries(exports).filter(([k]) => k.startsWith('./locales/')));
+if (!isDeepStrictEqual(shipped, localeExports())) throw new Error('package.json "exports" is stale: run node tools/locales/build-locale-index.mjs');
+
+const files = localeFiles();
+const aliases = {};
+for (const { file, ids, messages } of files) {
+  const owners = new Set(Object.values(messages).filter((v) => v?.$fn).map((v) => v.$fn.split(':')[0]));
   const code = [...owners].map((owner) => {
     if (!functionCode.has(owner)) throw new Error(`${file}: no ported functions for "${owner}"`);
     return `${functionCode.get(owner)}\n`;
   });
-  writeFileSync(join(OUT, `${id}.js`), `${code.join('')}(globalThis[Symbol.for('radiocarbon.localeData')]??=new Map).set(${JSON.stringify(id)},${JSON.stringify(data)});\n`);
-  n++;
+  const packed = JSON.stringify(packMessages(messages));
+  writeFileSync(join(OUT, `${file}.js`), `${code.join('')}for(const id of ${JSON.stringify(ids)})(globalThis[Symbol.for('radiocarbon.locales.2')]??=new Map).set(id,{packed:${packed}});\n`);
+  for (const id of ids) if (id !== file) aliases[id] = file;
 }
+writeFileSync(join(OUT, 'load.cjs'), `const files=${JSON.stringify(aliases)};module.exports=id=>require('./'+(files[id]??id)+'.js');\n`);
 writeFileSync(join(OUT, 'package.json'), SCRIPT_PACKAGE);
 writeFileSync(join(OUT, 'locale.d.ts'), '// Registers a locale as a side effect.\nexport {};\n');
-console.log(`locales: ${n} modules`);
+console.log(`locales: ${files.length} modules for ${files.length + Object.keys(aliases).length} locales`);
 
 const DATA = join(ROOT, 'dist/data');
 mkdirSync(DATA, { recursive: true });

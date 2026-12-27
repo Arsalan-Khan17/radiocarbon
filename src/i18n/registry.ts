@@ -25,12 +25,26 @@ export interface LocaleData {
 }
 
 const resolved = new Map<string, Messages>();
-/** Shared by every copy of the library (ESM/CJS builds, native entry); locale modules write here. */
-const GLOBAL_KEY = Symbol.for('radiocarbon.localeData');
-const shared = (): Map<string, LocaleData> => {
-  const g = globalThis as unknown as Record<symbol, Map<string, LocaleData> | undefined>;
+/** A shipped locale as its module stores it: lists and groups are nested (tools/locales/pack.mjs). */
+interface PackedLocale { packed: Record<string, unknown> }
+/**
+ * Shared by every copy of the library (ESM/CJS builds, native entry); locale modules write here.
+ * The key names the format: versions up to 1.0.1 use another one and cannot read packed data.
+ */
+const GLOBAL_KEY = Symbol.for('radiocarbon.locales.2');
+const shared = (): Map<string, LocaleData | PackedLocale> => {
+  const g = globalThis as unknown as Record<symbol, Map<string, LocaleData | PackedLocale> | undefined>;
   return (g[GLOBAL_KEY] ??= new Map());
 };
+/** months: [a, b] → months.0, months.1; formats: {LT} → formats.LT. References ({$fn}, {$float}) stay. */
+export function unpackMessages(packed: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(packed)) {
+    if (value === null || typeof value !== 'object' || '$fn' in value || '$float' in value) out[key] = value;
+    else for (const [k, v] of Object.entries(value)) out[`${key}.${k}`] = v;
+  }
+  return out;
+}
 /** Ported closures by "<locale>:<line>". Only English is bundled; each locale module adds its own. */
 const FUNCTIONS_KEY = Symbol.for('radiocarbon.localeFunctions');
 const localeFunctions = (): LocaleFunctions => {
@@ -75,8 +89,14 @@ export function setLocaleLoader(loader: ((locale: string) => LocaleData | null) 
   customLoader = loader;
 }
 
+function fromStore(locale: string): LocaleData | null {
+  const data = shared().get(locale);
+  if (!data) return null;
+  return 'packed' in data ? { locale, messages: unpackMessages(data.packed) } : data;
+}
+
 function nodeLoad(locale: string): LocaleData | null {
-  return requireBeside(`./locales/${locale}.js`) ? (shared().get(locale) ?? null) : null;
+  return requireBeside('./locales/load.cjs', locale) ? fromStore(locale) : null;
 }
 
 registerLocale(enData as unknown as LocaleData);
@@ -86,7 +106,7 @@ export function getLocaleMessages(locale: string): Messages | null {
   const have = resolved.get(locale);
   if (have) return have;
   if (!/^[A-Za-z0-9_@-]+$/.test(locale)) return null;
-  const data = shared().get(locale) ?? customLoader?.(locale) ?? (KNOWN.has(locale) ? nodeLoad(locale) : null);
+  const data = fromStore(locale) ?? customLoader?.(locale) ?? (KNOWN.has(locale) ? nodeLoad(locale) : null);
   if (!data) return null;
   registerLocale(data);
   return resolved.get(locale) ?? null;

@@ -71,7 +71,7 @@ const store = (n) => globalThis[Symbol.for('radiocarbon.' + n)];
 const ids = Object.keys(expected);
 for (const id of ids) {
   Carbon.parse('2026-06-15', 'UTC').locale(id).isoFormat('LLLL');
-  if (!store('localeData').has(id)) throw new Error('locale not loaded: ' + id);
+  if (!store('locales.2').has(id)) throw new Error('locale not loaded: ' + id);
   for (const fn of expected[id]) if (typeof store('localeFunctions')[fn] !== 'function') throw new Error(id + ': missing ' + fn);
 }
 const ru = Carbon.parse('2026-06-15 10:00', 'UTC').locale('ru').diffForHumans('2026-06-22 10:00');
@@ -119,6 +119,18 @@ export { payday, day, iv, p, human, generated, checks, counts, until, wrong };
   check('ESM: locales and timezone data load on demand', () => run('node', ['autoload.mjs']));
   check('CommonJS: locales and timezone data load on demand', () => run('node', ['autoload.cjs']));
   check('public class names', () => run('node', ['names.cjs']));
+  // a fresh process per format: every documented import path registers its own id
+  const paths = Object.keys(expected).map((id) => `radiocarbon/locales/${id}`);
+  const registered = `
+const store = globalThis[Symbol.for('radiocarbon.locales.2')];
+const missing = ${JSON.stringify(Object.keys(expected))}.filter((id) => !store.has(id));
+if (missing.length > 0) throw new Error('not registered: ' + missing);
+console.log(store.size + ' import paths');
+`;
+  writeFileSync(join(dir, 'paths.mjs'), `${paths.map((p) => `import ${JSON.stringify(p)};`).join('\n')}${registered}`);
+  writeFileSync(join(dir, 'paths.cjs'), `${paths.map((p) => `require(${JSON.stringify(p)});`).join('\n')}${registered}`);
+  check('ESM: every locale import path', () => run('node', ['paths.mjs']));
+  check('CommonJS: every locale import path', () => run('node', ['paths.cjs']));
   // an application bundle minified without keepNames must still serialize the right class
   writeFileSync(join(dir, 'minified-entry.mjs'), `
 import { CarbonImmutable, Carbon } from 'radiocarbon';
