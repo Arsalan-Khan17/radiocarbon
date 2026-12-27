@@ -30,8 +30,8 @@ Branch `reduce-size`, from `main` at 1.0.1. Pull request https://github.com/Arsa
 
 | Measured | 1.0.1 | Now |
 |---|---|---|
-| npm download (packed) | 2.10 MB | 0.52 MB |
-| Unpacked / files | 15.54 MB / 2,762 | 2.70 MB / 702 |
+| npm download (packed) | 2.10 MB | 0.55 MB |
+| Unpacked / files | 15.54 MB / 2,762 | 2.85 MB / 702 |
 | App bundle, gzip, without / with polyfill | 101.3 / 120.2 KiB | 87.3 / 106.0 KiB |
 
 - **Shared locale files:** 824 locales have 413 distinct sets of messages. Each set ships once and registers all its ids; `exports` in package.json maps the other 411 ids to it. `tools/locales/build-locale-index.mjs` writes those entries, and the build fails if they are stale.
