@@ -146,6 +146,15 @@ console.log('minified bundle ok', JSON.parse(s).class);
     return run('node', ['minified-out.mjs']);
   });
   check('CommonJS smoke (main, locale module, testing)', () => run('node', ['cjs.cjs']));
+  // Node before 22.12 and Jest cannot require() ES modules
+  check('CommonJS without require(esm)', () => run('node', ['--no-experimental-require-module', 'cjs.cjs']));
+  // webpack, Vite and Next.js treat `new URL(…, import.meta.url)` as an asset to resolve and emit
+  check('no asset URLs for bundlers to follow', () => {
+    const dist = join(dir, 'node_modules/radiocarbon/dist');
+    const bad = readdirSync(dist).filter((f) => /\.c?js$/.test(f) && /new URL\([^)]*import\.meta\.url/.test(readFileSync(join(dist, f), 'utf8')));
+    if (bad.length > 0) throw new Error(bad.join(', '));
+    return 'ok';
+  });
   const projectTsc = join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'tsc.cmd' : 'tsc');
   check('types: TypeScript 5, nodenext, ESM + CJS consumers', () => run('npx', ['--yes', '-p', 'typescript@5', 'tsc', '-p', 'tsconfig.node.json']) || 'ok');
   check('types: TypeScript 5, bundler resolution', () => run('npx', ['--yes', '-p', 'typescript@5', 'tsc', '-p', 'tsconfig.bundler.json']) || 'ok');

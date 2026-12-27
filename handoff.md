@@ -22,9 +22,11 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 
 ---
 
-## 1.1.0-rc.1: size reduction (2026-12-28, not published)
+## 1.1.0: size reduction and bundler fixes (2026-12-28)
 
-Branch `reduce-size`, from `main` at 1.0.1. Version set to 1.1.0-rc.1; not merged, tagged or published.
+Branch `reduce-size`, from `main` at 1.0.1. Pull request https://github.com/Arsalan-Khan17/radiocarbon/pull/1. The owner chose to skip the release candidate after trials in throwaway projects.
+
+**Trials:** the same application ran on 1.0.1 and on this version in Node 24, Node 22.3, Deno, Jest, TypeScript, Vite, webpack and Next.js, the web ones in Chromium, Firefox and WebKit. They found four bugs in 1.0.1 (webpack build, Next.js server locales, extra files in Vite output, `require()` in Jest and Node 22.3); see the changelog.
 
 | Measured | 1.0.1 | Now |
 |---|---|---|
@@ -40,7 +42,7 @@ Branch `reduce-size`, from `main` at 1.0.1. Version set to 1.1.0-rc.1; not merge
 - **Build:** no source maps, a shared CommonJS chunk, whitespace minified with identifiers kept, `keepNames` replaced by pinned class names.
 - **Tests:** the sources have no built locale files, so `tests/setup/data.ts` fills the stores. The real loader is tested on all 824 locales, in ESM and CommonJS, by `check:package`.
 
-Verified: 181/181 tests on both engines, 126/126 browser tests, `check:package` 11/11, `arethetypeswrong` clean, examples pass, a Vite 8 build runs. 38,382 outputs over all 824 locales are identical between the 1.0.1 and new builds.
+Verified: 181/181 tests on both engines, 126/126 browser tests, `check:package` 13/13, `arethetypeswrong` clean, examples pass, a Vite 8 build runs. 38,382 outputs over all 824 locales are identical between the 1.0.1 and new builds.
 
 Not done: the language-name list (about 8.6 KiB gzipped) stays in the main bundle, because moving it would break browser users of `Language`. A bundle of a few KB is not possible with this API: methods live on the prototypes and cannot be tree-shaken.
 
