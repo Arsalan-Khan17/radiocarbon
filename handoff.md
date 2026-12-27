@@ -18,6 +18,7 @@ Reference: nesbot/carbon **3.16.1** (pinned in `tools/carbon-reference/composer.
 | M5 Advanced Carbon features | **Complete — approved 2026-12-25, released as v0.5.0** | 2026-12-25 | [below](#m5--advanced-carbon-features-2026-12-25) |
 | M6 Compatibility and release | **Complete — approved 2026-12-25, released as v0.6.0** | 2026-12-25 | [below](#m6--compatibility-and-release-2026-12-25) |
 | v1.0.0 Stable release | **Released 2026-12-26: tagged v1.0.0, published to npm; docs site at radiocarbon.js.org** | 2026-12-26 | [below](#v100--stable-release-2026-12-26) |
+| v1.1.0 Smaller package, bundler fixes | **Released 2026-12-27 (UTC): tagged v1.1.0, published to npm** | 2026-12-28 | [below](#110-size-reduction-and-bundler-fixes-2026-12-28) |
 | M7 Hardening and 1.0.0-rc.1 | **Complete — approved 2026-12-25; v1.0.0-rc.1 tagged and published to npm (2026-12-26)** | 2026-12-25 | [below](#m7--hardening-and-100-rc1-2026-12-25) |
 
 ---
@@ -43,6 +44,10 @@ Branch `reduce-size`, from `main` at 1.0.1. Pull request https://github.com/Arsa
 - **Tests:** the sources have no built locale files, so `tests/setup/data.ts` fills the stores. The real loader is tested on all 824 locales, in ESM and CommonJS, by `check:package`.
 
 Verified: 181/181 tests on both engines, 126/126 browser tests, `check:package` 13/13, `arethetypeswrong` clean, examples pass, a Vite 8 build runs. 38,382 outputs over all 824 locales are identical between the 1.0.1 and new builds.
+
+**Release:** merged and tagged `v1.1.0` (d470498). CI publishing failed with the known npm 404, so the owner published by hand; npm accepted it at 20:05 UTC and listed it at 20:09 UTC. Measured on the registry: `gitHead` is the tagged commit, `latest` → 1.1.0, `next` → 1.0.1, 702 files, 2,854,858 bytes unpacked. Installed from npm, every trial project gives the expected output, and the published `dist/` equals the local build.
+
+**Next:** update the documentation site (it shows v1.0.0). Optional: `npm dist-tag add radiocarbon@1.1.0 next`.
 
 Not done: the language-name list (about 8.6 KiB gzipped) stays in the main bundle, because moving it would break browser users of `Language`. A bundle of a few KB is not possible with this API: methods live on the prototypes and cannot be tree-shaken.
 
