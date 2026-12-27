@@ -1,3 +1,5 @@
+import { pinClassName } from '../core/classNames.js';
+
 /**
  * Error hierarchy (TECHNICAL-DECISIONS D-19).
  *
@@ -14,6 +16,8 @@ export class CarbonError extends Error {
     this.name = new.target.name;
   }
 }
+
+pinClassName(CarbonError, 'CarbonError');
 
 function define(name: string, code: string, carbonName: string, parent: typeof CarbonError = CarbonError) {
   const cls = class extends parent {

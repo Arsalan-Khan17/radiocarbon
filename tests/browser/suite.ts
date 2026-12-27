@@ -11,11 +11,15 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { Carbon, CarbonImmutable, CarbonInterval, CarbonPeriod, engineName, registerLocale, setDefaultTimezone, type LocaleData } from '../../src/index.js';
 import { registerTzData, type TzData } from '../../src/timezone/tzdata.js';
 import frData from '../../src/locales/data/fr.json' with { type: 'json' };
+import { fns as frFunctions } from '../../src/locales/functions/fr.js';
 import tzJson from '../../src/data/tz.json' with { type: 'json' };
 
 export function runSuite(expectedEngine: string): void {
   beforeAll(() => {
     setDefaultTimezone('UTC');
+    // what the built radiocarbon/locales/fr module does before it registers its messages
+    const stores = globalThis as unknown as Record<symbol, object>;
+    Object.assign((stores[Symbol.for('radiocarbon.localeFunctions')] ??= {}), frFunctions);
     registerLocale(frData as LocaleData);
     registerTzData(tzJson as unknown as TzData);
   });

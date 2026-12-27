@@ -1,45 +1,58 @@
 #!/usr/bin/env node
 /**
  * Post-build step: ships locale data (TECHNICAL-DECISIONS D-13) and the timezone dataset (D-12).
- * - dist/locales/data/<id>.json — read synchronously by the Node loader on first use of a locale
- * - dist/locales/<id>.js / .cjs — `import 'radiocarbon/locales/<id>'` registers the locale
- *   (bundlers, browsers, runtimes without node:fs); data is inlined into a globalThis store shared by
- *   every copy of the library, closures resolve to the functions bundled in the main entry.
+ * - dist/locales/<id>.js: registers the locale's messages and its ported functions
+ * - dist/data/tz.js: registers the timezone dataset
+ * Each is a plain script without imports or exports that writes to a globalThis store shared by every
+ * copy of the library. One file therefore serves `import`, `require()`, bundlers and the Node loader;
+ * the package.json beside it ("type": "commonjs") lets require() read it on every Node version.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SRC = join(ROOT, 'src/locales/data');
+const FUNCTIONS = join(ROOT, 'src/locales/functions');
 const OUT = join(ROOT, 'dist/locales');
-mkdirSync(join(OUT, 'data'), { recursive: true });
+const SCRIPT_PACKAGE = '{"type":"commonjs"}\n';
+mkdirSync(OUT, { recursive: true });
+
+/** "<locale>" of a "<locale>:<line>" id → minified code that adds that file's functions to the store. */
+const functionCode = new Map();
+for (const file of readdirSync(FUNCTIONS).filter((f) => f.endsWith('.ts') && !['index.ts', 'types.ts'].includes(f))) {
+  const id = file.slice(0, -3);
+  const { outputFiles } = await build({
+    stdin: { contents: `import { fns } from './${file}'; Object.assign(globalThis[Symbol.for('radiocarbon.localeFunctions')] ??= {}, fns);`, resolveDir: FUNCTIONS, loader: 'ts' },
+    bundle: true, minify: true, charset: 'utf8', format: 'iife', target: 'es2022', write: false,
+  });
+  functionCode.set(id, outputFiles[0].text.trim());
+}
+
 let n = 0;
 for (const file of readdirSync(SRC).filter((f) => f.endsWith('.json'))) {
   const id = file.slice(0, -5);
-  const json = readFileSync(join(SRC, file), 'utf8');
-  JSON.parse(json); // fail the build on a broken file
-  copyFileSync(join(SRC, file), join(OUT, 'data', file));
-  // no import of the library: the data goes to the globalThis store read by src/i18n/registry.ts
-  const body = `const k = Symbol.for('radiocarbon.localeData');\n(globalThis[k] ??= new Map()).set(${JSON.stringify(id)}, ${json});\n`;
-  writeFileSync(join(OUT, `${id}.js`), `${body}export {};\n`);
-  writeFileSync(join(OUT, `${id}.cjs`), `'use strict';\n${body}`);
+  const data = JSON.parse(readFileSync(join(SRC, file), 'utf8')); // fail the build on a broken file
+  const owners = new Set(Object.values(data.messages).filter((v) => v?.$fn).map((v) => v.$fn.split(':')[0]));
+  const code = [...owners].map((owner) => {
+    if (!functionCode.has(owner)) throw new Error(`${file}: no ported functions for "${owner}"`);
+    return `${functionCode.get(owner)}\n`;
+  });
+  writeFileSync(join(OUT, `${id}.js`), `${code.join('')}(globalThis[Symbol.for('radiocarbon.localeData')]??=new Map).set(${JSON.stringify(id)},${JSON.stringify(data)});\n`);
   n++;
 }
+writeFileSync(join(OUT, 'package.json'), SCRIPT_PACKAGE);
 writeFileSync(join(OUT, 'locale.d.ts'), '// Registers a locale as a side effect.\nexport {};\n');
-console.log(`locales: ${n} modules + data files`);
+console.log(`locales: ${n} modules`);
 
-// timezone dataset (D-12): dist/data/tz.json for the Node loader, radiocarbon/data/tz for other runtimes
 const DATA = join(ROOT, 'dist/data');
 mkdirSync(DATA, { recursive: true });
-const tzJson = readFileSync(join(ROOT, 'src/data/tz.json'), 'utf8');
-JSON.parse(tzJson);
-copyFileSync(join(ROOT, 'src/data/tz.json'), join(DATA, 'tz.json'));
-const tzBody = `const k = Symbol.for('radiocarbon.tzData');\n(globalThis[k] ??= {}).data = ${tzJson};\n`;
-writeFileSync(join(DATA, 'tz.js'), `${tzBody}export {};\n`);
-writeFileSync(join(DATA, 'tz.cjs'), `'use strict';\n${tzBody}`);
+const tz = JSON.parse(readFileSync(join(ROOT, 'src/data/tz.json'), 'utf8'));
+writeFileSync(join(DATA, 'tz.js'), `(globalThis[Symbol.for('radiocarbon.tzData')]??={}).data=${JSON.stringify(tz)};\n`);
+writeFileSync(join(DATA, 'package.json'), SCRIPT_PACKAGE);
 writeFileSync(join(DATA, 'tz.d.ts'), '// Registers the PHP timezone dataset (abbreviations, locations, identifier lists) as a side effect.\nexport {};\n');
-console.log('timezone dataset: dist/data/tz.{json,js,cjs}');
+console.log('timezone dataset: dist/data/tz.js');
 
 // radiocarbon/testing: wrappers over the main entry, so they share its default factory in ESM and CJS
 // (the same functions as src/testing.ts, whose declarations tsc emits as dist/testing.d.ts)

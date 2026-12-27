@@ -5,6 +5,6 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
     // browser-only tests run under vitest.browser.config.ts (npm run test:browser)
     exclude: [...configDefaults.exclude, 'tests/browser/**'],
-    setupFiles: ['tests/setup/engine.ts'],
+    setupFiles: ['tests/setup/data.ts', 'tests/setup/engine.ts'],
   },
 });

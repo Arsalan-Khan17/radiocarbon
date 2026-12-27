@@ -9,6 +9,7 @@
  * UnsupportedOperationError — never invented values.
  */
 
+import { requireBeside } from '../core/nodeRequire.js';
 import { UnsupportedOperationError } from '../errors/index.js';
 
 export interface TzData {
@@ -34,34 +35,13 @@ const store = (): Store => {
 
 let attempted = false;
 
-function nodeLoad(): TzData | null {
-  const proc = (globalThis as { process?: { getBuiltinModule?: (m: string) => unknown } }).process;
-  const fs = proc?.getBuiltinModule?.('node:fs') as { readFileSync(p: URL, e: string): string; existsSync(p: URL): boolean } | undefined;
-  if (!fs) return null;
-  const candidates: URL[] = [];
-  try {
-    candidates.push(new URL('../data/tz.json', import.meta.url), new URL('./data/tz.json', import.meta.url));
-  } catch {
-    return null;
-  }
-  for (const c of candidates) {
-    try {
-      if (fs.existsSync(c)) return JSON.parse(fs.readFileSync(c, 'utf8')) as TzData;
-    } catch {
-      // try the next location
-    }
-  }
-  return null;
-}
-
 /** The dataset, or null when it is not available in this runtime. */
 export function tzData(): TzData | null {
   const s = store();
   if (s.data) return s.data;
   if (!attempted) {
     attempted = true;
-    const loaded = nodeLoad();
-    if (loaded) s.data = loaded;
+    requireBeside('./data/tz.js'); // stores the dataset in the same registry
   }
   return s.data ?? null;
 }
