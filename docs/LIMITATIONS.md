@@ -15,6 +15,8 @@ Measured figures (from the test suite on Node 24.21 / temporal-polyfill 1.0.9): 
 | Dates are limited to ±271,821 years; `startOfTime()`/`endOfTime()` return Temporal's limits | Temporal's representable range | — |
 | Precision is microseconds by default (nanoseconds stored; D-03) | Carbon/PHP precision | `settings({ precision: 'nanosecond' })` |
 
+- **`radiocarbon/lite`** covers part of the API, to the millisecond. Its limits are listed in [LITE.md](LITE.md).
+
 ## Data sources
 
 | Limit | Why | Status |

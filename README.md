@@ -134,6 +134,19 @@ const { Carbon } = require('radiocarbon');
 
 TypeScript declarations are included, for both ES modules and CommonJS. They do not require `@types/node`.
 
+### In a web page
+
+`radiocarbon/lite` has the methods most pages need in 8.7 KiB gzipped, with the same names and results:
+
+```ts
+import { CarbonImmutable } from 'radiocarbon/lite';
+
+CarbonImmutable.parse('2026-03-29T09:00:00Z').setTimezone('Asia/Karachi').isoFormat('LLLL');
+// Sunday, March 29, 2026 2:00 PM
+```
+
+It leaves out periods, intervals, macros and phrases such as `next friday`. [What it has and what it does not](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/LITE.md).
+
 ## Quick start
 
 In the examples below, "now" is frozen at `2026-06-15 10:20:30` UTC and the default timezone is UTC. Every output shown is checked by an automated test ([tests/unit/readme-examples.test.ts](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/tests/unit/readme-examples.test.ts)).
@@ -656,7 +669,7 @@ radiocarbon runs in every current browser engine. CI runs the test suite in Chro
 - **`radiocarbon/native`:** includes no polyfill. It throws at import time if the runtime has no usable Temporal.
 - **`configureEngine(TemporalImplementation, 'name')`:** switches to another implementation, such as `@js-temporal/polyfill`.
 
-**Bundle size.** The main entry is about 87 KiB gzipped, plus 19 KiB for the polyfill. An extra locale such as French adds 1.5 KiB, and the timezone dataset 48 KiB ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md)). Carbon's methods live on the class prototypes, so unused methods cannot be tree-shaken.
+**Bundle size.** `radiocarbon/lite` is 8.7 KiB gzipped. The main entry is about 87 KiB gzipped, plus 19 KiB for the polyfill. An extra locale such as French adds 1.5 KiB, and the timezone dataset 48 KiB ([details](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md)). Carbon's methods live on the class prototypes, so unused methods cannot be tree-shaken.
 
 ## Coming from PHP Carbon
 
